@@ -1,0 +1,13 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { PAGE_SIZE } from "@/constants/constants";
+import { MainGrid } from "@/components/shell/MainGrid";
+import { CategoryBar, Pagination, PostList } from "@/components/features/PostList";
+import { PostArticle } from "@/components/features/PostArticle";
+import { getAllPosts, getPostByRoute, renderMarkdown, toPostSummary } from "@/lib/content";
+import { postMetadata } from "@/lib/post-metadata";
+
+export async function generateStaticParams() { const posts = await getAllPosts(); const pages = Math.ceil(posts.length / PAGE_SIZE); return [...Array.from({ length: Math.max(0, pages - 1) }, (_, index) => ({ permalink: [String(index + 2)] })), ...posts.filter((post) => post.data.permalink || !post.url.startsWith("/posts/")).map((post) => ({ permalink: post.url.replace(/^\/+|\/+$/g, "").split("/") }))]; }
+export async function generateMetadata({ params }: { params: { permalink: string[] } }): Promise<Metadata> { if (params.permalink.length === 1 && /^\d+$/.test(params.permalink[0])) return { title: `Page ${params.permalink[0]}`, alternates: { canonical: `/${params.permalink[0]}/` } }; const post = await getPostByRoute(params.permalink); return post ? postMetadata(post) : {}; }
+
+export default async function RootDynamicPage({ params }: { params: { permalink: string[] } }) { const numeric = params.permalink.length === 1 ? Number(params.permalink[0]) : Number.NaN; if (Number.isInteger(numeric) && numeric > 1) { const posts = await getAllPosts(), pages = Math.ceil(posts.length / PAGE_SIZE); if (numeric > pages) notFound(); const summaries = posts.slice((numeric - 1) * PAGE_SIZE, numeric * PAGE_SIZE).map(toPostSummary); return <MainGrid home><CategoryBar /><PostList posts={summaries} /><Pagination current={numeric} pages={pages} /></MainGrid>; } const post = await getPostByRoute(params.permalink); if (!post || (!post.data.permalink && post.url.startsWith("/posts/"))) notFound(); const { headings } = await renderMarkdown(post.body, post); return <MainGrid title={post.data.title} date={post.data.published} category={post.data.category} words={post.words} headings={headings}><PostArticle post={post} /></MainGrid>; }

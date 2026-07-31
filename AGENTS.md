@@ -1,0 +1,75 @@
+# AGENTS.md
+
+本文件规定在 `mizuki-next` 中进行开发、维护和代理协作时必须遵守的规则。
+
+## 项目边界
+
+- 项目技术栈是 Next.js App Router、React 18 和 TypeScript。
+- 保持目标项目不包含 Astro、Svelte 运行时依赖、文件或专属 API。
+- 不要将 `.astro` 组件、Astro integration、`Astro.*` API 或 Svelte 组件复制到本项目。
+- 除非用户明确要求，公开 URL 和页面行为应保持与 Mizuki 源项目兼容。
+
+## 命令
+
+所有命令都应在 `mizuki-next` 目录下使用 pnpm 执行：
+
+```bash
+pnpm dev
+pnpm type-check
+pnpm lint
+pnpm test
+pnpm check:migration
+pnpm build
+pnpm check
+```
+
+`pnpm check` 是必须执行的最终验证命令。只有全部通过，或已经在交付说明中记录剩余失败及其原因，修改才算完成。
+
+## 架构规则
+
+1. 优先使用服务端组件。只有组件需要浏览器 API、状态、事件处理器或客户端专用依赖时，才添加 `"use client"`。
+2. 文件系统访问、Markdown 解析、Feed 生成和 Node 加密逻辑必须留在 `src/lib/` 等服务端模块中。
+3. 浏览器行为应放在职责明确的客户端组件中。客户端组件不得导入服务端内容辅助函数。
+4. 新增抽象或依赖前，先复用现有组件、辅助函数和样式约定。
+5. 使用 `tsconfig.json` 中定义的 `@/` 路径别名。`baseUrl` 已有意移除，因为它在新版 TypeScript 中已弃用。
+6. 路由元数据应使用 App Router Metadata API（`metadata`、`generateMetadata`、`robots`、`sitemap` 或路由处理器），不要额外手写与框架冲突的文档元数据。
+
+## 路由与内容规则
+
+- 页面必须按 App Router 约定放在 `app/` 下。
+- 新增、删除或映射公开路由时，同步更新 `docs/migration-route-map.md` 和 `INDEX.md`。
+- 保持 `src/lib/content.ts` 处理的 alias 和固定链接行为不变。
+- Markdown 文章放在 `content/posts/` 下；front matter 必须包含非空的 `title` 和 `published`。
+- 草稿不得出现在生产内容集合中。加密文章不得泄漏到首页摘要或 RSS/Atom Feed。
+- 图片 URL 必须兼容当前的相对路径、根路径和远程 URL 规则。
+- 特色页面由 `siteConfig.featurePages` 控制；功能开关和导航配置必须保持一致。
+
+## 配置规则
+
+- 通过 `src/config/index.ts` 导入公开配置。
+- 修改配置结构时同步更新 `src/types/config.ts`。
+- 站点 URL、canonical URL、Feed URL 和 Open Graph URL 必须从 `siteConfig.siteURL` 派生。
+- 不要将密钥放入 `src/config` 或 `public`。只有存在对应服务端消费者时，才使用环境变量。
+- 不要在无关重构中悄悄修改默认语言、URL 格式、功能开关或资源路径。
+
+## 样式与交互
+
+- 新增全局规则前，优先复用 `src/styles/` 中已有的 CSS 变量和样式。
+- 保持响应式断点、暗色模式、过渡动画、键盘焦点和 reduced-motion 行为。
+- 交互代码必须放在客户端组件中，并在卸载时清理事件监听器、定时器、Observer 和第三方绑定。
+- Live2D 必须保留 iframe 边界和 `public/pio/live2d-host.html` 中的 Observer 兼容回退；不要为了消除嵌入式浏览器日志而关闭该功能。
+
+## 编辑与验证
+
+- 不要编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。
+- 修改范围应紧贴用户请求，避免无关的依赖升级和格式化噪音。
+- 修改路由契约、内容解析、加密逻辑或迁移边界时，在 `tests/` 下补充或更新针对性测试。
+- 每完成一个有意义的模块修改，先运行相关的局部检查；交付前必须运行 `pnpm check`。
+- 如果浏览器专属问题无法通过生产服务和构建检查复现，应在交付说明中区分应用错误、浏览器工具错误和嵌入式 iframe 诊断信息。
+
+## 文档维护
+
+- [`README.md`](./README.md) 面向安装、开发使用、配置和内容作者。
+- [`INDEX.md`](./INDEX.md) 必须与路由、代码归属、数据流和重要配置文件保持同步。
+- [`docs/migration-route-map.md`](./docs/migration-route-map.md) 必须与 Astro 到 Next.js 的公开路由契约保持同步。
+- 架构、命令或非显然约束发生变化时，更新本文件。
