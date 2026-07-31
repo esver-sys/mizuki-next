@@ -15,10 +15,24 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
   const root = useRef<HTMLDivElement>(null);
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [expandedMobileMenus, setExpandedMobileMenus] = useState<Record<string, boolean>>({});
   const [settings, setSettings] = useState(false);
   const [search, setSearch] = useState(false);
   const [query, setQuery] = useState("");
   const home = pathname === "/";
+
+  const toggleMobileSubmenu = useCallback((name: string) => {
+    setExpandedMobileMenus((prev) => ({
+      ...prev,
+      [name]: !prev[name],
+    }));
+  }, []);
+
+  useEffect(() => {
+    if (!menu) {
+      setExpandedMobileMenus({});
+    }
+  }, [menu]);
   useEffect(() => {
     const stored = localStorage.getItem("theme");
     const nextDark =
@@ -205,29 +219,77 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
             id="nav-menu-panel"
             className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(24rem,calc(100vw-2rem))] p-3 md:hidden"
           >
-            {navigationLinks.map((link) => (
-              <div key={link.name}>
-                <Link
-                  href={link.url}
-                  className="btn-plain flex w-full items-center rounded-lg px-3 py-2.5 font-bold"
-                  onClick={() => setMenu(false)}
-                >
-                  <Icon icon={link.icon ?? "material-symbols:link"} className="mr-3" />
-                  {link.name}
-                </Link>
-                {link.children?.map((child) => (
-                  <Link
-                    key={child.name}
-                    href={child.url}
-                    className="btn-plain ml-6 flex items-center rounded-lg px-3 py-2"
-                    onClick={() => setMenu(false)}
-                  >
-                    <Icon icon={child.icon ?? "material-symbols:link"} className="mr-3" />
-                    {child.name}
-                  </Link>
-                ))}
-              </div>
-            ))}
+            {navigationLinks.map((link) => {
+              const hasChildren = Boolean(link.children?.length);
+              const isExpanded = Boolean(expandedMobileMenus[link.name]);
+
+              return (
+                <div key={link.name} className="py-0.5">
+                  {hasChildren ? (
+                    <button
+                      type="button"
+                      className="btn-plain flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left font-bold"
+                      onClick={() => toggleMobileSubmenu(link.name)}
+                      aria-expanded={isExpanded}
+                    >
+                      <span className="flex items-center">
+                        <Icon
+                          icon={link.icon ?? "material-symbols:link"}
+                          className="mr-3 text-lg"
+                        />
+                        <span>{link.name}</span>
+                      </span>
+                      <Icon
+                        icon="material-symbols:keyboard-arrow-down-rounded"
+                        className={`text-xl transition-transform duration-200 ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.url}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
+                      className="btn-plain flex w-full items-center justify-start rounded-lg px-3 py-2.5 text-left font-bold"
+                      onClick={() => setMenu(false)}
+                    >
+                      <Icon icon={link.icon ?? "material-symbols:link"} className="mr-3 text-lg" />
+                      <span>{link.name}</span>
+                    </Link>
+                  )}
+
+                  {hasChildren && link.children && (
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-200 ease-in-out ${
+                        isExpanded
+                          ? "my-1 grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="ml-3 space-y-1 overflow-hidden border-l-2 border-(--line-color) pl-4">
+                        {link.children.map((child) => (
+                          <Link
+                            key={`${child.name}-${child.url}`}
+                            href={child.url}
+                            target={child.external ? "_blank" : undefined}
+                            rel={child.external ? "noopener noreferrer" : undefined}
+                            className="btn-plain flex items-center justify-start rounded-lg px-3 py-2 text-left text-sm font-medium"
+                            onClick={() => setMenu(false)}
+                          >
+                            <Icon
+                              icon={child.icon ?? "material-symbols:link"}
+                              className="mr-3 text-base"
+                            />
+                            <span>{child.name}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
