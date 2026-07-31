@@ -1,22 +1,23 @@
 ---
-title: Draft Example
+title: 草稿文章示例
 published: 2022-07-01
-tags: [Markdown, Blogging, Demo]
-category: Examples
+tags: [Markdown, 博客, 演示]
+category: 示例
 draft: true
 ---
 
-# This Article is a Draft
+# 本文章为草稿状态
 
-This article is currently in a draft state and is not published. Therefore, it will not be visible to the general audience. The content is still a work in progress and may require further editing and review.
+本文目前处于草稿（draft）状态，尚未正式发布。因此，在生产模式下不会对普通读者展示。
 
-When the article is ready for publication, you can update the "draft" field to "false" in the Frontmatter:
+当文章编写完成并准备正式发布时，您只需将 Frontmatter 中的 `draft` 字段修改为 `false` 即可：
 
 ```markdown
 ---
-title: Draft Example
+title: 草稿文章示例
 published: 2024-01-11T04:40:26.381Z
-tags: [Markdown, Blogging, Demo]
-category: Examples
+tags: [Markdown, 博客, 演示]
+category: 示例
 draft: false
 ---
+```

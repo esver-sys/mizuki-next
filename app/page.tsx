@@ -4,7 +4,14 @@ import { CategoryBar, Pagination, PostList } from "@/components/features/PostLis
 import { getAllPosts, toPostSummary } from "@/lib/content";
 
 export default async function HomePage() {
-  const posts = await getAllPosts(), pages = Math.ceil(posts.length / PAGE_SIZE);
+  const posts = await getAllPosts(),
+    pages = Math.ceil(posts.length / PAGE_SIZE);
   const summaries = posts.slice(0, PAGE_SIZE).map(toPostSummary);
-  return <MainGrid home><CategoryBar /><PostList posts={summaries} /><Pagination current={1} pages={pages} /></MainGrid>;
+  return (
+    <MainGrid home>
+      <CategoryBar />
+      <PostList posts={summaries} />
+      <Pagination current={1} pages={pages} />
+    </MainGrid>
+  );
 }

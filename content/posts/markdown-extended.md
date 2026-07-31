@@ -1,105 +1,104 @@
 ---
-title: Markdown Extended Features
+title: Markdown 拓展增强特性
 published: 2024-05-01
 updated: 2026-07-30
-description: 'GitHub cards, callouts, code groups, Wiki Links, image grids, PlantUML, and other enhanced Markdown features in Mizuki.'
-image: ''
-tags: [Demo, Example, Markdown, Mizuki]
-category: 'Examples'
-draft: false 
+description: "Mizuki 主题中的 GitHub 仓库卡片、提示块、代码组、Wiki 链接、画廊网格、PlantUML 及其他扩展语法说明。"
+image: ""
+tags: [演示, 示例, Markdown, Mizuki]
+category: "示例"
+draft: false
 ---
 
-## GitHub Repository Cards
-You can add dynamic cards that link to GitHub repositories, on page load, the repository information is pulled from the GitHub API. 
+## GitHub 仓库卡片
+
+您可以添加动态链接到 GitHub 仓库的卡片。页面加载时，仓库信息会自动通过 GitHub API 获取。
 
 ::github{repo="LyraVoid/Mizuki"}
 
-Create a GitHub repository card with the code `::github{repo="LyraVoid/Mizuki"}`.
+使用语法 `::github{repo="LyraVoid/Mizuki"}` 即可插入一个 GitHub 仓库卡片：
 
 ```markdown
 ::github{repo="LyraVoid/Mizuki"}
 ```
 
-## Admonitions
+## 告示与警告提示框 (Admonitions)
 
-Following types of admonitions are supported: `note` `tip` `important` `warning` `caution`
+支持以下类型的提示框：`note`（笔记）、`tip`（提示）、`important`（重要）、`warning`（警告）、`caution`（注意）。
 
 :::note
-Highlights information that users should take into account, even when skimming.
+突出显示用户即使在浏览时也应考虑的信息。
 :::
 
 :::tip
-Optional information to help a user be more successful.
+帮助用户更顺利完成操作的辅助信息。
 :::
 
 :::important
-Crucial information necessary for users to succeed.
+用户成功操作所必需的关键信息。
 :::
 
 :::warning
-Critical content demanding immediate user attention due to potential risks.
+因存在潜在风险而需要用户立即注意的告警内容。
 :::
 
 :::caution
-Negative potential consequences of an action.
+某种操作可能带来的负面后果提示。
 :::
 
-### Basic Syntax
+### 基础语法
 
 ```markdown
 :::note
-Highlights information that users should take into account, even when skimming.
+突出显示用户即使在浏览时也应考虑的信息。
 :::
 
 :::tip
-Optional information to help a user be more successful.
+帮助用户更顺利完成操作的辅助信息。
 :::
 ```
 
-### Custom Titles
+### 自定义标题
 
-The title of the admonition can be customized.
+提示框的标题可以自由自定义：
 
-:::note[MY CUSTOM TITLE]
-This is a note with a custom title.
+:::note[我的自定义标题]
+这是一个带有自定义标题的笔记提示框。
 :::
 
 ```markdown
-:::note[MY CUSTOM TITLE]
-This is a note with a custom title.
+:::note[我的自定义标题]
+这是一个带有自定义标题的笔记提示框。
 :::
 ```
 
-### GitHub Syntax
+### GitHub 告警语法
 
 > [!TIP]
-> [The GitHub syntax](https://github.com/orgs/community/discussions/16925) is also supported.
+> 原生支持 [GitHub 告示语法](https://github.com/orgs/community/discussions/16925)。
 
 ```
 > [!NOTE]
-> The GitHub syntax is also supported.
+> 原生支持 GitHub 告警语法。
 
 > [!TIP]
-> The GitHub syntax is also supported.
+> 原生支持 GitHub 告警语法。
 ```
 
-### Spoiler
+### 剧透遮罩 (Spoiler)
 
-You can add spoilers to your text. The text also supports **Markdown** syntax.
+您可以为文本添加遮罩效果，悬停或点击后显示。文本内部同样支持 **Markdown** 语法。
 
-The content :spoiler[is hidden **ayyy**]!
+文字内容 :spoiler[这里是被隐藏的**暗号**]！
 
 ```markdown
-The content :spoiler[is hidden **ayyy**]!
+文字内容 :spoiler[这里是被隐藏的**暗号**]！
 ```
 
-## Code Groups
+## 代码组 (Code Groups)
 
-Use VitePress-style `::: code-group labels=[...]` syntax to present related
-examples as accessible tabs. Tabs support mouse input and the
-<kbd>Left</kbd>, <kbd>Right</kbd>, <kbd>Home</kbd>, and <kbd>End</kbd> keys.
+使用 VitePress 风格的 `::: code-group labels=[...]` 语法将相关示例展示为选项卡。选项卡支持鼠标点击及 <kbd>Left</kbd>、<kbd>Right</kbd> 键盘切换。
 
-::: code-group labels=[TypeScript, Shell, Collapsed]
+::: code-group labels=[TypeScript, Shell, 折叠示例]
 
 ```ts title="config.ts" showLineNumbers {2} ins={3}
 export const config = {
@@ -108,7 +107,7 @@ export const config = {
 };
 ```
 
-```bash title="Build"
+```bash title="构建"
 pnpm check && pnpm build
 ```
 
@@ -128,17 +127,16 @@ console.log(one, two, three);
 export const framework = "Mizuki";
 ```
 
-```bash title="Build"
+```bash title="构建"
 pnpm build
 ```
 
 :::
 ````
 
-### Automatic Long-Code Collapse
+### 长代码块自动折叠
 
-Code blocks longer than the configured threshold are collapsed automatically.
-Authors can continue using `collapse={...}` to fold selected line ranges.
+超过配置行数阈值的代码块会自动折叠，作者亦可继续使用 `collapse={...}` 手动折叠指定行范围。
 
 ```text
 01
@@ -165,86 +163,77 @@ Authors can continue using `collapse={...}` to fold selected line ranges.
 22
 ```
 
-## Extended Callouts
+## 拓展 Callout 别名
 
-In addition to GitHub's five alert types, Mizuki accepts common Obsidian
-aliases such as `INFO`, `TODO`, `SUCCESS`, `QUESTION`, `DANGER`, `BUG`,
-`EXAMPLE`, and `QUOTE`.
+除了 GitHub 的五种提示类型外，Mizuki 还兼容 Obsidian 常用别名如 `INFO`、`TODO`、`SUCCESS`、`QUESTION`、`DANGER`、`BUG`、`EXAMPLE` 和 `QUOTE`。
 
-> [!BUG] Known limitation
-> Extended aliases are mapped to Mizuki's semantic callout styles.
+> [!BUG] 已知限制说明
+> 扩展别名会自动映射为 Mizuki 语义化的提示框样式。
 
-Python Markdown and Docusaurus-style directives are supported as well:
+同时也支持 Python Markdown 与 Docusaurus 指令语法：
 
-:::danger[Danger directive]
-This directive uses a custom title.
+:::danger[危险操作提示]
+该指令使用了自定义危险标题。
 :::
 
 ```markdown
-> [!BUG] Known limitation
-> Describe the known issue here.
+> [!BUG] 已知限制说明
+> 在此描述已知问题。
 
-:::danger[Danger directive]
-This directive uses a custom title.
+:::danger[危险操作提示]
+该指令使用了自定义危险标题。
 :::
 ```
 
-## Wiki Links
+## Wiki 链接
 
-Obsidian-style Wiki Links resolve article paths, aliases, and heading anchors.
-A standalone link becomes an article card:
+Obsidian 风格的 Wiki 链接可自动解析文章路径、别名及标题锚点。独立的单行链接会自动渲染为关联文章卡片：
 
 [[markdown-mermaid]]
 
-Inline links stay inline. See
-[[markdown-mermaid|the Mermaid examples]], or link directly to
-[[markdown-mermaid#Flowchart Example|a section]].
+内联链接保持行内渲染。参阅 [[markdown-mermaid|Mermaid 图表示例]]，或者直接链接至 [[markdown-mermaid#流程图示例|指定章节]]。
 
 ```markdown
 [[markdown-mermaid]]
 
-See [[markdown-mermaid|the Mermaid examples]].
+参阅 [[markdown-mermaid|Mermaid 图表示例]]。
 ```
 
-## Automatic Image Grids
+## 自动图片画廊
 
-Two or more adjacent standalone images are grouped into a responsive gallery.
-Explicit `:::grid` directives remain available when custom columns, aspect
-ratio, or object fitting are required.
+两张或更多相邻的独立图片会自动组合为响应式图片网格。如需自定义列数或宽高比，可显式使用 `:::grid` 指令。
 
-![Square demo 1](/images/demos/image-grid-demo/square-1.webp)
-![Square demo 2](/images/demos/image-grid-demo/square-2.webp)
+![方形示例 1](/images/demos/image-grid-demo/square-1.webp)
+![方形示例 2](/images/demos/image-grid-demo/square-2.webp)
 
 ```markdown
-![First image](/images/first.webp)
-![Second image](/images/second.webp)
+![第一张图](/images/first.webp)
+![第二张图](/images/second.webp)
 ```
 
-## PlantUML
+## PlantUML 图表
 
-PlantUML fences generate SVG diagrams through the configured server. Diagrams
-support light and dark sources, zooming, dragging, resetting, and fullscreen
-viewing.
+PlantUML 代码块会自动调用配置的服务端生成矢量 SVG 图表，支持放大、缩放、拖拽和全屏预览。
 
 ```plantuml
 @startuml
-actor Author
-Author -> Mizuki: Write Markdown
-Mizuki --> Author: Render enhanced article
+actor 作者
+作者 -> Mizuki: 编写 Markdown
+Mizuki --> 作者: 渲染增强文章
 @enduml
 ```
 
 ````markdown
 ```plantuml
 @startuml
-Alice -> Bob: Hello
+Alice -> Bob: 你好
 @enduml
 ```
 ````
 
-## Chemistry
+## 化学方程式
 
-The KaTeX `mhchem` extension renders chemical equations:
+内置 KaTeX `mhchem` 扩展，轻松渲染化学反应方程式：
 
 $$
 \ce{H2O + CO2 -> H2CO3}

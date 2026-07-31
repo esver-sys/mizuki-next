@@ -2,7 +2,7 @@
 
 /* PhotoSwipe 按钮样式 */
 .pswp__button {
-  @apply transition bg-black/40 hover:bg-black/50 active:bg-black/60 flex items-center justify-center mr-0 w-12 h-12;
+  @apply mr-0 flex h-12 w-12 items-center justify-center bg-black/40 transition hover:bg-black/50 active:bg-black/60;
   margin-right: 0 !important;
 }
 .pswp__button--zoom,

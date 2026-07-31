@@ -1,7 +1,9 @@
 import { navBarConfig, siteConfig } from "@/config";
 import { LinkPreset, type NavBarLink } from "@/types/config";
 
-export interface ResolvedNavLink extends Omit<NavBarLink, "children"> { children?: ResolvedNavLink[] }
+export interface ResolvedNavLink extends Omit<NavBarLink, "children"> {
+  children?: ResolvedNavLink[];
+}
 
 const presets: Record<LinkPreset, NavBarLink> = {
   [LinkPreset.Home]: { name: "Home", url: "/", icon: "material-symbols:home" },
@@ -18,8 +20,15 @@ const presets: Record<LinkPreset, NavBarLink> = {
 };
 
 const featureByUrl: Record<string, keyof typeof siteConfig.featurePages> = {
-  "/anime/": "anime", "/diary/": "diary", "/friends/": "friends", "/projects/": "projects",
-  "/skills/": "skills", "/timeline/": "timeline", "/albums/": "albums", "/devices/": "devices", "/ai-tools/": "aiTools",
+  "/anime/": "anime",
+  "/diary/": "diary",
+  "/friends/": "friends",
+  "/projects/": "projects",
+  "/skills/": "skills",
+  "/timeline/": "timeline",
+  "/albums/": "albums",
+  "/devices/": "devices",
+  "/ai-tools/": "aiTools",
 };
 
 function resolve(items: (NavBarLink | LinkPreset)[]): ResolvedNavLink[] {

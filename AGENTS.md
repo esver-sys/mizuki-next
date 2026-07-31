@@ -17,6 +17,8 @@
 pnpm dev
 pnpm type-check
 pnpm lint
+pnpm format
+pnpm format:check
 pnpm test
 pnpm check:migration
 pnpm build
@@ -33,6 +35,8 @@ pnpm check
 4. 新增抽象或依赖前，先复用现有组件、辅助函数和样式约定。
 5. 使用 `tsconfig.json` 中定义的 `@/` 路径别名。`baseUrl` 已有意移除，因为它在新版 TypeScript 中已弃用。
 6. 路由元数据应使用 App Router Metadata API（`metadata`、`generateMetadata`、`robots`、`sitemap` 或路由处理器），不要额外手写与框架冲突的文档元数据。
+7. 遵守 [`FORMATTING.md`](./FORMATTING.md) 中定义的 Prettier 规范与编辑器规则（2 空格缩进、双引号、分号、LF 换行符、Tailwind 类名排序）。代码修改应保证 `pnpm format:check` 通过。
+8. 遵循 [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md) 中的 Conventional Commits 提交规范（如 `feat`, `fix`, `docs`, `style`, `refactor` 等），禁止提交不合规的提交描述。
 
 ## 路由与内容规则
 
@@ -71,5 +75,7 @@ pnpm check
 
 - [`README.md`](./README.md) 面向安装、开发使用、配置和内容作者。
 - [`INDEX.md`](./INDEX.md) 必须与路由、代码归属、数据流和重要配置文件保持同步。
+- [`FORMATTING.md`](./FORMATTING.md) 规定 Prettier、ESLint、EditorConfig 及 VSCode 的格式化标准。
+- [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md) 规定 Conventional Commits 提交格式、分支策略与 Git Hooks 检核策略。
 - [`docs/migration-route-map.md`](./docs/migration-route-map.md) 必须与 Astro 到 Next.js 的公开路由契约保持同步。
 - 架构、命令或非显然约束发生变化时，更新本文件。

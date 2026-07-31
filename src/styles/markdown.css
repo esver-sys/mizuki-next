@@ -7,7 +7,7 @@
 
   :is(h1, h2, h3, h4, h5, h6) {
     .anchor {
-      @apply transition -m-0.5 ms-[0.2ch] p-0.5 select-none opacity-0 no-underline;
+      @apply -m-0.5 ms-[0.2ch] p-0.5 no-underline opacity-0 transition select-none;
 
       .anchor-icon {
         @apply mx-[0.45ch];
@@ -21,8 +21,7 @@
 
   /* --- 链接 --- */
   a:not(.no-styling) {
-    @apply relative bg-none font-medium text-(--primary)
-        underline decoration-(--link-underline) decoration-1 decoration-dashed underline-offset-4;
+    @apply relative bg-none font-medium text-(--primary) underline decoration-(--link-underline) decoration-dashed decoration-1 underline-offset-4;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
 
@@ -37,7 +36,7 @@
 
   /* --- 代码块 --- */
   code {
-    @apply bg-(--inline-code-bg) text-(--inline-code-color) px-1 py-0.5 rounded-md overflow-hidden;
+    @apply overflow-hidden rounded-md bg-(--inline-code-bg) px-1 py-0.5 text-(--inline-code-color);
 
     font-family: var(
       --ec-codeFontFml,
@@ -61,7 +60,7 @@
     counter-reset: line;
     span.line {
       &:before {
-        @apply text-white/25 mr-4 w-4 inline-block select-none;
+        @apply mr-4 inline-block w-4 text-white/25 select-none;
         content: counter(line);
         counter-increment: line;
         direction: rtl;
@@ -88,11 +87,11 @@
 
   /* --- 引用块 --- */
   blockquote {
-    @apply not-italic border-transparent relative;
+    @apply relative border-transparent not-italic;
     font-weight: inherit;
 
     &:before {
-      @apply content-[''] absolute left-0 block transition bg-(--btn-regular-bg) h-full w-1 rounded-full;
+      @apply absolute left-0 block h-full w-1 rounded-full bg-(--btn-regular-bg) transition content-[''];
     }
 
     p:before,
@@ -103,7 +102,7 @@
 
   /* --- 表格样式 --- */
   .table-wrapper {
-    @apply w-full overflow-x-auto m-0 rounded-(--radius-large);
+    @apply m-0 w-full overflow-x-auto rounded-(--radius-large);
     -webkit-overflow-scrolling: touch;
 
     /* --- 滚动条样式 --- */
@@ -201,7 +200,7 @@
   }
 
   table {
-    @apply w-full border-separate m-0 bg-(--card-bg);
+    @apply m-0 w-full border-separate bg-(--card-bg);
     border-spacing: 0;
 
     border: 1px solid var(--line-divider);
@@ -243,7 +242,7 @@
 
   /* --- 数学公式样式 --- */
   .katex-display {
-    @apply w-full overflow-x-auto overflow-y-hidden box-border my-4;
+    @apply my-4 box-border w-full overflow-x-auto overflow-y-hidden;
     padding-bottom: 6px;
     padding-top: 0.5rem;
     -webkit-overflow-scrolling: touch;

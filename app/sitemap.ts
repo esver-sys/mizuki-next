@@ -5,10 +5,47 @@ import { getAllPosts } from "@/lib/content";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.siteURL;
-  const featurePaths = Object.entries(siteConfig.featurePages).filter(([, enabled]) => enabled).map(([key]) => ({ anime: "anime", diary: "diary", friends: "friends", projects: "projects", skills: "skills", timeline: "timeline", albums: "albums", devices: "devices", aiTools: "ai-tools" })[key]).filter((path): path is string => Boolean(path));
+  const featurePaths = Object.entries(siteConfig.featurePages)
+    .filter(([, enabled]) => enabled)
+    .map(
+      ([key]) =>
+        ({
+          anime: "anime",
+          diary: "diary",
+          friends: "friends",
+          projects: "projects",
+          skills: "skills",
+          timeline: "timeline",
+          albums: "albums",
+          devices: "devices",
+          aiTools: "ai-tools",
+        })[key]
+    )
+    .filter((path): path is string => Boolean(path));
   const staticPaths = ["", "archive", "about", "rss", "atom", ...featurePaths];
-  const pages: MetadataRoute.Sitemap = staticPaths.map((route) => ({ url: new URL(`/${route}${route ? "/" : ""}`, base).toString(), lastModified: new Date(), changeFrequency: route ? "monthly" : "daily", priority: route ? .7 : 1 }));
-  const posts: MetadataRoute.Sitemap = (await getAllPosts()).filter((post) => !post.data.draft && !post.data.encrypted).map((post) => ({ url: new URL(post.url, base).toString(), lastModified: post.data.updated ?? post.data.published, changeFrequency: "monthly", priority: .8 }));
-  const albums: MetadataRoute.Sitemap = siteConfig.featurePages.albums ? (await getAlbums()).filter((album) => !album.password).map((album) => ({ url: new URL(`/albums/${album.id}/`, base).toString(), lastModified: new Date(album.date), changeFrequency: "yearly", priority: .5 })) : [];
+  const pages: MetadataRoute.Sitemap = staticPaths.map((route) => ({
+    url: new URL(`/${route}${route ? "/" : ""}`, base).toString(),
+    lastModified: new Date(),
+    changeFrequency: route ? "monthly" : "daily",
+    priority: route ? 0.7 : 1,
+  }));
+  const posts: MetadataRoute.Sitemap = (await getAllPosts())
+    .filter((post) => !post.data.draft && !post.data.encrypted)
+    .map((post) => ({
+      url: new URL(post.url, base).toString(),
+      lastModified: post.data.updated ?? post.data.published,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    }));
+  const albums: MetadataRoute.Sitemap = siteConfig.featurePages.albums
+    ? (await getAlbums())
+        .filter((album) => !album.password)
+        .map((album) => ({
+          url: new URL(`/albums/${album.id}/`, base).toString(),
+          lastModified: new Date(album.date),
+          changeFrequency: "yearly",
+          priority: 0.5,
+        }))
+    : [];
   return [...pages, ...posts, ...albums];
 }

@@ -12,7 +12,10 @@ test("encryption implementation uses AES-256-GCM and fresh random nonces", async
 });
 
 test("encrypted fixtures keep password-protected content out of home summaries", async () => {
-  const source = await readFile(new URL("../src/components/features/PostList.tsx", import.meta.url), "utf8");
+  const source = await readFile(
+    new URL("../src/components/features/PostList.tsx", import.meta.url),
+    "utf8"
+  );
   assert.match(source, /hideHomeContent/);
   assert.match(source, /password protected/i);
 });

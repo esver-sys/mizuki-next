@@ -1,57 +1,50 @@
 ---
-title: Simple Guides for Mizuki
+title: Mizuki 使用指南与配置说明
 published: 2024-04-01
-description: "How to use this blog template."
+description: "如何配置和使用本博客主题。"
 image: "./cover.webp"
-tags: ["Mizuki", "Blogging", "Customization"]
-category: Guides
+tags: ["Mizuki", "博客", "使用指南"]
+category: 指南
 draft: false
 ---
 
+本博客模板基于 [Astro](https://astro.build/) 与 Next.js 开发。关于框架本身的详细用法，您可以查阅 [Astro 文档](https://docs.astro.build/)。
 
-
-This blog template is built with [Astro](https://astro.build/). For the things that are not mentioned in this guide, you may find the answers in the [Astro Docs](https://docs.astro.build/).
-
-## Front-matter of Posts
+## 文章 Front-matter 配置
 
 ```yaml
 ---
-title: My First Blog Post
+title: 我的第一篇文章
 published: 2023-09-09
-description: This is the first post of my new Astro blog.
+description: 这是我的第一篇博客文章摘要。
 image: ./cover.jpg
-tags: [Foo, Bar]
-category: Front-end
+tags: [前端, Mizuki]
+category: 笔记
 draft: false
 ---
 ```
 
+| 属性字段      | 描述说明                                                                                                                                                                     |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | 文章标题。                                                                                                                                                                   |
+| `published`   | 文章发布日期。                                                                                                                                                               |
+| `pinned`      | 是否将该文章置顶到列表最上方。                                                                                                                                               |
+| `priority`    | 置顶文章的优先级。数值越小优先级越高（0, 1, 2...）。                                                                                                                         |
+| `description` | 文章简短摘要，展示在首页文章列表中。                                                                                                                                         |
+| `image`       | 文章封面图路径。<br/>1. 以 `http://` 或 `https://` 开头：使用网络外链图片<br/>2. 以 `/` 开头：引用 `public` 目录下的静态图片<br/>3. 无上述前缀：相对于当前 Markdown 文件路径 |
+| `tags`        | 文章标签列表。                                                                                                                                                               |
+| `category`    | 文章分类。                                                                                                                                                                   |
+| `licenseName` | 文章内容的版权许可协议名称。                                                                                                                                                 |
+| `author`      | 文章作者。                                                                                                                                                                   |
+| `sourceLink`  | 文章转摘或原文参考链接。                                                                                                                                                     |
+| `draft`       | 是否为草稿，设置为 `true` 时在生产环境中隐藏。                                                                                                                               |
 
+## 文章文件存放目录
 
-
-| Attribute     | Description                                                                                                                                                                                                 |
-|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `title`       | The title of the post.                                                                                                                                                                                      |
-| `published`   | The date the post was published.                                                                                                                                                                            |
-| `pinned`      | Whether this post is pinned to the top of the post list.                                                                                                                                                   |
-| `priority`    | The priority of the pinned post. Smaller value means higher priority (0, 1, 2...).                                                                                                                          |
-| `description` | A short description of the post. Displayed on index page.                                                                                                                                                   |
-| `image`       | The cover image path of the post.<br/>1. Start with `http://` or `https://`: Use web image<br/>2. Start with `/`: For image in `public` dir<br/>3. With none of the prefixes: Relative to the markdown file |
-| `tags`        | The tags of the post.                                                                                                                                                                                       |
-| `category`    | The category of the post.                                                                                                                                                                                   |
-| `licenseName` | The license name for the post content.                                                                                                                                                                      |
-| `author`      | The author of the post.                                                                                                                                                                                     |
-| `sourceLink`  | The source link or reference for the post content.                                                                                                                                                          |
-| `draft`       | If this post is still a draft, which won't be displayed.                                                                                                                                                    |
-
-## Where to Place the Post Files
-
-
-
-Your post files should be placed in `src/content/posts/` directory. You can also create sub-directories to better organize your posts and assets.
+所有文章文件需存放在 `content/posts/` 目录下。您也可以创建子文件夹来更好地组织文章与其资源文件。
 
 ```
-src/content/posts/
+content/posts/
 ├── post-1.md
 └── post-2/
     ├── cover.webp

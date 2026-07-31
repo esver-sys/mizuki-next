@@ -21,50 +21,218 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
   const home = pathname === "/";
   useEffect(() => {
     const stored = localStorage.getItem("theme");
-    const nextDark = stored === "dark" || (!stored && matchMedia("(prefers-color-scheme: dark)").matches);
+    const nextDark =
+      stored === "dark" || (!stored && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.classList.toggle("dark", nextDark);
     setDark(nextDark);
   }, []);
   useEffect(() => {
     const handler = () => root.current?.classList.toggle("scrolled", !home || scrollY > 50);
-    handler(); addEventListener("scroll", handler, { passive: true });
+    handler();
+    addEventListener("scroll", handler, { passive: true });
     return () => removeEventListener("scroll", handler);
   }, [home]);
   const results = useMemo(() => {
     const term = query.toLowerCase().trim();
     if (!term) return [];
-    return posts.filter((post) => `${post.data.title} ${post.data.description} ${post.data.tags.join(" ")}`.toLowerCase().includes(term)).slice(0, 8);
+    return posts
+      .filter((post) =>
+        `${post.data.title} ${post.data.description} ${post.data.tags.join(" ")}`
+          .toLowerCase()
+          .includes(term)
+      )
+      .slice(0, 8);
   }, [posts, query]);
   const toggleTheme = () => {
     const value = !dark;
-    const update = () => { document.documentElement.classList.toggle("dark", value); localStorage.setItem("theme", value ? "dark" : "light"); setDark(value); };
-    if ("startViewTransition" in document) (document as Document & { startViewTransition: (fn: () => void) => void }).startViewTransition(update); else update();
+    const update = () => {
+      document.documentElement.classList.toggle("dark", value);
+      localStorage.setItem("theme", value ? "dark" : "light");
+      setDark(value);
+    };
+    if ("startViewTransition" in document)
+      (
+        document as Document & { startViewTransition: (fn: () => void) => void }
+      ).startViewTransition(update);
+    else update();
   };
-  return <div id="navbar" ref={root} className="group z-50 onload-animation" data-transparent-mode={siteConfig.banner.navbar?.transparentMode ?? "semi"} data-is-home={home}>
-    <div className="!overflow-visible mx-auto flex h-[4.5rem] max-w-[var(--page-width)] items-center justify-between px-4">
-      <Link href="/" className="btn-plain scale-animation flex h-10 shrink-0 items-center rounded-lg px-5 font-bold active:scale-95">
-        <img src={`/${siteConfig.navbarTitle?.icon ?? "assets/home/home.webp"}`} alt="" className="mr-2 h-7 w-7 object-contain" /><span>{siteConfig.navbarTitle?.text ?? siteConfig.title}</span>
-      </Link>
-      <nav className="hidden items-center space-x-1 md:flex" aria-label="Primary navigation">
-        {navigationLinks.map((link) => <div className="dropdown-container group relative" key={`${link.name}-${link.url}`}>
-          {link.children?.length ? <button type="button" className="btn-plain scale-animation flex h-11 items-center rounded-lg px-4 font-bold"><Icon icon={link.icon ?? "material-symbols:link"} className="mr-2" />{link.name}<Icon icon="material-symbols:keyboard-arrow-down-rounded" className="dropdown-arrow ml-1 text-xl" /></button> : <Link href={link.url} className="btn-plain scale-animation flex h-11 items-center rounded-lg px-4 font-bold"><Icon icon={link.icon ?? "material-symbols:link"} className="mr-2" />{link.name}</Link>}
-          {link.children?.length ? <div className="dropdown-menu"><div className="dropdown-content">{link.children.map((child) => <Link key={`${child.name}-${child.url}`} href={child.url} target={child.external ? "_blank" : undefined} rel={child.external ? "noopener noreferrer" : undefined} className="dropdown-item"><span className="flex items-center"><Icon icon={child.icon ?? "material-symbols:link"} className="mr-2" />{child.name}</span></Link>)}</div></div> : null}
-        </div>)}
-      </nav>
-      <div className="flex items-center gap-1">
-        <button className="btn-plain scale-animation h-11 w-11 rounded-lg" aria-label="Search" onClick={() => { setSearch(!search); setMenu(false); setSettings(false); }}><Search size={20} /></button>
-        <button className="btn-plain scale-animation h-11 w-11 rounded-lg" aria-label="Display settings" onClick={() => { setSettings(!settings); setMenu(false); setSearch(false); }}><Palette size={20} /></button>
-        <button className="btn-plain scale-animation h-11 w-11 rounded-lg" aria-label={dark ? "Use light theme" : "Use dark theme"} onClick={toggleTheme}>{dark ? <Sun size={20} /> : <Moon size={20} />}</button>
-        <button className="btn-plain scale-animation h-11 w-11 rounded-lg md:hidden" aria-label="Menu" onClick={() => { setMenu(!menu); setSearch(false); setSettings(false); }}>{menu ? <X size={20} /> : <Menu size={20} />}</button>
+  return (
+    <div
+      id="navbar"
+      ref={root}
+      className="group onload-animation z-50"
+      data-transparent-mode={siteConfig.banner.navbar?.transparentMode ?? "semi"}
+      data-is-home={home}
+    >
+      <div className="mx-auto flex h-[4.5rem] max-w-[var(--page-width)] items-center justify-between !overflow-visible px-4">
+        <Link
+          href="/"
+          className="btn-plain scale-animation flex h-10 shrink-0 items-center rounded-lg px-5 font-bold active:scale-95"
+        >
+          <img
+            src={`/${siteConfig.navbarTitle?.icon ?? "assets/home/home.webp"}`}
+            alt=""
+            className="mr-2 h-7 w-7 object-contain"
+          />
+          <span>{siteConfig.navbarTitle?.text ?? siteConfig.title}</span>
+        </Link>
+        <nav className="hidden items-center space-x-1 md:flex" aria-label="Primary navigation">
+          {navigationLinks.map((link) => (
+            <div className="dropdown-container group relative" key={`${link.name}-${link.url}`}>
+              {link.children?.length ? (
+                <button
+                  type="button"
+                  className="btn-plain scale-animation flex h-11 items-center rounded-lg px-4 font-bold"
+                >
+                  <Icon icon={link.icon ?? "material-symbols:link"} className="mr-2" />
+                  {link.name}
+                  <Icon
+                    icon="material-symbols:keyboard-arrow-down-rounded"
+                    className="dropdown-arrow ml-1 text-xl"
+                  />
+                </button>
+              ) : (
+                <Link
+                  href={link.url}
+                  className="btn-plain scale-animation flex h-11 items-center rounded-lg px-4 font-bold"
+                >
+                  <Icon icon={link.icon ?? "material-symbols:link"} className="mr-2" />
+                  {link.name}
+                </Link>
+              )}
+              {link.children?.length ? (
+                <div className="dropdown-menu">
+                  <div className="dropdown-content">
+                    {link.children.map((child) => (
+                      <Link
+                        key={`${child.name}-${child.url}`}
+                        href={child.url}
+                        target={child.external ? "_blank" : undefined}
+                        rel={child.external ? "noopener noreferrer" : undefined}
+                        className="dropdown-item"
+                      >
+                        <span className="flex items-center">
+                          <Icon icon={child.icon ?? "material-symbols:link"} className="mr-2" />
+                          {child.name}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1">
+          <button
+            className="btn-plain scale-animation h-11 w-11 rounded-lg"
+            aria-label="搜索"
+            onClick={() => {
+              setSearch(!search);
+              setMenu(false);
+              setSettings(false);
+            }}
+          >
+            <Search size={20} />
+          </button>
+          <button
+            className="btn-plain scale-animation h-11 w-11 rounded-lg"
+            aria-label="显示设置"
+            onClick={() => {
+              setSettings(!settings);
+              setMenu(false);
+              setSearch(false);
+            }}
+          >
+            <Palette size={20} />
+          </button>
+          <button
+            className="btn-plain scale-animation h-11 w-11 rounded-lg"
+            aria-label={dark ? "Use light theme" : "Use dark theme"}
+            onClick={toggleTheme}
+          >
+            {dark ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+          <button
+            className="btn-plain scale-animation h-11 w-11 rounded-lg md:hidden"
+            aria-label="菜单"
+            onClick={() => {
+              setMenu(!menu);
+              setSearch(false);
+              setSettings(false);
+            }}
+          >
+            {menu ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+        {search && (
+          <div
+            id="search-panel"
+            className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(28rem,calc(100vw-2rem))] p-3"
+          >
+            <label className="sr-only" htmlFor="site-search">
+              搜索文章
+            </label>
+            <input
+              id="site-search"
+              autoFocus
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="搜索文章..."
+              className="w-full rounded-lg bg-[var(--btn-regular-bg)] px-4 py-3 outline-none focus:ring-2 focus:ring-[var(--primary)]"
+            />
+            <div className="mt-2 max-h-80 overflow-y-auto">
+              {results.map((post) => (
+                <button
+                  key={post.slug}
+                  className="btn-plain block w-full rounded-lg px-3 py-2 text-left"
+                  onClick={() => {
+                    setSearch(false);
+                    router.push(post.url);
+                  }}
+                >
+                  {post.data.title}
+                  <span className="text-50 block text-xs">{post.data.description}</span>
+                </button>
+              ))}
+              {query && !results.length && <p className="text-50 p-4 text-center">暂无相关结果</p>}
+            </div>
+          </div>
+        )}
+        {settings && <SettingsPanel onClose={() => setSettings(false)} />}
+        {menu && (
+          <div
+            id="nav-menu-panel"
+            className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(24rem,calc(100vw-2rem))] p-3 md:hidden"
+          >
+            {navigationLinks.map((link) => (
+              <div key={link.name}>
+                <Link
+                  href={link.url}
+                  className="btn-plain flex w-full items-center rounded-lg px-3 py-2.5 font-bold"
+                  onClick={() => setMenu(false)}
+                >
+                  <Icon icon={link.icon ?? "material-symbols:link"} className="mr-3" />
+                  {link.name}
+                </Link>
+                {link.children?.map((child) => (
+                  <Link
+                    key={child.name}
+                    href={child.url}
+                    className="btn-plain ml-6 flex items-center rounded-lg px-3 py-2"
+                    onClick={() => setMenu(false)}
+                  >
+                    <Icon icon={child.icon ?? "material-symbols:link"} className="mr-3" />
+                    {child.name}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
-      {search && <div id="search-panel" className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(28rem,calc(100vw-2rem))] p-3">
-        <label className="sr-only" htmlFor="site-search">Search posts</label><input id="site-search" autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search posts..." className="w-full rounded-lg bg-[var(--btn-regular-bg)] px-4 py-3 outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-        <div className="mt-2 max-h-80 overflow-y-auto">{results.map((post) => <button key={post.slug} className="btn-plain block w-full rounded-lg px-3 py-2 text-left" onClick={() => { setSearch(false); router.push(post.url); }}>{post.data.title}<span className="block text-xs text-50">{post.data.description}</span></button>)}{query && !results.length && <p className="p-4 text-center text-50">No results</p>}</div>
-      </div>}
-      {settings && <SettingsPanel onClose={() => setSettings(false)} />}
-      {menu && <div id="nav-menu-panel" className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(24rem,calc(100vw-2rem))] p-3 md:hidden">{navigationLinks.map((link) => <div key={link.name}><Link href={link.url} className="btn-plain flex w-full items-center rounded-lg px-3 py-2.5 font-bold" onClick={() => setMenu(false)}><Icon icon={link.icon ?? "material-symbols:link"} className="mr-3" />{link.name}</Link>{link.children?.map((child) => <Link key={child.name} href={child.url} className="btn-plain ml-6 flex items-center rounded-lg px-3 py-2" onClick={() => setMenu(false)}><Icon icon={child.icon ?? "material-symbols:link"} className="mr-3" />{child.name}</Link>)}</div>)}</div>}
     </div>
-  </div>;
+  );
 }
 
 function SettingsPanel({ onClose }: { onClose: () => void }) {
@@ -72,9 +240,13 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
   const [mode, setMode] = useState(siteConfig.wallpaperMode.defaultMode);
   const [layout, setLayout] = useState(siteConfig.postListLayout.defaultMode);
   const applyMode = useCallback((value: string) => {
-    setMode(value as typeof mode); localStorage.setItem("wallpaper-mode", value);
+    setMode(value as typeof mode);
+    localStorage.setItem("wallpaper-mode", value);
     document.body.classList.toggle("no-banner-mode", value === "none");
-    document.body.classList.toggle("wallpaper-transparent", value === "fullscreen" || value === "overlay");
+    document.body.classList.toggle(
+      "wallpaper-transparent",
+      value === "fullscreen" || value === "overlay"
+    );
     document.body.classList.toggle("fullscreen-banner", value === "fullscreen");
   }, []);
   const applyLayout = useCallback((value: "list" | "grid") => {
@@ -85,15 +257,81 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const storedHue = Number(localStorage.getItem("hue"));
     const storedMode = localStorage.getItem("wallpaper-mode");
-    if (Number.isFinite(storedHue) && storedHue >= 0) { setHue(storedHue); document.documentElement.style.setProperty("--hue", String(storedHue)); }
+    if (Number.isFinite(storedHue) && storedHue >= 0) {
+      setHue(storedHue);
+      document.documentElement.style.setProperty("--hue", String(storedHue));
+    }
     if (storedMode) applyMode(storedMode);
     const storedLayout = localStorage.getItem("postListLayout");
     if (storedLayout === "list" || storedLayout === "grid") applyLayout(storedLayout);
   }, [applyLayout, applyMode]);
-  return <div id="display-setting" className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(22rem,calc(100vw-2rem))] p-5">
-    <div className="mb-4 flex items-center justify-between"><h2 className="font-bold">Display Settings</h2><button className="btn-plain h-8 w-8 rounded-lg" onClick={onClose} aria-label="Close settings"><X size={16} /></button></div>
-    <label className="block text-sm font-medium">Theme color</label><input aria-label="Theme color hue" type="range" min="0" max="360" value={hue} onChange={(event) => { const value = Number(event.target.value); setHue(value); document.documentElement.style.setProperty("--hue", String(value)); localStorage.setItem("hue", String(value)); }} className="mt-2 w-full accent-[var(--primary)]" />
-    <label className="mt-5 block text-sm font-medium">Wallpaper</label><div className="mt-2 grid grid-cols-3 gap-2">{["banner", "fullscreen", "none"].map((value) => <button key={value} className={`rounded-lg px-2 py-2 text-xs font-medium ${mode === value ? "bg-[var(--primary)] text-white" : "btn-regular"}`} onClick={() => applyMode(value)}>{value}</button>)}</div>
-    {siteConfig.postListLayout.enable && siteConfig.postListLayout.allowSwitch && <><label className="mt-5 block text-sm font-medium">Post layout</label><div className="mt-2 grid grid-cols-2 gap-2" role="group" aria-label="Post layout"><button type="button" className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm ${layout === "list" ? "bg-[var(--primary)] text-white" : "btn-regular"}`} aria-pressed={layout === "list"} onClick={() => applyLayout("list")}><List size={16} />List</button><button type="button" className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm ${layout === "grid" ? "bg-[var(--primary)] text-white" : "btn-regular"}`} aria-pressed={layout === "grid"} onClick={() => applyLayout("grid")}><Grid2X2 size={16} />Grid</button></div></>}
-  </div>;
+  return (
+    <div
+      id="display-setting"
+      className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(22rem,calc(100vw-2rem))] p-5"
+    >
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="font-bold">显示设置</h2>
+        <button className="btn-plain h-8 w-8 rounded-lg" onClick={onClose} aria-label="关闭设置">
+          <X size={16} />
+        </button>
+      </div>
+      <label className="block text-sm font-medium">主题颜色</label>
+      <input
+        aria-label="主题色相"
+        type="range"
+        min="0"
+        max="360"
+        value={hue}
+        onChange={(event) => {
+          const value = Number(event.target.value);
+          setHue(value);
+          document.documentElement.style.setProperty("--hue", String(value));
+          localStorage.setItem("hue", String(value));
+        }}
+        className="mt-2 w-full accent-[var(--primary)]"
+      />
+      <label className="mt-5 block text-sm font-medium">壁纸模式</label>
+      <div className="mt-2 grid grid-cols-3 gap-2">
+        {[
+          ["banner", "横幅"],
+          ["fullscreen", "全屏"],
+          ["none", "隐藏"],
+        ].map(([value, label]) => (
+          <button
+            key={value}
+            className={`rounded-lg px-2 py-2 text-xs font-medium ${mode === value ? "bg-[var(--primary)] text-white" : "btn-regular"}`}
+            onClick={() => applyMode(value)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {siteConfig.postListLayout.enable && siteConfig.postListLayout.allowSwitch && (
+        <>
+          <label className="mt-5 block text-sm font-medium">文章布局</label>
+          <div className="mt-2 grid grid-cols-2 gap-2" role="group" aria-label="Post layout">
+            <button
+              type="button"
+              className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm ${layout === "list" ? "bg-[var(--primary)] text-white" : "btn-regular"}`}
+              aria-pressed={layout === "list"}
+              onClick={() => applyLayout("list")}
+            >
+              <List size={16} />
+              列表
+            </button>
+            <button
+              type="button"
+              className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm ${layout === "grid" ? "bg-[var(--primary)] text-white" : "btn-regular"}`}
+              aria-pressed={layout === "grid"}
+              onClick={() => applyLayout("grid")}
+            >
+              <Grid2X2 size={16} />
+              网格
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
 }

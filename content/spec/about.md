@@ -1,49 +1,42 @@
-
-This website is built with the **Astro** framework using the [Mizuki](https://github.com/LyraVoid/Mizuki) theme.
+本网站基于 **Astro** / **Next.js** 框架与 [Mizuki](https://github.com/LyraVoid/Mizuki) 博客主题构建。
 
 ::github{repo="LyraVoid/Mizuki"}
 
-## 🌟 Theme Features
+## 🌟 主题特性
 
-### 🎨 Design & User Experience
-- **Modern & Elegant Design** - Clean, minimalist interface with beautiful typography
-- **Fully Responsive** - Optimized for all devices from mobile to desktop
-- **Dark/Light Mode** - Automatic theme switching with smooth transitions
-- **Beautiful Typography** - Enhanced readability with JetBrains Mono font
-- **Smooth Animations** - Fluid page transitions and interactive elements
+### 🎨 设计与用户体验
 
-### 🔍 Content & Search
-- **Advanced Search** - Powered by [Pagefind](https://pagefind.app/) for fast, accurate results
-- **Enhanced Markdown** - Extended syntax with code highlighting and math support
-- **Interactive Table of Contents** - Auto-scroll navigation for long articles
-- **RSS Feed Generation** - Stay updated with automatic feed generation
-- **Reading Time Estimation** - Know how long articles take to read
-- **Post Categorization** - Organize content with tags and categories
+- **现代美观设计** - 简洁大方的界面，优雅的视觉呈现与排版
+- **全设备响应式** - 完美适配从移动端到桌面端的所有屏幕尺寸
+- **暗黑/亮色模式** - 自动无缝切换色彩主题，提供流畅过渡效果
+- **精美字体排版** - 搭配 JetBrains Mono 代码字体，显著提升阅读舒适度
+- **流畅交互动画** - 细腻的页面转场与丰富的悬浮交互反馈
 
+### 🔍 内容与搜索
 
+- **高效全局搜索** - 原生支持快速准确的文章与标签检索
+- **增强型 Markdown** - 扩展语法支持，内置语法高亮与数学公式渲染
+- **交互式文章目录** - 动态跟读定位与目录跳转，专为长文优化
+- **自动化 RSS 订阅** - 支持 RSS/Atom Feed 自动生成，随时获取更新
+- **预计阅读时长** - 智能计算文章字数与预估阅读所需时间
+- **分类与标签归档** - 灵活多维度的标签与分类管理体系
 
-### 📱 Special Pages
-- **Anime Tracking Page** - Track your anime watching progress with ratings
-- **Friends Links Page** - Showcase friend websites with beautiful cards
-- **Diary/Moments Page** - Share life moments like social media posts
-- **Archive Page** - Organized timeline view of all posts
-- **About Page** - Customizable personal introduction (this page!)
+### 📱 独具特色的专用页面
 
-### 🛠 Technical Features
-- **Enhanced Code Blocks** - Powered by [Expressive Code](https://expressive-code.com/)
-- **Math Support** - LaTeX rendering with KaTeX for mathematical expressions
-- **Image Optimization** - PhotoSwipe gallery with lazy loading
-- **SEO Optimized** - Built-in sitemap and meta tags for better search visibility
-- **Performance Optimized** - Fast loading with caching and optimization
-- **Comment System Ready** - Integration support for Twikoo comments
+- **追番记录页面** - 记录与展示二次元追番进度、评分与观影状态
+- **友情链接页面** - 以精美卡片展示友联与优质网站
+- **日记与动态** - 像社交媒体一样随时随地分享生活点滴
+- **时间线页面** - 梳理成长历程与重要里程碑节点
+- **关于我们页面** - 高度自定义的个人介绍页（即本页！）
 
-### 🎯 Advanced Markdown Features
-- **Callouts & Admonitions** - Beautiful info boxes with `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`
-- **Mathematical Equations** - Write LaTeX math with `$inline$` and `$$block$$` syntax
-- **GitHub Cards** - Embed repository cards with `::github{repo="user/repo"}`
-- **Syntax Highlighting** - Advanced code highlighting with line numbers
-- **Copy Code Buttons** - Easy code copying functionality
+### 🛠 强大技术底座
+
+- **高级代码块支持** - 内置集成代码高亮与复制功能
+- **数学公式支持** - 集成 KaTeX，轻松渲染 LaTeX 数学公式
+- **图片画廊优化** - 支持图片灯箱预览与懒加载
+- **SEO 搜索引擎优化** - 自动生成站点地图与 Open Graph 预览卡片
+- **极佳构建性能** - 基于现代打包与构建优化，毫秒级快速加载
 
 ---
 
-*Built with ❤️ using Astro and inspired by modern web design principles.*
+_Built with ❤️ inspired by modern web design principles._

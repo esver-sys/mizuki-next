@@ -19,8 +19,19 @@ import { unified } from "unified";
 import { visit } from "unist-util-visit";
 import { permalinkConfig } from "@/config";
 import type { Heading, Image } from "mdast";
-import type { MarkdownHeading, PostEntry, PostFrontmatter, PostSummary, RenderedMarkdown } from "./content-types";
-import { rehypeImageLinks, rehypeMizukiComponents, remarkDiagrams, remarkMizukiDirectives } from "./markdown-plugins";
+import type {
+  MarkdownHeading,
+  PostEntry,
+  PostFrontmatter,
+  PostSummary,
+  RenderedMarkdown,
+} from "./content-types";
+import {
+  rehypeImageLinks,
+  rehypeMizukiComponents,
+  remarkDiagrams,
+  remarkMizukiDirectives,
+} from "./markdown-plugins";
 
 const contentRoot = path.join(process.cwd(), "content");
 const postsRoot = path.join(contentRoot, "posts");
@@ -36,7 +47,11 @@ async function markdownFiles(directory: string): Promise<string[]> {
 }
 
 function normalizeSlug(file: string, root = postsRoot) {
-  return path.relative(root, file).replaceAll("\\", "/").replace(/\.mdx?$/, "").replace(/\/index$/, "");
+  return path
+    .relative(root, file)
+    .replaceAll("\\", "/")
+    .replace(/\.mdx?$/, "")
+    .replace(/\/index$/, "");
 }
 
 function parseDate(value: unknown, fallback?: Date) {
@@ -46,7 +61,8 @@ function parseDate(value: unknown, fallback?: Date) {
 }
 
 function frontmatter(data: Record<string, unknown>): PostFrontmatter {
-  if (typeof data.title !== "string" || !data.title.trim()) throw new Error("Post title is required");
+  if (typeof data.title !== "string" || !data.title.trim())
+    throw new Error("Post title is required");
   if (!data.published) throw new Error(`Post ${data.title} is missing published`);
   return {
     title: data.title,
@@ -101,30 +117,54 @@ function postUrl(post: { slug: string; data: PostFrontmatter }, numericId = 0) {
 
 function wordCount(body: string) {
   const clean = body.replace(/```[\s\S]*?```/g, "").replace(/`[^`]+`/g, "");
-  const cjk = clean.match(/[\u4e00-\u9fa5\u3040-\u30ff\uac00-\ud7af\u3000-\u303f\uff00-\uffef]/g)?.length ?? 0;
-  return cjk + clean.replace(/[\u4e00-\u9fa5\u3040-\u30ff\uac00-\ud7af\u3000-\u303f\uff00-\uffef]/g, " ").split(/\s+/).filter(Boolean).length;
+  const cjk =
+    clean.match(/[\u4e00-\u9fa5\u3040-\u30ff\uac00-\ud7af\u3000-\u303f\uff00-\uffef]/g)?.length ??
+    0;
+  return (
+    cjk +
+    clean
+      .replace(/[\u4e00-\u9fa5\u3040-\u30ff\uac00-\ud7af\u3000-\u303f\uff00-\uffef]/g, " ")
+      .split(/\s+/)
+      .filter(Boolean).length
+  );
 }
 
 export const getAllPosts = cache(async (): Promise<PostEntry[]> => {
   const files = await markdownFiles(postsRoot);
-  const initial: PostEntry[] = await Promise.all(files.map(async (file): Promise<PostEntry> => {
-    const parsed = matter(await readFile(file, "utf8"));
-    const data = frontmatter(parsed.data);
-    const slug = normalizeSlug(file);
-    const stats = readingTime(parsed.content);
-    return {
-      id: `${slug}.md`, slug, filePath: file, body: parsed.content, data,
-      url: "", cover: publicPostImage(data.image, slug), words: wordCount(parsed.content), minutes: Math.max(1, Math.ceil(stats.minutes)),
-    };
-  }));
+  const initial: PostEntry[] = await Promise.all(
+    files.map(async (file): Promise<PostEntry> => {
+      const parsed = matter(await readFile(file, "utf8"));
+      const data = frontmatter(parsed.data);
+      const slug = normalizeSlug(file);
+      const stats = readingTime(parsed.content);
+      return {
+        id: `${slug}.md`,
+        slug,
+        filePath: file,
+        body: parsed.content,
+        data,
+        url: "",
+        cover: publicPostImage(data.image, slug),
+        words: wordCount(parsed.content),
+        minutes: Math.max(1, Math.ceil(stats.minutes)),
+      };
+    })
+  );
 
-  const visible = initial.filter((post) => process.env.NODE_ENV !== "production" || !post.data.draft);
-  const numeric = [...visible].sort((a, b) => a.data.published.getTime() - b.data.published.getTime());
-  numeric.forEach((post, index) => { post.url = postUrl(post, index + 1); });
+  const visible = initial.filter(
+    (post) => process.env.NODE_ENV !== "production" || !post.data.draft
+  );
+  const numeric = [...visible].sort(
+    (a, b) => a.data.published.getTime() - b.data.published.getTime()
+  );
+  numeric.forEach((post, index) => {
+    post.url = postUrl(post, index + 1);
+  });
   visible.sort((a, b) => {
     if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
     if (a.data.pinned && b.data.pinned) {
-      if (a.data.priority != null && b.data.priority != null) return a.data.priority - b.data.priority;
+      if (a.data.priority != null && b.data.priority != null)
+        return a.data.priority - b.data.priority;
       if (a.data.priority != null) return -1;
       if (b.data.priority != null) return 1;
     }
@@ -142,7 +182,13 @@ export const getPostByRoute = cache(async (segments: string[]) => {
   const posts = await getAllPosts();
   return posts.find((post) => {
     const url = post.url.replace(/^\/+|\/+$/g, "");
-    return post.slug === key || post.data.alias === key || post.data.permalink === key || url === key || url === `posts/${key}`;
+    return (
+      post.slug === key ||
+      post.data.alias === key ||
+      post.data.permalink === key ||
+      url === key ||
+      url === `posts/${key}`
+    );
   });
 });
 
@@ -152,7 +198,10 @@ export const getSpec = cache(async (name: string) => {
   return { body: parsed.content, data: parsed.data };
 });
 
-export async function renderMarkdown(markdown: string, post?: PostEntry): Promise<RenderedMarkdown> {
+export async function renderMarkdown(
+  markdown: string,
+  post?: PostEntry
+): Promise<RenderedMarkdown> {
   const headings: MarkdownHeading[] = [];
   const slugger = new GithubSlugger();
   const processor = unified()
@@ -164,17 +213,25 @@ export async function renderMarkdown(markdown: string, post?: PostEntry): Promis
     .use(remarkDiagrams)
     .use(() => (tree) => {
       visit(tree, "heading", (node: Heading) => {
-        const text = node.children.map((child) => "value" in child && typeof child.value === "string" ? child.value : "").join("").trim();
+        const text = node.children
+          .map((child) => ("value" in child && typeof child.value === "string" ? child.value : ""))
+          .join("")
+          .trim();
         headings.push({ depth: node.depth, slug: slugger.slug(text), text });
       });
       visit(tree, "image", (node: Image) => {
-        if (post && typeof node.url === "string") node.url = publicPostImage(node.url, post.slug) ?? node.url;
+        if (post && typeof node.url === "string")
+          node.url = publicPostImage(node.url, post.slug) ?? node.url;
       });
     })
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeSlug)
-    .use(rehypeAutolinkHeadings, { behavior: "append", content: { type: "text", value: "#" }, properties: { className: ["anchor"] } })
+    .use(rehypeAutolinkHeadings, {
+      behavior: "append",
+      content: { type: "text", value: "#" },
+      properties: { className: ["anchor"] },
+    })
     .use(rehypeKatex)
     .use(rehypeHighlight)
     .use(rehypeMizukiComponents)
@@ -199,12 +256,21 @@ export function toPostSummary(post: PostEntry): PostSummary {
 
 export async function categoryList() {
   const counts = new Map<string, number>();
-  for (const post of await getAllPosts()) counts.set(post.data.category || "Uncategorized", (counts.get(post.data.category || "Uncategorized") ?? 0) + 1);
-  return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count }));
+  for (const post of await getAllPosts())
+    counts.set(
+      post.data.category || "Uncategorized",
+      (counts.get(post.data.category || "Uncategorized") ?? 0) + 1
+    );
+  return [...counts]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, count]) => ({ name, count }));
 }
 
 export async function tagList() {
   const counts = new Map<string, number>();
-  for (const post of await getAllPosts()) for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
-  return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count }));
+  for (const post of await getAllPosts())
+    for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  return [...counts]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, count]) => ({ name, count }));
 }

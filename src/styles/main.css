@@ -20,7 +20,9 @@
 
 /* Migrate from v3 config */
 @theme {
-  --font-sans: var(--font-body), var(--font-cjk), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans:
+    var(--font-body), var(--font-cjk), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   --breakpoint-md: 768px;
   --breakpoint-lg: 1280px;
@@ -41,7 +43,14 @@ html {
   left: 0;
   right: 0;
   height: 180px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.3) 30%, rgba(255, 255, 255, 0.15) 60%, rgba(255, 255, 255, 0.05) 80%, transparent 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.3) 30%,
+    rgba(255, 255, 255, 0.15) 60%,
+    rgba(255, 255, 255, 0.05) 80%,
+    transparent 100%
+  );
   pointer-events: none;
   z-index: 20;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -49,12 +58,18 @@ html {
 
 /* 暗色主题下的渐变高光效果 */
 :root.dark .top-gradient-highlight {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 0.15) 60%, rgba(0, 0, 0, 0.05) 80%, transparent 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.3) 30%,
+    rgba(0, 0, 0, 0.15) 60%,
+    rgba(0, 0, 0, 0.05) 80%,
+    transparent 100%
+  );
 }
 
 @utility expand-animation {
-  @apply relative before:ease-out before:duration-75 before:transition-all active:bg-none hover:before:bg-(--btn-plain-bg-hover) active:before:bg-(--btn-plain-bg-active) z-0
-      before:absolute before:rounded-[inherit] before:inset-0 before:scale-[0.85] hover:before:scale-100 before:-z-10;
+  @apply relative z-0 before:absolute before:inset-0 before:-z-10 before:scale-[0.85] before:rounded-[inherit] before:transition-all before:duration-75 before:ease-out hover:before:scale-100 hover:before:bg-(--btn-plain-bg-hover) active:bg-none active:before:bg-(--btn-plain-bg-active);
 }
 
 @layer components {
@@ -182,12 +197,25 @@ html {
   .is-theme-transitioning:not(.use-view-transition) #navbar[data-transparent-mode] > div,
   .is-theme-transitioning:not(.use-view-transition) #navbar[data-transparent-mode].scrolled > div,
   .is-theme-transitioning:not(.use-view-transition) body.wallpaper-transparent #navbar > div,
-  .is-theme-transitioning:not(.use-view-transition) body.wallpaper-transparent #navbar[data-transparent-mode] > div,
-  .is-theme-transitioning:not(.use-view-transition) body.wallpaper-transparent #navbar[data-transparent-mode].scrolled > div,
+  .is-theme-transitioning:not(.use-view-transition)
+    body.wallpaper-transparent
+    #navbar[data-transparent-mode]
+    > div,
+  .is-theme-transitioning:not(.use-view-transition)
+    body.wallpaper-transparent
+    #navbar[data-transparent-mode].scrolled
+    > div,
   .is-theme-transitioning:not(.use-view-transition) #banner-wrapper ~ * #navbar > div,
-  .is-theme-transitioning:not(.use-view-transition) #banner-wrapper ~ * #navbar[data-transparent-mode] > div,
+  .is-theme-transitioning:not(.use-view-transition)
+    #banner-wrapper
+    ~ *
+    #navbar[data-transparent-mode]
+    > div,
   .is-theme-transitioning:not(.use-view-transition) body:has(#banner-wrapper) #navbar > div,
-  .is-theme-transitioning:not(.use-view-transition) body:has(#banner-wrapper) #navbar[data-transparent-mode] > div {
+  .is-theme-transitioning:not(.use-view-transition)
+    body:has(#banner-wrapper)
+    #navbar[data-transparent-mode]
+    > div {
     transition: none !important;
     backdrop-filter: none !important;
   }
@@ -226,21 +254,21 @@ html {
   }
 
   .card-base {
-    @apply rounded-(--radius-large) overflow-hidden bg-(--card-bg) transition-colors duration-150;
+    @apply overflow-hidden rounded-(--radius-large) bg-(--card-bg) transition-colors duration-150;
   }
   .card-base-transparent {
-    @apply rounded-(--radius-large) overflow-hidden bg-(--card-bg-transparent) backdrop-blur-sm transition-colors duration-150;
+    @apply overflow-hidden rounded-(--radius-large) bg-(--card-bg-transparent) backdrop-blur-sm transition-colors duration-150;
   }
 
   /* 卡片边框和微阴影效果 */
   .enable-card-border .card-base {
-    @apply transition-all duration-300 border border-(--line-divider) shadow-xs;
+    @apply border border-(--line-divider) shadow-xs transition-all duration-300;
   }
   .enable-card-border .card-base-transparent {
-    @apply transition-all duration-300 border border-(--line-divider) shadow-xs;
+    @apply border border-(--line-divider) shadow-xs transition-all duration-300;
   }
   .enable-card-border #navbar > div:not(.absolute) {
-    @apply transition-all duration-300 border shadow-xs;
+    @apply border shadow-xs transition-all duration-300;
     border-color: var(--line-divider) !important;
   }
 
@@ -312,31 +340,29 @@ html {
     transition: color 75ms ease-out !important;
   }
   .link {
-    @apply transition-colors duration-150 rounded-md p-1 -m-1 expand-animation;
+    @apply expand-animation -m-1 rounded-md p-1 transition-colors duration-150;
   }
   .link-lg {
-    @apply transition-colors duration-150 rounded-md p-1.5 -m-1.5 expand-animation;
+    @apply expand-animation -m-1.5 rounded-md p-1.5 transition-colors duration-150;
   }
   .float-panel {
-    @apply top-[5.25rem] rounded-(--radius-large) overflow-hidden bg-(--float-panel-bg) transition-colors duration-150 shadow-xl dark:shadow-none;
+    @apply top-[5.25rem] overflow-hidden rounded-(--radius-large) bg-(--float-panel-bg) shadow-xl transition-colors duration-150 dark:shadow-none;
   }
   .float-panel-closed {
-    @apply -translate-y-1 opacity-0 pointer-events-none;
+    @apply pointer-events-none -translate-y-1 opacity-0;
   }
   .search-panel mark {
     @apply bg-transparent text-(--primary);
   }
 
   .btn-card {
-    @apply transition-colors duration-150 flex items-center justify-center bg-(--card-bg) hover:bg-(--btn-card-bg-hover)
-        active:bg-(--btn-card-bg-active);
+    @apply flex items-center justify-center bg-(--card-bg) transition-colors duration-150 hover:bg-(--btn-card-bg-hover) active:bg-(--btn-card-bg-active);
   }
   .btn-card.disabled {
     @apply pointer-events-none text-black/10 dark:text-white/10;
   }
   .btn-plain {
-    @apply transition-colors duration-150 relative flex items-center justify-center bg-none
-        text-black/75 hover:text-(--primary) dark:text-white/75 dark:hover:text-(--primary);
+    @apply relative flex items-center justify-center bg-none text-black/75 transition-colors duration-150 hover:text-(--primary) dark:text-white/75 dark:hover:text-(--primary);
     &:not(.scale-animation) {
       @apply hover:bg-(--btn-plain-bg-hover) active:bg-(--btn-plain-bg-active);
     }
@@ -345,18 +371,16 @@ html {
     }
   }
   .btn-regular {
-    @apply transition-colors duration-150 flex items-center justify-center bg-(--btn-regular-bg) hover:bg-(--btn-regular-bg-hover) active:bg-(--btn-regular-bg-active)
-        text-(--btn-content) dark:text-white/75;
+    @apply flex items-center justify-center bg-(--btn-regular-bg) text-(--btn-content) transition-colors duration-150 hover:bg-(--btn-regular-bg-hover) active:bg-(--btn-regular-bg-active) dark:text-white/75;
   }
 
   .link-underline {
-    @apply transition-colors duration-150 underline decoration-2 decoration-dashed decoration-(--link-underline)
-        hover:decoration-(--link-hover) active:decoration-(--link-active) underline-offset-[0.25rem];
+    @apply underline decoration-(--link-underline) decoration-dashed decoration-2 underline-offset-[0.25rem] transition-colors duration-150 hover:decoration-(--link-hover) active:decoration-(--link-active);
   }
 
   .toc-hide,
   .toc-not-ready {
-    @apply opacity-0 pointer-events-none;
+    @apply pointer-events-none opacity-0;
   }
 
   /* #toc-inner-wrapper {
@@ -389,7 +413,7 @@ html {
 
   /* 悬浮TOC样式 */
   .floating-toc-item {
-    @apply flex items-center gap-2 py-2 px-2 rounded-lg text-sm leading-relaxed;
+    @apply flex items-center gap-2 rounded-lg px-2 py-2 text-sm leading-relaxed;
     @apply text-black/70 dark:text-white/70;
     @apply hover:bg-(--btn-plain-bg-hover) hover:text-(--primary);
     @apply transition-all duration-150;
@@ -401,25 +425,25 @@ html {
   }
 
   .floating-toc-badge {
-    @apply inline-flex items-center justify-center shrink-0;
-    @apply min-w-5 h-5 px-1 rounded-md;
+    @apply inline-flex shrink-0 items-center justify-center;
+    @apply h-5 min-w-5 rounded-md px-1;
     @apply bg-(--toc-badge-bg) text-(--btn-content);
     @apply text-xs font-semibold;
   }
 
   .floating-toc-dot {
-    @apply inline-block shrink-0 ml-1.5;
-    @apply w-2 h-2 rounded-sm bg-(--toc-badge-bg);
+    @apply ml-1.5 inline-block shrink-0;
+    @apply h-2 w-2 rounded-sm bg-(--toc-badge-bg);
   }
 
   .floating-toc-dot-small {
-    @apply inline-block shrink-0 ml-1.5;
-    @apply w-1.5 h-1.5 rounded-sm;
+    @apply ml-1.5 inline-block shrink-0;
+    @apply h-1.5 w-1.5 rounded-sm;
     @apply bg-black/10 dark:bg-white/15;
   }
 
   .floating-toc-text {
-    @apply overflow-hidden text-ellipsis whitespace-nowrap flex-1 min-w-0;
+    @apply min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap;
   }
 
   /* 下拉菜单样式 */
@@ -428,12 +452,12 @@ html {
   }
 
   .dropdown-menu {
-    @apply absolute top-full left-0 pt-2 opacity-0 invisible pointer-events-none transition-all duration-200 ease-out transform translate-y-[-8px] z-50;
+    @apply pointer-events-none invisible absolute top-full left-0 z-50 translate-y-[-8px] transform pt-2 opacity-0 transition-all duration-200 ease-out;
   }
 
   .dropdown-container:hover .dropdown-menu,
   .dropdown-container:focus-within .dropdown-menu {
-    @apply opacity-100 visible pointer-events-auto translate-y-0;
+    @apply pointer-events-auto visible translate-y-0 opacity-100;
   }
 
   .dropdown-container:hover .dropdown-arrow,
@@ -442,11 +466,11 @@ html {
   }
 
   .dropdown-content {
-    @apply bg-(--float-panel-bg) rounded-(--radius-large) shadow-xl dark:shadow-none border border-black/5 dark:border-white/10 py-2 min-w-[12rem];
+    @apply min-w-[12rem] rounded-(--radius-large) border border-black/5 bg-(--float-panel-bg) py-2 shadow-xl dark:border-white/10 dark:shadow-none;
   }
 
   .dropdown-item {
-    @apply flex items-center justify-between px-4 py-2.5 text-black/75 dark:text-white/75 hover:text-(--primary) hover:bg-(--btn-plain-bg-hover) transition-colors duration-150 font-medium;
+    @apply flex items-center justify-between px-4 py-2.5 font-medium text-black/75 transition-colors duration-150 hover:bg-(--btn-plain-bg-hover) hover:text-(--primary) dark:text-white/75;
   }
 
   .dropdown-item:first-child {
@@ -479,7 +503,7 @@ html {
 
   /* 无障碍支持 */
   .dropdown-container:focus-within .dropdown-menu {
-    @apply opacity-100 visible pointer-events-auto translate-y-0;
+    @apply pointer-events-auto visible translate-y-0 opacity-100;
   }
 
   .dropdown-item:focus {
@@ -491,18 +515,14 @@ html {
   }
 
   .meta-icon {
-    @apply w-8 h-8 transition-colors duration-150 rounded-md flex items-center justify-center bg-(--btn-regular-bg)
-        text-(--btn-content) mr-2;
+    @apply mr-2 flex h-8 w-8 items-center justify-center rounded-md bg-(--btn-regular-bg) text-(--btn-content) transition-colors duration-150;
   }
   .with-divider {
-    @apply before:content-['/'] before:ml-1.5 before:mr-1.5 before:text-(--meta-divider) before:text-sm
-        before:font-medium before:first-of-type:hidden before:transition-colors before:duration-150;
+    @apply before:mr-1.5 before:ml-1.5 before:text-sm before:font-medium before:text-(--meta-divider) before:transition-colors before:duration-150 before:content-['/'] before:first-of-type:hidden;
   }
 
   .btn-regular-dark {
-    @apply flex items-center justify-center
-        bg-[oklch(0.45_0.01_var(--hue))] hover:bg-[oklch(0.50_0.01_var(--hue))] active:bg-[oklch(0.55_0.01_var(--hue))]
-        dark:bg-[oklch(0.30_0.02_var(--hue))] dark:hover:bg-[oklch(0.35_0.03_var(--hue))] dark:active:bg-[oklch(0.40_0.03_var(--hue))];
+    @apply flex items-center justify-center bg-[oklch(0.45_0.01_var(--hue))] hover:bg-[oklch(0.50_0.01_var(--hue))] active:bg-[oklch(0.55_0.01_var(--hue))] dark:bg-[oklch(0.30_0.02_var(--hue))] dark:hover:bg-[oklch(0.35_0.03_var(--hue))] dark:active:bg-[oklch(0.40_0.03_var(--hue))];
   }
   .btn-regular-dark.success {
     @apply bg-[oklch(0.75_0.14_var(--hue))] dark:bg-[oklch(0.75_0.14_var(--hue))];
@@ -552,7 +572,7 @@ html {
 /*剧透效果*/
 .custom-md spoiler {
   --_spoiler-mask: var(--primary);
-  @apply hover:bg-transparent px-1 py-0.5 overflow-hidden rounded-md transition-all duration-150;
+  @apply overflow-hidden rounded-md px-1 py-0.5 transition-all duration-150 hover:bg-transparent;
   background-color: var(--_spoiler-mask);
   box-decoration-break: clone;
   &:not(:hover) {

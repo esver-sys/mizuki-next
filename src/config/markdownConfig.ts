@@ -1,18 +1,18 @@
 export interface MarkdownEnhancementConfig {
-	autoImageGrid: {
-		enable: boolean;
-		minImages: number;
-		maxColumns: number;
-	};
-	wikiLink: {
-		enable: boolean;
-	};
-	plantuml: {
-		enable: boolean;
-		server: string;
-		lightTheme: string;
-		darkTheme: string;
-	};
+  autoImageGrid: {
+    enable: boolean;
+    minImages: number;
+    maxColumns: number;
+  };
+  wikiLink: {
+    enable: boolean;
+  };
+  plantuml: {
+    enable: boolean;
+    server: string;
+    lightTheme: string;
+    darkTheme: string;
+  };
 }
 
 /**
@@ -22,18 +22,18 @@ export interface MarkdownEnhancementConfig {
  * 功能或改用自托管服务器。
  */
 export const markdownConfig: MarkdownEnhancementConfig = {
-	autoImageGrid: {
-		enable: true,
-		minImages: 2,
-		maxColumns: 4,
-	},
-	wikiLink: {
-		enable: true,
-	},
-	plantuml: {
-		enable: true,
-		server: "https://www.plantuml.com/plantuml",
-		lightTheme: "",
-		darkTheme: "cyborg",
-	},
+  autoImageGrid: {
+    enable: true,
+    minImages: 2,
+    maxColumns: 4,
+  },
+  wikiLink: {
+    enable: true,
+  },
+  plantuml: {
+    enable: true,
+    server: "https://www.plantuml.com/plantuml",
+    lightTheme: "",
+    darkTheme: "cyborg",
+  },
 };

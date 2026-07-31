@@ -1,0 +1,19 @@
+# Build & Cache
+.next/
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Static / Vendor / Binary / Minified Assets
+public/live2d/
+public/fonts/
+public/images/
+public/assets/
+public/pio/
+*.min.js
+*.min.css

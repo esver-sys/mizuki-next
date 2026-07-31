@@ -5,9 +5,9 @@
   pointer-events: unset;
 
   &.os-scrollbar-horizontal {
-    @apply py-1 px-2 h-4;
+    @apply h-4 px-2 py-1;
     .os-scrollbar-track .os-scrollbar-handle {
-      @apply rounded-full h-1;
+      @apply h-1 rounded-full;
     }
     &:hover .os-scrollbar-track .os-scrollbar-handle {
       @apply h-2;
@@ -15,9 +15,9 @@
   }
 
   &.os-scrollbar-vertical {
-    @apply px-1 py-1 w-4;
+    @apply w-4 px-1 py-1;
     .os-scrollbar-track .os-scrollbar-handle {
-      @apply rounded-full w-1;
+      @apply w-1 rounded-full;
     }
     &:hover .os-scrollbar-track .os-scrollbar-handle {
       @apply w-2;

@@ -10,22 +10,22 @@ export type Translation = Record<I18nKey, string>;
 const defaultTranslation = zh_CN;
 
 const map: Record<string, Translation> = {
-	en: en,
-	en_us: en,
-	en_gb: en,
-	en_au: en,
-	zh_cn: zh_CN,
-	"zh-cn": zh_CN,
-	zh_tw: zh_TW,
-	ja: ja,
-	ja_jp: ja,
+  en: en,
+  en_us: en,
+  en_gb: en,
+  en_au: en,
+  zh_cn: zh_CN,
+  "zh-cn": zh_CN,
+  zh_tw: zh_TW,
+  ja: ja,
+  ja_jp: ja,
 };
 
 export function getTranslation(lang: string): Translation {
-	return map[lang.toLowerCase()] || defaultTranslation;
+  return map[lang.toLowerCase()] || defaultTranslation;
 }
 
 export function i18n(key: I18nKey): string {
-	const lang = siteConfig.lang || "zh-CN";
-	return getTranslation(lang)[key];
+  const lang = siteConfig.lang || "zh-CN";
+  return getTranslation(lang)[key];
 }

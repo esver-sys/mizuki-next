@@ -25,16 +25,18 @@ pnpm start
 
 ## 常用命令
 
-| 命令 | 用途 |
-| --- | --- |
-| `pnpm dev` | 启动 Next.js 开发服务器。 |
-| `pnpm build` | 创建优化后的生产构建。 |
-| `pnpm start` | 启动生产构建。 |
-| `pnpm type-check` | 执行 TypeScript 类型检查，不生成文件。 |
-| `pnpm lint` | 执行 Next.js ESLint 检查。 |
-| `pnpm test` | 执行 Node.js fixture、内容和路由契约测试。 |
-| `pnpm check:migration` | 检查目标项目是否违反 Astro/Svelte 迁移边界。 |
-| `pnpm check` | 依次执行迁移检查、类型检查、Lint、测试和生产构建。 |
+| 命令                   | 用途                                                         |
+| ---------------------- | ------------------------------------------------------------ |
+| `pnpm dev`             | 启动 Next.js 开发服务器。                                    |
+| `pnpm build`           | 创建优化后的生产构建。                                       |
+| `pnpm start`           | 启动生产构建。                                               |
+| `pnpm type-check`      | 执行 TypeScript 类型检查，不生成文件。                       |
+| `pnpm lint`            | 执行 Next.js ESLint 检查。                                   |
+| `pnpm format`          | 执行 Prettier 代码格式化（自动修改文件）。                   |
+| `pnpm format:check`    | 检查代码格式是否符合规范（用于 CI）。                        |
+| `pnpm test`            | 执行 Node.js fixture、内容和路由契约测试。                   |
+| `pnpm check:migration` | 检查目标项目是否违反 Astro/Svelte 迁移边界。                 |
+| `pnpm check`           | 依次执行迁移检查、类型检查、Lint、格式检查、测试和生产构建。 |
 
 ## 项目结构
 
@@ -54,7 +56,7 @@ tests/               路由、内容、加密和迁移测试
 docs/                迁移说明和路由映射
 ```
 
-详细的代码归属和路由索引见 [`INDEX.md`](./INDEX.md)，Astro 到 Next.js 的路由映射见 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
+详细的代码归属和路由索引见 [`INDEX.md`](./INDEX.md)，代码格式与规范见 [`FORMATTING.md`](./FORMATTING.md)，Git 提交与工程化规范见 [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)，Astro 到 Next.js 的路由映射见 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
 
 ## 编写文章
 
@@ -87,17 +89,17 @@ Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、M
 
 导入配置时使用 `src/config/index.ts` 的统一导出。常用配置文件如下：
 
-| 文件 | 控制内容 |
-| --- | --- |
-| `siteConfig.ts` | 标题、语言、站点 URL、主题色相、特色页面开关、横幅、壁纸、目录和 SEO 默认值。 |
-| `navBarConfig.ts` | 内部链接、外部链接、预设链接和嵌套导航。 |
-| `profileConfig.ts` | 头像、个人资料文本和社交链接。 |
-| `sidebarConfig.ts` | Widget 的位置、顺序、动画和响应式断点。 |
-| `pioConfig.ts` | Live2D 模型、位置、可见性和对话内容。 |
-| `musicConfig.ts` | 本地音乐或 Meting 播放器配置。 |
-| `commentConfig.ts` | Twikoo 或 Giscus 评论系统配置。 |
-| `permalinkConfig.ts` | 可选的文章 URL 生成格式。 |
-| `relatedPostsConfig.ts` | 相关文章评分方式和数量。 |
+| 文件                    | 控制内容                                                                      |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| `siteConfig.ts`         | 标题、语言、站点 URL、主题色相、特色页面开关、横幅、壁纸、目录和 SEO 默认值。 |
+| `navBarConfig.ts`       | 内部链接、外部链接、预设链接和嵌套导航。                                      |
+| `profileConfig.ts`      | 头像、个人资料文本和社交链接。                                                |
+| `sidebarConfig.ts`      | Widget 的位置、顺序、动画和响应式断点。                                       |
+| `pioConfig.ts`          | Live2D 模型、位置、可见性和对话内容。                                         |
+| `musicConfig.ts`        | 本地音乐或 Meting 播放器配置。                                                |
+| `commentConfig.ts`      | Twikoo 或 Giscus 评论系统配置。                                               |
+| `permalinkConfig.ts`    | 可选的文章 URL 生成格式。                                                     |
+| `relatedPostsConfig.ts` | 相关文章评分方式和数量。                                                      |
 
 当 `siteConfig.featurePages` 中的功能被关闭时，对应路由和导航项会被过滤。修改配置结构时，请同步更新 `src/types/config.ts` 中的接口。
 

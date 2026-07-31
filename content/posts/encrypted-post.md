@@ -1,139 +1,107 @@
 ---
-title: Encrypted Post
+title: 加密文章示例
 published: 2024-01-15
-description: This is an article for testing the page encryption feature
+description: 用于测试页面加密与密码解锁功能的示例文章
 encrypted: true
 pinned: true
 password: "123456"
 passwordHint: "123456"
 hideHomeContent: true
 alias: "encrypted-example"
-tags: ["Test", "Encryption"]
-category: "Technology"
+tags: ["测试", "加密"]
+category: "技术"
 ---
 
-This blog template is built with [Astro](https://astro.build/). For the things that are not mentioned in this guide, you may find the answers in the [Astro Docs](https://docs.astro.build/).
+本博客模板基于 [Astro](https://astro.build/) 与 Next.js 构建。关于指南中未提及的内容，您可以在 [Astro 文档](https://docs.astro.build/) 中找到答案。
 
-## Front-matter of Posts
+## 文章 Front-matter 配置
 
 ```yaml
 ---
-title: My First Blog Post
+title: 我的第一篇博客文章
 published: 2023-09-09
-description: This is the first post of my new Astro blog.
+description: 这是我的新博客的第一篇文章。
 image: ./cover.jpg
-tags: [Foo, Bar]
-category: Front-end
+tags: [前端, 示例]
+category: 前端开发
 draft: false
 ---
 ```
 
+| 属性字段          | 描述说明                                                                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`           | 文章标题。                                                                                                                                                         |
+| `published`       | 文章发布日期。                                                                                                                                                     |
+| `pinned`          | 是否置顶显示。                                                                                                                                                     |
+| `description`     | 文章摘要简述，展示在首页及列表页。                                                                                                                                 |
+| `image`           | 封面图片路径。<br/>1. 以 `http://` 或 `https://` 开头：使用网络外链图片<br/>2. 以 `/` 开头：引用 `public` 目录下的图片<br/>3. 无前缀：相对于当前 Markdown 文件路径 |
+| `tags`            | 文章标签列表。                                                                                                                                                     |
+| `category`        | 文章分类。                                                                                                                                                         |
+| `alias`           | 文章自定义别名。设置后可通过 `/posts/{alias}/` 访问（例如：`my-special-article`）。                                                                                |
+| `licenseName`     | 文章版权许可协议名称。                                                                                                                                             |
+| `author`          | 文章作者。                                                                                                                                                         |
+| `sourceLink`      | 原文出处或参考链接。                                                                                                                                               |
+| `draft`           | 是否为草稿。                                                                                                                                                       |
+| `encrypted`       | 是否启用密码保护加密。                                                                                                                                             |
+| `password`        | 解密文章所需的密码。                                                                                                                                               |
+| `passwordHint`    | 密码提示信息，显示在密码输入框下方。                                                                                                                               |
+| `hideHomeContent` | 是否隐藏公开摘要（显示为“该文章已加密”）。设置密码时默认为 `true`。                                                                                                |
 
+## 文章存放位置
 
-
-
-| Attribute     | Description                                                                                                                                                                                                 |
-|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `title`       | The title of the post.                                                                                                                                                                                      |
-| `published`   | The date the post was published.                                                                                                                                                                            |
-| `pinned`      | Whether this post is pinned to the top of the post list.                                                                                                                                                   |
-| `description` | A short description of the post. Displayed on index page.                                                                                                                                                   |
-| `image`       | The cover image path of the post.<br/>1. Start with `http://` or `https://`: Use web image<br/>2. Start with `/`: For image in `public` dir<br/>3. With none of the prefixes: Relative to the markdown file |
-| `tags`        | The tags of the post.                                                                                                                                                                                       |
-| `category`    | The category of the post.                                                                                                                                                                                   |
-| `alias`   | alias for the post. The post will be accessible at `/posts/{alias}/`. Example: `my-special-article` (will be available at `/posts/my-special-article/`)                                   |
-| `licenseName` | The license name for the post content.                                                                                                                                                                      |
-| `author`      | The author of the post.                                                                                                                                                                                     |
-| `sourceLink`  | The source link or reference for the post content.                                                                                                                                                          |
-| `draft`       | If this post is still a draft, which won't be displayed.                                                                                                                                                    |
-| `encrypted`   | Whether this post is password protected.                                                                                                                                                                    |
-| `password`    | The password to unlock the encrypted post.                                                                                                                                                                  |
-| `passwordHint`| A hint to help users remember the password. Displayed below the password input.                                                                                                                             |
-| `hideHomeContent` | Whether to hide public post summaries, including the home page, meta tags, feed/API summaries, and share previews. Defaults to `true` when `password` is set.                                      |
-
-## Where to Place the Post Files
-
-
-
-Your post files should be placed in `src/content/posts/` directory. You can also create sub-directories to better organize your posts and assets.
+您的文章文件应存放在 `content/posts/` 目录下。您也可以创建子文件夹来更好地组织文章与关联资源：
 
 ```
-src/content/posts/
+content/posts/
 ├── post-1.md
 └── post-2/
     ├── cover.png
     └── index.md
 ```
 
-## Posts alias
+## 文章别名 (Alias)
 
-You can set a alias for any post by adding the `alias` field to the front-matter:
+您可以通过在 front-matter 中添加 `alias` 字段来为任意文章设置自定义别名路径：
 
 ```yaml
 ---
-title: My Special Article
+title: 我的特约文章
 published: 2024-01-15
 alias: "my-special-article"
-tags: ["Example"]
-category: "Technology"
+tags: ["示例"]
+category: "技术"
 ---
 ```
 
-When a alias is set:
-- The post will be accessible at the custom URL (e.g., `/posts/my-special-article/`)
-- The default `/posts/{slug}/` URL will still work
-- RSS/Atom feeds will use the custom alias
-- All internal links will automatically use the custom alias
+设置别名后：
 
-**Important Notes:**
-- Alias should NOT include `/posts/` prefix (it will be added automatically)
-- Avoid special characters and spaces in alias
-- Use lowercase letters and hyphens for best SEO practices
-- Make sure alias are unique across all posts
-- Don't include leading or trailing slashes
+- 文章可以通过自定义 URL 访问（例如 `/posts/my-special-article/`）
+- 默认的 `/posts/{slug}/` 路径依然有效
+- RSS/Atom 订阅源将自动使用自定义别名链接
 
-
-## How It Works
+## 加密原理与机制
 
 ```mermaid
 graph LR
-    A[User Password] --> B[Direct AES Decryption]
-    B --> C{Check Prefix?}
-    C -- "MIZUKI-VERIFY:" found --> D[Success: Render Content]
-    C -- Random/Garbage --> E[Fail: Wrong Password]
+    A[用户输入密码] --> B[直接 AES 解密]
+    B --> C{校验校验头?}
+    C -- "找到 MIZUKI-VERIFY:" --> D[解密成功：渲染文章正文]
+    C -- 乱码/错误 --> E[解密失败：密码错误]
 ```
 
-## Page Encryption
+## 页面加密功能
 
-You can password protect any post by setting `encrypted: true` and providing a `password` in the front-matter:
+您可以通过在 front-matter 中设置 `encrypted: true` 并提供 `password` 来保护任意文章：
 
 ```yaml
 ---
-title: My Private Post
+title: 我的私密文章
 published: 2024-01-15
 encrypted: true
 password: "my-secret-password"
-passwordHint: "Hint: The password is my dog's name"
+passwordHint: "提示：密码是我宠物的名字"
 hideHomeContent: true
 ---
 ```
 
-### Fields
-
-| Field          | Required | Description                                              |
-|----------------|----------|----------------------------------------------------------|
-| `encrypted`    | Yes      | Set to `true` to enable password protection              |
-| `password`     | Yes      | The password to unlock the post                          |
-| `passwordHint` | No       | A hint displayed below the password input to help users |
-| `hideHomeContent` | No   | Hide public summaries as `该文章已加密`. Defaults to `true` when `password` is set. Set to `false` to show the normal summary. |
-
-### How the Unlock Box Looks
-
-The unlock box displays:
-- A lock icon in the theme's primary color
-- The post title "Password Protected"
-- A description asking for the password
-- A hint (if `passwordHint` is provided)
-- A password input field and unlock button
-
-After entering the correct password, the content is decrypted and displayed. The password is stored in session storage so users don't need to re-enter it on subsequent page loads within the same session.
+输入正确密码后，浏览器将解密并展示正文内容。解密凭证保存在当前 Session 中，同一会话内无需重复输入密码。

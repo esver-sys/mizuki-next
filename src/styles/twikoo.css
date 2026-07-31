@@ -26,7 +26,7 @@ html.dark {
     @apply flex-col-reverse;
     .tk-input {
       textarea {
-        @apply rounded-(--radius-large) py-4 px-6 !min-h-[150px] focus:border-(--primary);
+        @apply !min-h-[150px] rounded-(--radius-large) px-6 py-4 focus:border-(--primary);
       }
     }
   }
@@ -38,11 +38,11 @@ html.dark {
   div {
     @apply min-h-10;
     .el-input-group__prepend {
-      @apply !bg-inherit rounded-l-lg;
+      @apply rounded-l-lg !bg-inherit;
       min-height: inherit;
     }
     input {
-      @apply px-4 rounded-r-lg focus:!border-(--primary);
+      @apply rounded-r-lg px-4 focus:!border-(--primary);
       min-height: inherit;
     }
   }
@@ -50,16 +50,14 @@ html.dark {
 
 /* Button */
 .tk-row.actions {
-  @apply w-full !ml-0 !mt-0;
+  @apply !mt-0 !ml-0 w-full;
   .__markdown {
     @apply !hidden;
   }
   .tk-preview,
   .tk-send,
   .tk-cancel {
-    @apply border-none rounded-lg px-3 py-0 h-8
-       !bg-(--btn-regular-bg-active) disabled:!bg-(--btn-regular-bg)
-      !text-(--btn-content) disabled:!text-[#ffffffa1];
+    @apply h-8 rounded-lg border-none !bg-(--btn-regular-bg-active) px-3 py-0 !text-(--btn-content) disabled:!bg-(--btn-regular-bg) disabled:!text-[#ffffffa1];
   }
 }
 
@@ -72,7 +70,7 @@ html.dark {
 }
 
 .tk-comment {
-  @apply border-[1px] border-[rgba(144,147,153,0.31)] p-4 rounded-2xl hover:shadow-md transition-all;
+  @apply rounded-2xl border-[1px] border-[rgba(144,147,153,0.31)] p-4 transition-all hover:shadow-md;
   .tk-action-icon {
     color: var(--primary);
   }
@@ -86,7 +84,7 @@ html.dark {
 
 .tk-meta {
   .tk-tag {
-    @apply border-none rounded-lg text-(--btn-content) -translate-y-[2px];
+    @apply -translate-y-[2px] rounded-lg border-none text-(--btn-content);
   }
 
   .tk-tag-green {
@@ -105,7 +103,7 @@ html.dark {
   }
 
   a {
-    @apply underline text-(--primary) font-medium;
+    @apply font-medium text-(--primary) underline;
   }
 
   .tk-ruser {
@@ -113,11 +111,11 @@ html.dark {
   }
 
   :not(pre) > code {
-    @apply bg-(--inline-code-bg) rounded-md text-(--inline-code-color) px-1 py-0.5 font-semibold;
+    @apply rounded-md bg-(--inline-code-bg) px-1 py-0.5 font-semibold text-(--inline-code-color);
   }
 
   li {
-    @apply before:content-["•"] before:text-(--primary);
+    @apply before:text-(--primary) before:content-["•"];
   }
 }
 
@@ -163,7 +161,7 @@ html.dark {
 
   /* Code block fall back */
   pre:not([class]) {
-    @apply bg-(--codeblock-bg) overflow-auto p-2 text-(--code-block-text);
+    @apply overflow-auto bg-(--codeblock-bg) p-2 text-(--code-block-text);
   }
 
   .copy-btn-icon {
@@ -174,7 +172,7 @@ html.dark {
 
 .tk-expand-wrap .tk-expand,
 .tk-collapse-wrap .tk-expand {
-  @apply hover:rounded-lg mt-1 hover:bg-(--btn-plain-bg-hover);
+  @apply mt-1 hover:rounded-lg hover:bg-(--btn-plain-bg-hover);
 }
 
 /* by @SirTamago 
@@ -218,7 +216,7 @@ Make the emoji component display correctly when there are too many emoji packs
 /* Admin Panel */
 /* Primary buttons (e.g. Save, Submit) */
 .el-button--primary {
-  @apply !bg-(--primary) !border-(--primary);
+  @apply !border-(--primary) !bg-(--primary);
 }
 
 /* Input & textarea focus border */
@@ -232,35 +230,35 @@ Make the emoji component display correctly when there are too many emoji packs
 .twikoo .el-button:not(.el-button--primary):not(.el-button--text):active,
 .twikoo .el-button:not(.el-button--primary):not(.el-button--text):focus,
 .twikoo .el-button:not(.el-button--primary):not(.el-button--text):hover {
-  @apply !text-(--primary) !border-(--primary)/50 !bg-(--primary)/10;
+  @apply !border-(--primary)/50 !bg-(--primary)/10 !text-(--primary);
 }
 
 /* Text button default state */
 .el-button--text {
-  @apply !text-(--primary) !border-transparent !bg-transparent;
+  @apply !border-transparent !bg-transparent !text-(--primary);
 }
 
 /* Text button hover/focus state */
 .el-button--text:focus,
 .el-button--text:hover {
-  @apply !text-(--primary)/60 !border-transparent !bg-transparent;
+  @apply !border-transparent !bg-transparent !text-(--primary)/60;
 }
 
 /* Active pagination page */
 .tk-pagination-pager {
   &.__current {
-    @apply !bg-(--primary) !rounded-lg;
+    @apply !rounded-lg !bg-(--primary);
   }
 }
 
 /* Native select dropdown options (light mode) */
 .twikoo select option {
-  @apply !text-black !bg-white;
+  @apply !bg-white !text-black;
 }
 
 /* Native select dropdown options (dark mode) */
 html.dark .twikoo select option {
-  @apply !text-gray-300 !bg-gray-800;
+  @apply !bg-gray-800 !text-gray-300;
 }
 
 /* Admin panel rounded corners */

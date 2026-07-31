@@ -19,7 +19,7 @@
 
 /* frame容器样式 - 与expressive-code.css保持一致 */
 #decrypted-content .expressive-code .frame {
-  @apply !shadow-none relative rounded-lg overflow-hidden;
+  @apply relative overflow-hidden rounded-lg !shadow-none;
   background: var(--codeblock-bg);
 }
 
@@ -39,13 +39,35 @@
   @apply px-4 py-2 text-xs font-medium;
   background: var(--primary);
   color: white;
-  font-family: var(--ec-codeFontFml, "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  font-family: var(
+    --ec-codeFontFml,
+    "JetBrains Mono Variable",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
 }
 
 /* pre元素样式 */
 #decrypted-content .frame pre {
-  @apply p-4 overflow-x-auto m-0;
-  font-family: var(--ec-codeFontFml, "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  @apply m-0 overflow-x-auto p-4;
+  font-family: var(
+    --ec-codeFontFml,
+    "JetBrains Mono Variable",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
   font-size: 0.875rem;
   line-height: 1.5rem;
   background: var(--codeblock-bg);
@@ -67,12 +89,23 @@
 
 /* 代码元素样式 */
 #decrypted-content code {
-  font-family: var(--ec-codeFontFml, "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  font-family: var(
+    --ec-codeFontFml,
+    "JetBrains Mono Variable",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
 }
 
 /* 内联代码样式 - 与markdown.css保持一致 */
 #decrypted-content .custom-md code:not(.astro-code code) {
-  @apply bg-(--inline-code-bg) text-(--inline-code-color) px-1 py-0.5 rounded-md overflow-hidden;
+  @apply overflow-hidden rounded-md bg-(--inline-code-bg) px-1 py-0.5 text-(--inline-code-color);
 }
 
 /* 代码块内的code元素不应用内联代码样式 */
@@ -275,7 +308,7 @@
 
 /* 行号样式 - 与markdown.css保持一致 */
 #decrypted-content .astro-code code span.line:before {
-  @apply text-white/25 mr-4 w-4 inline-block;
+  @apply mr-4 inline-block w-4 text-white/25;
   content: counter(line);
   counter-increment: line;
   direction: rtl;
@@ -306,7 +339,18 @@
   top: 0.5rem;
   padding: 0.1rem 0.5rem;
   content: attr(data-language);
-  font-family: var(--ec-codeFontFml, "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  font-family: var(
+    --ec-codeFontFml,
+    "JetBrains Mono Variable",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
   font-size: 0.75rem;
   font-weight: bold;
   text-transform: uppercase;

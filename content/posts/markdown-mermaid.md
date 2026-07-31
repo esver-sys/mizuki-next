@@ -1,106 +1,104 @@
 ---
-title: Markdown Mermaid
+title: Markdown Mermaid 图表示例
 published: 2023-10-01
 pinned: false
-description: A simple example of a Markdown blog post with Mermaid.
-tags: [Markdown, Blogging, Mermaid]
-category: Examples
+description: 在 Markdown 文章中使用 Mermaid 绘制各种丰富图表的示例说明。
+tags: [Markdown, 博客, Mermaid, 图表]
+category: 示例
 draft: false
 ---
-# Complete Guide to Markdown with Mermaid Diagrams
 
-This article demonstrates how to create various complex diagrams using Mermaid in Markdown documents, including flowcharts, sequence diagrams, Gantt charts, class diagrams, and state diagrams.
+# 在 Markdown 中使用 Mermaid 绘制图表指南
 
-## Flowchart Example
+本文展示了如何在 Markdown 文档中使用 Mermaid 绘制各类复杂图表，包括流程图、时序图、甘特图、类图、状态图及饼图等。
 
-Flowcharts are excellent for representing processes or algorithm steps.
+## 流程图示例 (Flowchart)
 
-
-
+流程图非常适合用于展示业务逻辑流程或算法执行步骤。
 
 ```mermaid
 graph TD
-    A[Start] --> B{Condition Check}
-    B -->|Yes| C[Process Step 1]
-    B -->|No| D[Process Step 2]
-    C --> E[Subprocess]
+    A[开始] --> B{条件判断}
+    B -->|是| C[处理步骤 1]
+    B -->|否| D[处理步骤 2]
+    C --> E[子流程处理]
     D --> E
-    subgraph E [Subprocess Details]
-        E1[Substep 1] --> E2[Substep 2]
-        E2 --> E3[Substep 3]
+    subgraph E [子流程详细步骤]
+        E1[子步骤 1] --> E2[子步骤 2]
+        E2 --> E3[子步骤 3]
     end
-    E --> F{Another Decision}
-    F -->|Option 1| G[Result 1]
-    F -->|Option 2| H[Result 2]
-    F -->|Option 3| I[Result 3]
-    G --> J[End]
+    E --> F{二次决策}
+    F -->|选项 1| G[结果 1]
+    F -->|选项 2| H[结果 2]
+    F -->|选项 3| I[结果 3]
+    G --> J[结束]
     H --> J
     I --> J
 ```
 
-## Sequence Diagram Example
+## 时序图示例 (Sequence Diagram)
 
-Sequence diagrams show interactions between objects over time.
+时序图用于清晰地表示对象之间随着时间推移的交互顺序。
 
 ```mermaid
 sequenceDiagram
-    participant User
-    participant WebApp
-    participant Server
-    participant Database
+    participant 用户
+    participant 前端应用
+    participant 后端服务
+    participant 数据库
 
-    User->>WebApp: Submit Login Request
-    WebApp->>Server: Send Auth Request
-    Server->>Database: Query User Credentials
-    Database-->>Server: Return User Data
-    Server-->>WebApp: Return Auth Result
-    
-    alt Auth Successful
-        WebApp->>User: Show Welcome Page
-        WebApp->>Server: Request User Data
-        Server->>Database: Get User Preferences
-        Database-->>Server: Return Preferences
-        Server-->>WebApp: Return User Data
-        WebApp->>User: Load Personalized Interface
-    else Auth Failed
-        WebApp->>User: Show Error Message
-        WebApp->>User: Prompt Re-entry
+    用户->>前端应用: 提交登录请求
+    前端应用->>后端服务: 发送身份验证 API
+    后端服务->>数据库: 查询用户凭证
+    Database-->>后端服务: 返回用户数据
+    后端服务-->>前端应用: 返回验证结果
+
+    alt 验证成功
+        前端应用->>用户: 展示欢迎主页
+        前端应用->>后端服务: 请求个性化数据
+        后端服务->>数据库: 查询用户偏好设置
+        Database-->>后端服务: 返回偏好数据
+        后端服务-->>前端应用: 返回定制数据
+        前端应用->>用户: 渲染个性化界面
+    else 验证失败
+        前端应用->>用户: 显示错误提示框
+        前端应用->>用户: 提示重新输入
     end
 ```
 
-## Gantt Chart Example
+## 甘特图示例 (Gantt Chart)
 
-Gantt charts are perfect for displaying project schedules and timelines.
+甘特图是展示项目进度规划与时间线排期的最佳工具。
 
 ```mermaid
 gantt
-    title Website Development Project Timeline
+    title 网站开发项目进度规划甘特图
     dateFormat  YYYY-MM-DD
     axisFormat  %m/%d
-    
-    section Design Phase
-    Requirements Analysis      :a1, 2023-10-01, 7d
-    UI Design                 :a2, after a1, 10d
-    Prototype Creation        :a3, after a2, 5d
-    
-    section Development Phase
-    Frontend Development      :b1, 2023-10-20, 15d
-    Backend Development       :b2, after a2, 18d
-    Database Design           :b3, after a1, 12d
-    
-    section Testing Phase
-    Unit Testing              :c1, after b1, 8d
-    Integration Testing       :c2, after b2, 10d
-    User Acceptance Testing   :c3, after c2, 7d
-    
-    section Deployment
-    Production Deployment     :d1, after c3, 3d
-    Launch                    :milestone, after d1, 0d
+
+    section 设计阶段
+    需求分析与梳理       :a1, 2023-10-01, 7d
+    UI 原型设计                 :a2, after a1, 10d
+    交互设计确认        :a3, after a2, 5d
+
+    section 开发阶段
+    前端架构与页面开发      :b1, 2023-10-20, 15d
+    后端 API 接口开发       :b2, after a2, 18d
+    数据库建模与搭建           :b3, after a1, 12d
+
+    section 测试阶段
+    单元测试              :c1, after b1, 8d
+    联调集成测试       :c2, after b2, 10d
+    用户验收测试 (UAT)   :c3, after c2, 7d
+
+    section 上线部署
+    生产环境部署     :d1, after c3, 3d
+    正式上线                :milestone, after d1, 0d
 ```
 
-## Class Diagram Example
+## 类图示例 (Class Diagram)
 
-Class diagrams show the static structure of a system, including classes, attributes, methods, and their relationships.
+类图展示了系统的静态类结构、属性、方法及其继承与关联关系。
 
 ```mermaid
 classDiagram
@@ -113,7 +111,7 @@ classDiagram
         +logout()
         +updateProfile()
     }
-    
+
     class Article {
         +String title
         +String content
@@ -123,70 +121,66 @@ classDiagram
         +edit()
         +delete()
     }
-    
+
     class Comment {
         +String content
         +Date commentDate
         +addComment()
         +deleteComment()
     }
-    
+
     class Category {
         +String name
         +String description
         +addArticle()
         +removeArticle()
     }
-    
-    User "1" -- "*" Article : writes
-    User "1" -- "*" Comment : posts
-    Article "1" -- "*" Comment : has
-    Article "1" -- "*" Category : belongs to
+
+    User "1" -- "*" Article : 撰写
+    User "1" -- "*" Comment : 发表
+    Article "1" -- "*" Comment : 包含
+    Article "1" -- "*" Category : 属于
 ```
 
-## State Diagram Example
+## 状态图示例 (State Diagram)
 
-State diagrams show the sequence of states an object goes through during its life cycle.
+状态图用于展示一个对象在其生命周期内经历的状态变化流转。
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Draft
-    
-    Draft --> UnderReview : submit
-    UnderReview --> Draft : reject
-    UnderReview --> Approved : approve
-    Approved --> Published : publish
-    Published --> Archived : archive
-    Published --> Draft : retract
-    
-    state Published {
-        [*] --> Active
-        Active --> Hidden : temporarily hide
-        Hidden --> Active : restore
-        Active --> [*]
-        Hidden --> [*]
+    [*] --> 草稿状态
+
+    草稿状态 --> 审核中 : 提交审核
+    审核中 --> 草稿状态 : 驳回修改
+    审核中 --> 已批准 : 审核通过
+    已批准 --> 已发布 : 上线发布
+    已发布 --> 已归档 : 归档处理
+    已发布 --> 草稿状态 : 下架撤回
+
+    state 已发布 {
+        [*] --> 正常展示
+        正常展示 --> 暂时隐藏 : 临时隐藏
+        暂时隐藏 --> 正常展示 : 恢复展示
+        正常展示 --> [*]
+        暂时隐藏 --> [*]
     }
-    
-    Archived --> [*]
+
+    已归档 --> [*]
 ```
 
-## Pie Chart Example
+## 饼图示例 (Pie Chart)
 
-Pie charts are ideal for displaying proportions and percentage data.
+饼图非常适合展示占比构成与百分比数据。
 
 ```mermaid
-pie title Website Traffic Sources Analysis
-    "Search Engines" : 45.6
-    "Direct Access" : 30.1
-    "Social Media" : 15.3
-    "Referral Links" : 6.4
-    "Other Sources" : 2.6
+pie title 网站流量来源渠道分析
+    "搜索引擎" : 45.6
+    "直接访问" : 30.1
+    "社交媒体" : 15.3
+    "外部推荐链接" : 6.4
+    "其他渠道" : 2.6
 ```
 
-## Conclusion
+## 结语
 
-Mermaid is a powerful tool for creating various types of diagrams in Markdown documents. This article demonstrated how to use flowcharts, sequence diagrams, Gantt charts, class diagrams, state diagrams, and pie charts. These diagrams can help you express complex concepts, processes, and data structures more clearly.
-
-To use Mermaid, simply specify the mermaid language in a code block and describe the diagram using concise text syntax. Mermaid will automatically convert these descriptions into beautiful visual diagrams.
-
-Try using Mermaid diagrams in your next technical blog post or project documentation - they will make your content more professional and easier to understand!
+Mermaid 是在 Markdown 文档中绘制各类结构化图表的强大神器。无需借助外部绘图工具导出图片，直接编写纯文本代码即可自动渲染为矢量图表。快在您的技术文章或文档中尝试使用吧！

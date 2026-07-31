@@ -1,475 +1,185 @@
 ---
-title: "Image Gallery Grid: Syntax and Complete Examples"
+title: "图片画廊网格：语法与完整实例指南"
 published: 2026-07-13
-description: "A complete guide to image gallery grid syntax, parameters, cropping, responsive behavior, captions, and lightbox navigation."
-tags: [Markdown, Gallery, Image Grid, Demo]
-category: "Examples"
+description: "图片画廊网格（Image Grid）语法的完整参考手册，包含参数配置、裁剪适配、响应式排版、图片标题及灯箱放大预览说明。"
+tags: [Markdown, 画廊, 图片网格, 演示]
+category: "示例"
 draft: false
 ---
 
-`:::grid` is the blog's image gallery container directive. It arranges ordinary Markdown images in a responsive grid with a consistent aspect ratio and automatically enables lightbox viewing. Use it for article images, screenshots, portfolios, or small albums.
+`:::grid` 是本博客专门用于渲染图片画廊的容器指令。它能够将普通的 Markdown 图片排列为宽高比统一、响应式自适应的优雅图片网格，并自动开启大图灯箱预览（Lightbox）。非常适合用于文章插图展示、屏幕截图集锦、作品集或小型相册展示。
 
-Images in the same gallery use the same card ratio. By default, center cropping fills every card and keeps each row tidy; clicking an image opens the complete original in a lightbox. Every gallery has its own lightbox group and does not mix with other images in the post.
+同一个画廊网格内的所有图片共享统一的卡片比例。默认采用居中裁剪方式填满卡片，让每行排版显得整齐划一；点击任意图片即可在弹出层灯箱中查看完整无损的大图。每个画廊网格均为独立的灯箱组，不会与其他画廊网格混淆。
 
-> This post is both feature documentation and a visual test page. View the examples at desktop, tablet, and mobile widths, then click any image to verify lightbox grouping.
+> 本文既是画廊指令的功能使用说明书，也是视觉效果测试页。您可以在桌面端、平板端和移动端切换查看响应式布局，点击任意图片验证灯箱分组效果。
 
-## Minimal Syntax
+## 最简基础语法
 
-Write Markdown images directly between `:::grid` and the closing `:::`:
-
-````markdown
-:::grid
-![Image description](./image-1.webp)
-
-![Image description](./image-2.webp)
-:::
-````
-
-Each image must occupy its own paragraph, with a blank line between images. Keep only images in a gallery; write paragraphs, lists, and code blocks outside the container.
-
-Here is the result of the minimal syntax. Without parameters, the grid uses three columns, a `16/10` ratio, and `cover` by default.
-
-:::grid
-![Minimal syntax result: first image](/images/demos/image-grid-demo/landscape-1.webp)
-
-![Minimal syntax result: second image](/images/demos/image-grid-demo/landscape-2.webp)
-:::
-
-## Parameters at a Glance
-
-Write all parameters in braces after the opening directive: `:::grid{parameter="value"}`.
-
-| Parameter | Allowed values | Default | Purpose |
-| --- | --- | --- | --- |
-| `columns` | Integers from `1` to `6` | `3` | Number of columns per row on desktop. Invalid values fall back to `3`. |
-| `aspect` | A positive ratio, such as `16/9`, `3/4`, or `1/1` | `16/10` | The displayed card ratio, not the original image ratio. |
-| `fit` | `cover`, `contain` | `cover` | Image fitting mode. `cover` crops to fill; `contain` preserves the complete image and may leave empty space. |
-
-Complete example:
-
-````markdown
-:::grid{columns="3" aspect="16/9" fit="cover"}
-![First image](./image-1.webp "Optional caption")
-
-![Second image](./image-2.webp "Optional caption")
-
-![Third image](./image-3.webp "Optional caption")
-:::
-````
-
-The following result uses the three-column landscape syntax above. Compare the card ratio, column count, and the way a title takes precedence over alt text as the caption:
-
-:::grid{columns="3" aspect="16/9" fit="cover"}
-![Parameter example: first landscape image](/images/demos/image-grid-demo/landscape-1.webp "Landscape caption 1")
-
-![Parameter example: second landscape image](/images/demos/image-grid-demo/landscape-2.webp "Landscape caption 2")
-
-![Parameter example: third landscape image](/images/demos/image-grid-demo/landscape-3.webp "Landscape caption 3")
-:::
-
-## Captions and Alt Text
-
-An image's alt text serves both as accessible alternative text and as its default caption. When an image has an optional title, the title is used as the caption instead:
+只需在 `:::grid` 和闭合 `:::` 之间直接编写标准的 Markdown 图片语法即可：
 
 ```markdown
-![Text used for accessibility](./image.webp "Caption shown below the image")
+:::grid
+![图片描述](./image-1.webp)
+
+![图片描述](./image-2.webp)
+:::
 ```
 
-In the same row, captions align to the bottom of every card. A wrapping caption does not make the others float at a different height. Ratio text such as `3:4` and `16:9` can be written directly in body text, headings, and alt text without escaping.
+注意事项：每张图片必须单独占一行，且图片之间需留有空行。画廊容器内请仅包含图片元素，段落、列表或代码块等请写在容器外部。
 
-This example demonstrates the default alt-text caption, an explicit title caption, and bottom alignment for a longer caption:
+以下是最简语法的实际渲染效果。在未指定参数时，网格默认采用 3 列排版、`16/10` 宽高比以及 `cover` 居中裁剪填充：
+
+:::grid
+![最简语法效果：第一张图](/images/demos/image-grid-demo/landscape-1.webp)
+
+![最简语法效果：第二张图](/images/demos/image-grid-demo/landscape-2.webp)
+:::
+
+## 参数配置一览
+
+所有参数均以属性键值对的形式写在开始指令后的花括号中：`:::grid{parameter="value"}`。
+
+| 参数名    | 允许可选值                          | 默认值  | 作用说明                                                                             |
+| --------- | ----------------------------------- | ------- | ------------------------------------------------------------------------------------ |
+| `columns` | `1` 到 `6` 的整数                   | `3`     | 桌面端每行显示的列数。超出范围或无效值自动回退为 `3`。                               |
+| `aspect`  | 正数比例，例如 `16/9`、`3/4`、`1/1` | `16/10` | 展现在页面上的卡片比例（非图片原图比例）。                                           |
+| `fit`     | `cover`、`contain`                  | `cover` | 图片填充缩放模式。`cover` 裁剪填满；`contain` 保持原图比例完整展示（两侧可能留白）。 |
+
+完整配置示例：
+
+```markdown
+:::grid{columns="3" aspect="16/9" fit="cover"}
+![第一张图片](./image-1.webp "可选说明标题")
+
+![第二张图片](./image-2.webp "可选说明标题")
+
+![第三张图片](./image-3.webp "Optional caption")
+:::
+```
+
+下方实际效果应用了上方的 3 列横屏参数配置。注意观察卡片宽高比例、列数排布，以及 title 属性如何优先作为下方展示标题：
+
+:::grid{columns="3" aspect="16/9" fit="cover"}
+![参数示例：第一张横屏图片](/images/demos/image-grid-demo/landscape-1.webp "横屏风景图片说明 1")
+
+![参数示例：第二张横屏图片](/images/demos/image-grid-demo/landscape-2.webp "横屏风景图片说明 2")
+
+![参数示例：第三张横屏图片](/images/demos/image-grid-demo/landscape-3.webp "横屏风景图片说明 3")
+:::
+
+## 图片标题与 Alt 无障碍文本
+
+图片语法中的 `alt` 文本既用作无障碍阅读替代文本，也用作默认的下方展示标题。当您显式指定了 title 时，title 文本将优先作为下方展示标题：
+
+```markdown
+![无障碍替代文本](./image.webp "显示在图片下方的标题说明")
+```
+
+在同一行中，所有标题均在卡片底部自动对齐。换行的较长标题不会导致相邻卡片的底边产生落差。诸如 `3:4` 与 `16:9` 这类的比例文本可在正文和标题中直接书写，无需特殊转义。
 
 :::grid{columns="3" aspect="1/1"}
-![This image has no title, so its alt text is the caption](/images/demos/image-grid-demo/square-1.webp)
+![此图片没有指定 title，因此 alt 文本直接作为标题说明](/images/demos/image-grid-demo/square-1.webp)
 
-![Second square image with accessible alt text](/images/demos/image-grid-demo/square-2.webp "This title is displayed as the caption")
+![带无障碍 alt 文本的方形图片 2](/images/demos/image-grid-demo/square-2.webp "该 title 文本优先显示为底部标题")
 
-![Accessible description of a 3:4 poster](/images/demos/image-grid-demo/square-3.webp "This is a longer caption for checking that every caption remains aligned to the bottom of its card when it wraps")
+![3:4 海报图无障碍描述](/images/demos/image-grid-demo/square-3.webp "这是一个比较长的多行标题，用于验证标题折行时每张卡片的底部依然保持平齐")
 :::
 
-## Layout and Cropping
+## 布局与裁剪细节
 
-Desktop layouts use the number of columns specified by `columns`. Below `768px`, grids use at most two columns; below `480px`, they switch to one column. The card wrapper fixes the `aspect` ratio and clips rounded corners, while the image fills the card without the theme's default image margins.
+桌面端排版将严格遵循 `columns` 设置的列数；屏幕宽度小于 `768px` 时，网格自动降级为最多 2 列；小于 `480px` 时降级为 1 列。卡片外壳固定 `aspect` 比例并应用圆角剪裁，图片自动充满卡片。
 
-- Choose `cover`: the recommended default. Images are cropped from the center to fill the card, making the gallery look consistent.
-- Choose `contain`: the full original image is shown without cropping. When its ratio differs from the card, the theme background remains visible; use this for images that cannot be cropped.
-- To preserve the complete image without empty space, set `aspect` close to the original image ratio or place the image in a grid of its own.
+- 选择 `cover`：推荐的默认方式。图片从中心裁切充满卡片，使画廊保持整洁一致的视觉美感。
+- Choose `contain`：完整显示原图不裁切。当图片比例与卡片不一致时，会露出主题背景色；适合展示不能被裁切细节的图片。
 
-The following examples place the same portrait images in `16/9` cards with `cover` and `contain`. The first crops them; the second preserves the full image and leaves background space.
+下面展示将相同的竖屏图片分别置于 `cover` 和 `contain` 模式下的 16:9 卡片中：
 
-````markdown
 :::grid{columns="3" aspect="16/9" fit="cover"}
-![Image description](./image-1.webp "Optional caption")
+![第一张 cover 结果](/images/demos/image-grid-demo/default-portrait-1.webp "Cover：居中裁切填满")
 
-![Image description](./image-2.webp "Optional caption")
+![第二张 cover 结果](/images/demos/image-grid-demo/default-portrait-2.webp "Cover：充满卡片")
+
+![第三张 cover 结果](/images/demos/image-grid-demo/default-portrait-3.webp "Cover：整洁统一的视觉效果")
 :::
 
 :::grid{columns="3" aspect="16/9" fit="contain"}
-![Image description](./image-1.webp "Optional caption")
+![第一张 contain 结果](/images/demos/image-grid-demo/default-portrait-1.webp "Contain：保留完整原图")
 
-![Image description](./image-2.webp "Optional caption")
-:::
-````
+![第二张 contain 结果](/images/demos/image-grid-demo/default-portrait-2.webp "Contain：两侧出现背景留白")
 
-:::grid{columns="3" aspect="16/9" fit="cover"}
-![First cover result](/images/demos/image-grid-demo/default-portrait-1.webp "Cover: center crop")
-
-![Second cover result](/images/demos/image-grid-demo/default-portrait-2.webp "Cover: fill the card")
-
-![Third cover result](/images/demos/image-grid-demo/default-portrait-3.webp "Cover: a more consistent layout")
+![第三张 contain 结果](/images/demos/image-grid-demo/default-portrait-3.webp "Contain：适合边缘有重要细节的图片")
 :::
 
-:::grid{columns="3" aspect="16/9" fit="contain"}
-![First contain result](/images/demos/image-grid-demo/default-portrait-1.webp "Contain: preserve the complete original")
+## 默认缺省配置示例
 
-![Second contain result](/images/demos/image-grid-demo/default-portrait-2.webp "Contain: empty space may appear")
-
-![Third contain result](/images/demos/image-grid-demo/default-portrait-3.webp "Contain: suitable for edge details")
-:::
-
-## Default Configuration
-
-Without attributes, the default is three columns, a `16/10` ratio, and `cover` cropping. These three portrait images verify default cropping and captions.
-
-````markdown
-:::grid
-![Image description](./image-1.webp)
-
-![Image description](./image-2.webp)
-
-![Image description](./image-3.webp)
-:::
-````
+如果不提供属性参数，默认效果为 3 列、`16/10` 比例以及 `cover` 裁切。
 
 :::grid
-![Default configuration: portrait image one](/images/demos/image-grid-demo/default-portrait-1.webp)
+![默认缺省配置：竖屏图片 1](/images/demos/image-grid-demo/default-portrait-1.webp)
 
-![Default configuration: portrait image two](/images/demos/image-grid-demo/default-portrait-2.webp)
+![默认缺省配置：竖屏图片 2](/images/demos/image-grid-demo/default-portrait-2.webp)
 
-![Default configuration: portrait image three](/images/demos/image-grid-demo/default-portrait-3.webp)
+![默认缺省配置：竖屏图片 3](/images/demos/image-grid-demo/default-portrait-3.webp)
 :::
 
-## Three-Column Portraits: 3:4
+## 三列竖屏展示：3:4 比例
 
-With `aspect="3/4"`, the three portrait images fill consistently proportioned vertical cards. If an original image has a different ratio, `cover` crops its edges from the center.
-
-````markdown
-:::grid{columns="3" aspect="3/4"}
-![Portrait image description](./portrait-1.webp)
-
-![Portrait image description](./portrait-2.webp)
-
-![Portrait image description](./portrait-3.webp)
-:::
-````
+设置 `aspect="3/4"` 时，竖屏图片填充在纵向卡片中，非常适合用于展示人物海报或移动端截图。
 
 :::grid{columns="3" aspect="3/4"}
-![3:4 test image one](/images/demos/image-grid-demo/default-portrait-1.webp "Portrait 1")
+![3:4 测试图片一](/images/demos/image-grid-demo/default-portrait-1.webp "竖屏海报 1")
 
-![3:4 test image two](/images/demos/image-grid-demo/default-portrait-2.webp "Portrait 2")
+![3:4 测试图片二](/images/demos/image-grid-demo/default-portrait-2.webp "竖屏海报 2")
 
-![3:4 test image three](/images/demos/image-grid-demo/default-portrait-3.webp "Portrait 3")
+![3:4 测试图片三](/images/demos/image-grid-demo/default-portrait-3.webp "竖屏海报 3")
 :::
 
-## Three-Column Landscapes: 16:9
+## 三列横屏展示：16:9 比例
 
-This set demonstrates a common video-cover ratio in a three-column layout. Cropping is minimal when the landscape images are close to the card ratio.
-
-````markdown
-:::grid{columns="3" aspect="16/9"}
-![Landscape image description](./landscape-1.webp)
-
-![Landscape image description](./landscape-2.webp)
-
-![Landscape image description](./landscape-3.webp)
-:::
-````
+标准的视频封面比例，适合展示横版风景或桌面截图。
 
 :::grid{columns="3" aspect="16/9"}
-![16:9 test image one](/images/demos/image-grid-demo/feature-landscape-1.webp)
+![16:9 测试图片一](/images/demos/image-grid-demo/feature-landscape-1.webp)
 
-![16:9 test image two](/images/demos/image-grid-demo/feature-landscape-2.webp)
+![16:9 测试图片二](/images/demos/image-grid-demo/feature-landscape-2.webp)
 
-![16:9 test image three](/images/demos/image-grid-demo/feature-landscape-3.webp)
+![16:9 测试图片三](/images/demos/image-grid-demo/feature-landscape-3.webp)
 :::
 
-## Two-Column Squares: 1:1
+## 两列正方形网格：1:1 比例
 
-Two columns work well when larger preview cards are needed. The third image moves to the next row. The final row keeps its grid-track width instead of stretching images to fill the row.
-
-````markdown
-:::grid{columns="2" aspect="1/1"}
-![Square image description](./square-1.webp)
-
-![Square image description](./square-2.webp)
-
-![Square image description](./square-3.webp)
-:::
-````
+当需要更大的预览大图时，2 列网格是不二之选。末尾多出的图片会自动换行并保持原列宽，不会被强制拉伸。
 
 :::grid{columns="2" aspect="1/1"}
-![1:1 test image one](/images/demos/image-grid-demo/mixed-square-1.webp)
+![1:1 测试图片一](/images/demos/image-grid-demo/mixed-square-1.webp)
 
-![1:1 test image two](/images/demos/image-grid-demo/mixed-square-2.webp)
+![1:1 测试图片二](/images/demos/image-grid-demo/mixed-square-2.webp)
 
-![1:1 test image three](/images/demos/image-grid-demo/mixed-square-3.webp)
+![1:1 测试图片三](/images/demos/image-grid-demo/mixed-square-3.webp)
 :::
 
-## Four Columns with `contain`
+## 单列大图展示
 
-`fit="contain"` does not crop the original image. When the image ratio differs from the card ratio, the theme background remains visible. This is intentional, not a layout issue. It also verifies that four-column grids and separate lightbox groups do not interfere with each other.
-
-````markdown
-:::grid{columns="4" aspect="16/9" fit="contain"}
-![Image description](./image-1.webp)
-
-![Image description](./image-2.webp)
-
-![Image description](./image-3.webp)
-:::
-````
-
-:::grid{columns="4" aspect="16/9" fit="contain"}
-![Contain: portrait image one](/images/demos/image-grid-demo/default-portrait-1.webp)
-
-![Contain: portrait image two](/images/demos/image-grid-demo/default-portrait-2.webp)
-
-![Contain: portrait image three](/images/demos/image-grid-demo/default-portrait-3.webp)
-:::
-
-## Single-Column Detail Image
-
-One column is suitable when an image needs a larger reading size. It remains one column on desktop, tablet, and mobile, and the original is still available in the lightbox.
-
-````markdown
-:::grid{columns="1" aspect="16/9"}
-![Image description](./detail.webp)
-:::
-````
+1 列适合需要大图阅读体验的场合，在电脑端、平板和手机端均保持单列全宽展示。
 
 :::grid{columns="1" aspect="16/9"}
-![Single-column test image](/images/demos/image-grid-demo/feature-landscape-1.webp)
+![单列高清大图测试](/images/demos/image-grid-demo/feature-landscape-1.webp)
 :::
 
-## Sparse Five-Column Row
+## 四列正方形网格：1:1
 
-Five columns verify a higher supported column count. With only three images, the final row remains left-aligned instead of stretching the images.
-
-````markdown
-:::grid{columns="5" aspect="1/1"}
-![Thumbnail description](./thumb-1.webp)
-
-![Thumbnail description](./thumb-2.webp)
-
-![Thumbnail description](./thumb-3.webp)
-:::
-````
-
-:::grid{columns="5" aspect="1/1"}
-![Five-column test image one](/images/demos/image-grid-demo/mixed-square-1.webp)
-
-![Five-column test image two](/images/demos/image-grid-demo/mixed-square-2.webp)
-
-![Five-column test image three](/images/demos/image-grid-demo/mixed-square-3.webp)
-:::
-
-## Mixed Images in Six Columns
-
-Six columns are the current maximum. Mixing landscape and portrait images verifies `cover` cropping, captions on narrow cards, and a dense desktop layout. For readable article content, two to four columns are usually preferable.
-
-````markdown
-:::grid{columns="6" aspect="1/1"}
-![Image description](./image-1.webp)
-
-![Image description](./image-2.webp)
-
-![Image description](./image-3.webp)
-
-![Image description](./image-4.webp)
-
-![Image description](./image-5.webp)
-
-![Image description](./image-6.webp)
-:::
-````
-
-:::grid{columns="6" aspect="1/1"}
-![Six-column test image one](/images/demos/image-grid-demo/default-portrait-1.webp)
-
-![Six-column test image two](/images/demos/image-grid-demo/default-portrait-2.webp)
-
-![Six-column test image three](/images/demos/image-grid-demo/default-portrait-3.webp)
-
-![Six-column test image four](/images/demos/image-grid-demo/feature-landscape-1.webp)
-
-![Six-column test image five](/images/demos/image-grid-demo/feature-landscape-2.webp)
-
-![Six-column test image six](/images/demos/image-grid-demo/feature-landscape-3.webp)
-:::
-
-## Four-Column Squares: 1:1
-
-Four square images with the same ratio are a typical four-column layout. Desktop displays all four in one row; tablet collapses to two columns and mobile to one.
-
-````markdown
-:::grid{columns="4" aspect="1/1"}
-![Square image description](./square-1.webp)
-
-![Square image description](./square-2.webp)
-
-![Square image description](./square-3.webp)
-
-![Square image description](./square-4.webp)
-:::
-````
+四张正方形图片排布为标准的 4 列画廊。桌面端一排四图，平板降级为 2 列，手机端自动降级为 1 列。
 
 :::grid{columns="4" aspect="1/1"}
-![Square image one](/images/demos/image-grid-demo/square-1.webp)
+![方形图片一](/images/demos/image-grid-demo/square-1.webp)
 
-![Square image two](/images/demos/image-grid-demo/square-2.webp)
+![方形图片二](/images/demos/image-grid-demo/square-2.webp)
 
-![Square image three](/images/demos/image-grid-demo/square-3.webp)
+![方形图片三](/images/demos/image-grid-demo/square-3.webp)
 
-![Square image four](/images/demos/image-grid-demo/square-4.webp)
+![方形图片四](/images/demos/image-grid-demo/square-4.webp)
 :::
 
-## Six-Column Landscapes: 16:9
+## 灯箱联动与交互
 
-Six landscape columns work well for thumbnail previews, portfolios, and screenshot indexes. Even if original ratios differ slightly, `cover` fills every `16/9` card consistently.
-
-````markdown
-:::grid{columns="6" aspect="16/9"}
-![Landscape image description](./landscape-1.webp)
-
-![Landscape image description](./landscape-2.webp)
-
-![Landscape image description](./landscape-3.webp)
-
-![Landscape image description](./landscape-4.webp)
-
-![Landscape image description](./landscape-5.webp)
-
-![Landscape image description](./landscape-6.webp)
-:::
-````
-
-:::grid{columns="6" aspect="16/9"}
-![Landscape image one](/images/demos/image-grid-demo/landscape-1.webp)
-
-![Landscape image two](/images/demos/image-grid-demo/landscape-2.webp)
-
-![Landscape image three](/images/demos/image-grid-demo/landscape-3.webp)
-
-![Landscape image four](/images/demos/image-grid-demo/landscape-4.webp)
-
-![Landscape image five](/images/demos/image-grid-demo/landscape-5.webp)
-
-![Landscape image six](/images/demos/image-grid-demo/landscape-6.webp)
-:::
-
-## Three-Column Portraits: 3:4
-
-This group of six portrait images demonstrates a common layout for people, posters, or mobile screenshots. The images form two rows of three, with captions aligned to the bottom.
-
-````markdown
-:::grid{columns="3" aspect="3/4"}
-![Portrait image description](./portrait-1.webp)
-
-![Portrait image description](./portrait-2.webp)
-
-![Portrait image description](./portrait-3.webp)
-
-![Portrait image description](./portrait-4.webp)
-
-![Portrait image description](./portrait-5.webp)
-
-![Portrait image description](./portrait-6.webp)
-:::
-````
-
-:::grid{columns="3" aspect="3/4"}
-![Portrait image one](/images/demos/image-grid-demo/portrait-1.webp)
-
-![Portrait image two](/images/demos/image-grid-demo/portrait-2.webp)
-
-![Portrait image three](/images/demos/image-grid-demo/portrait-3.webp)
-
-![Portrait image four](/images/demos/image-grid-demo/portrait-4.webp)
-
-![Portrait image five](/images/demos/image-grid-demo/portrait-5.webp)
-
-![Portrait image six](/images/demos/image-grid-demo/portrait-6.webp)
-:::
-
-## Edge-Critical Content: `cover` and Lightbox
-
-These images contain important text or details near their edges. `cover` keeps the grid tidy but may crop those edges; click an image to view the uncropped original in the lightbox. Use clear captions for edge-sensitive images, or use `contain` below.
-
-````markdown
-:::grid{columns="3" aspect="16/9" fit="cover"}
-![Edge-critical content](./critical-1.webp "Open the lightbox to view the complete edge content")
-
-![Edge-critical content](./critical-2.webp "Open the lightbox to view the complete edge content")
-
-![Edge-critical content](./critical-3.webp "Open the lightbox to view the complete edge content")
-:::
-````
-
-:::grid{columns="3" aspect="16/9" fit="cover"}
-![First edge-critical image](/images/demos/image-grid-demo/critical-1.webp "Open the lightbox to view the complete edge content")
-
-![Second edge-critical image](/images/demos/image-grid-demo/critical-2.webp "Open the lightbox to view the complete edge content")
-
-![Third edge-critical image](/images/demos/image-grid-demo/critical-3.webp "Open the lightbox to view the complete edge content")
-:::
-
-## Extreme Ratios with `contain`
-
-For banners, long screenshots, and other extreme image ratios, `contain` displays the complete original. Unlike `cover`, it may leave theme-background space, but it never crops content.
-
-````markdown
-:::grid{columns="3" aspect="16/9" fit="contain"}
-![Complete screenshot description](./wide-1.webp)
-
-![Complete screenshot description](./wide-2.webp)
-
-![Complete screenshot description](./wide-3.webp)
-:::
-````
-
-:::grid{columns="3" aspect="16/9" fit="contain"}
-![Extreme-ratio image one](/images/demos/image-grid-demo/extreme-1.webp)
-
-![Extreme-ratio image two](/images/demos/image-grid-demo/extreme-2.webp)
-
-![Extreme-ratio image three](/images/demos/image-grid-demo/extreme-3.webp)
-:::
-
-## Transparent Images
-
-Transparent images reveal the card's theme background. This single-column `contain` example makes the transparent areas, original edges, and lightbox behavior easy to inspect.
-
-````markdown
-:::grid{columns="1" aspect="16/9" fit="contain"}
-![Transparent image description](./transparent.webp)
-:::
-````
-
-:::grid{columns="1" aspect="16/9" fit="contain"}
-![Transparent-background test image](/images/demos/image-grid-demo/transparent-1.webp)
-:::
-
-## Lightbox Navigation
-
-Click any image in a grid to open the Fancybox lightbox. There you can zoom, rotate, enter fullscreen, view thumbnails, and navigate with the arrow keys. Navigation is limited to the current `:::grid` container: for example, clicking "16:9 test image one" only opens the other two landscape images in that section.
-
-Ordinary Markdown images in the same post continue to be handled separately; they are not added to any grid gallery.
-
-## Checklist
-
-1. Images in each grid have consistent dimensions, with captions below the cards.
-2. Images scale slightly on hover; after clicking, they can be zoomed, rotated, and navigated with the keyboard.
-3. Clicking "16:9 test image one" lets the lightbox browse only the other two landscape images in that section.
-4. Below 768px, grids use at most two columns; below 480px, they use one column.
-5. Portrait images in "Four Columns with `contain`" are fully visible with empty space and no cropping.
-6. Five- and six-column grids retain their specified column count on wide screens, then collapse to two or one column according to the responsive rules.
+点击网格中的任意图片均可触发 Fancybox 弹出层大图灯箱。在灯箱中，您可以自由放大、旋转、进入全屏、切换缩略图，或通过键盘方向键进行无缝上下张翻页。翻页浏览仅在当前 `:::grid` 画廊组内生效，不会与页面上的其他画廊或独立 Markdown 图片混淆。

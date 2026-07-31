@@ -16,52 +16,131 @@ interface FilteredCollectionProps {
   defaultFilter?: string;
 }
 
-export function FilteredCollection({ tabs, itemFilters, itemSearch = [], children, className, emptyText, searchPlaceholder, defaultFilter }: FilteredCollectionProps) {
+export function FilteredCollection({
+  tabs,
+  itemFilters,
+  itemSearch = [],
+  children,
+  className,
+  emptyText,
+  searchPlaceholder,
+  defaultFilter,
+}: FilteredCollectionProps) {
   const [active, setActive] = useState(defaultFilter ?? tabs[0]?.value ?? "all");
   const [query, setQuery] = useState("");
   const childArray = Children.toArray(children);
   const normalizedQuery = query.trim().toLocaleLowerCase();
-  const visible = useMemo(() => childArray.map((_, index) => {
-    const matchesFilter = active === "all" || (itemFilters[index] ?? []).includes(active);
-    const matchesSearch = !normalizedQuery || (itemSearch[index] ?? "").toLocaleLowerCase().includes(normalizedQuery);
-    return matchesFilter && matchesSearch;
-  }), [active, childArray, itemFilters, itemSearch, normalizedQuery]);
+  const visible = useMemo(
+    () =>
+      childArray.map((_, index) => {
+        const matchesFilter = active === "all" || (itemFilters[index] ?? []).includes(active);
+        const matchesSearch =
+          !normalizedQuery ||
+          (itemSearch[index] ?? "").toLocaleLowerCase().includes(normalizedQuery);
+        return matchesFilter && matchesSearch;
+      }),
+    [active, childArray, itemFilters, itemSearch, normalizedQuery]
+  );
   const visibleCount = visible.filter(Boolean).length;
 
-  return <>
-    {searchPlaceholder && <label className="feature-search mb-3 block">
-      <span className="sr-only">{searchPlaceholder}</span>
-      <Search size={19} aria-hidden="true" />
-      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={searchPlaceholder} />
-    </label>}
-    {tabs.length > 0 && <div className="feature-filter mb-8" role="tablist" aria-label="Filter">
-      {tabs.map((tab) => <button key={tab.value} type="button" role="tab" aria-selected={active === tab.value} className={active === tab.value ? "active" : ""} onClick={() => setActive(tab.value)}>
-        {tab.icon && <Icon icon={tab.icon} className="text-base" />}
-        <span>{tab.label}</span>
-        {tab.count != null && <span className="feature-filter-count">{tab.count}</span>}
-      </button>)}
-    </div>}
-    <div className={className}>{childArray.map((child, index) => <div key={index} className={visible[index] ? "contents" : "hidden"}>{child}</div>)}</div>
-    {!visibleCount && <div className="feature-empty" role="status"><Search size={50} aria-hidden="true" /><p>{emptyText}</p></div>}
-  </>;
+  return (
+    <>
+      {searchPlaceholder && (
+        <label className="feature-search mb-3 block">
+          <span className="sr-only">{searchPlaceholder}</span>
+          <Search size={19} aria-hidden="true" />
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={searchPlaceholder}
+          />
+        </label>
+      )}
+      {tabs.length > 0 && (
+        <div className="feature-filter mb-8" role="tablist" aria-label="Filter">
+          {tabs.map((tab) => (
+            <button
+              key={tab.value}
+              type="button"
+              role="tab"
+              aria-selected={active === tab.value}
+              className={active === tab.value ? "active" : ""}
+              onClick={() => setActive(tab.value)}
+            >
+              {tab.icon && <Icon icon={tab.icon} className="text-base" />}
+              <span>{tab.label}</span>
+              {tab.count != null && <span className="feature-filter-count">{tab.count}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={className}>
+        {childArray.map((child, index) => (
+          <div key={index} className={visible[index] ? "contents" : "hidden"}>
+            {child}
+          </div>
+        ))}
+      </div>
+      {!visibleCount && (
+        <div className="feature-empty" role="status">
+          <Search size={50} aria-hidden="true" />
+          <p>{emptyText}</p>
+        </div>
+      )}
+    </>
+  );
 }
 
-export function CopyLinkButton({ url, label, successLabel }: { url: string; label: string; successLabel: string }) {
+export function CopyLinkButton({
+  url,
+  label,
+  successLabel,
+}: {
+  url: string;
+  label: string;
+  successLabel: string;
+}) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     await navigator.clipboard.writeText(url);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   };
-  return <button type="button" className="btn-regular flex h-10 w-10 items-center justify-center rounded-lg" onClick={copy} title={copied ? successLabel : label} aria-label={copied ? successLabel : label}>{copied ? <Check size={17} /> : <Copy size={17} />}</button>;
+  return (
+    <button
+      type="button"
+      className="btn-regular flex h-10 w-10 items-center justify-center rounded-lg"
+      onClick={copy}
+      title={copied ? successLabel : label}
+      aria-label={copied ? successLabel : label}
+    >
+      {copied ? <Check size={17} /> : <Copy size={17} />}
+    </button>
+  );
 }
 
-export function CopyTextButton({ url, label, successLabel }: { url: string; label: string; successLabel: string }) {
+export function CopyTextButton({
+  url,
+  label,
+  successLabel,
+}: {
+  url: string;
+  label: string;
+  successLabel: string;
+}) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     await navigator.clipboard.writeText(url);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   };
-  return <button type="button" className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-85" onClick={copy}>{copied ? successLabel : label}</button>;
+  return (
+    <button
+      type="button"
+      className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-85"
+      onClick={copy}
+    >
+      {copied ? successLabel : label}
+    </button>
+  );
 }

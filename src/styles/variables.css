@@ -4,7 +4,7 @@
   --wallpaper-opacity: 0.8;
   --wallpaper-blur: 0px;
   --card-transparent-opacity: 0.5;
-  --primary: oklch(0.70 0.14 var(--hue));
+  --primary: oklch(0.7 0.14 var(--hue));
   --page-bg: oklch(0.95 0.01 var(--hue));
   --card-bg: white;
   --card-bg-transparent: white;
@@ -27,14 +27,14 @@
   --content-meta: rgb(0 0 0 / 70%);
   --inline-code-bg: var(--btn-regular-bg);
   --inline-code-color: var(--btn-content);
-  --selection-bg: oklch(0.90 0.05 var(--hue));
+  --selection-bg: oklch(0.9 0.05 var(--hue));
   --codeblock-selection: var(--selection-bg);
   --codeblock-bg: oklch(0.97 0.005 var(--hue));
   --codeblock-topbar-bg: oklch(0.94 0.01 var(--hue));
   --license-block-bg: rgb(0 0 0 / 3%);
   --link-underline: oklch(0.93 0.04 var(--hue));
   --link-hover: oklch(0.95 0.025 var(--hue));
-  --link-active: oklch(0.90 0.05 var(--hue));
+  --link-active: oklch(0.9 0.05 var(--hue));
   --float-panel-bg: white;
   --scrollbar-bg: rgb(0 0 0 / 40%);
   --scrollbar-bg-hover: rgb(0 0 0 / 50%);
@@ -48,9 +48,9 @@
   --admonitions-color-caution: oklch(0.6 0.2 25);
   --toc-badge-bg: oklch(0.9 0.045 var(--hue));
   --toc-btn-hover: oklch(0.92 0.015 var(--hue));
-  --toc-btn-active: oklch(0.90 0.015 var(--hue));
+  --toc-btn-active: oklch(0.9 0.015 var(--hue));
   --toc-width: calc((100vw - var(--page-width)) / 2 - 1rem);
-  --toc-item-active: oklch(0.70 0.13 var(--hue));
+  --toc-item-active: oklch(0.7 0.13 var(--hue));
 }
 
 :root.dark {
@@ -62,7 +62,7 @@
   --btn-regular-bg: oklch(0.33 0.035 var(--hue));
   --btn-regular-bg-hover: oklch(0.38 0.04 var(--hue));
   --btn-regular-bg-active: oklch(0.43 0.045 var(--hue));
-  --btn-plain-bg-hover: oklch(0.30 0.035 var(--hue));
+  --btn-plain-bg-hover: oklch(0.3 0.035 var(--hue));
   --btn-plain-bg-active: oklch(0.27 0.025 var(--hue));
   --btn-card-bg-hover: oklch(0.3 0.03 var(--hue));
   --btn-card-bg-active: oklch(0.35 0.035 var(--hue));
@@ -70,12 +70,12 @@
   --line-color: rgb(255 255 255 / 10%);
   --meta-divider: rgb(255 255 255 / 20%);
   --content-meta: rgb(255 255 255 / 60%);
-  --selection-bg: oklch(0.40 0.08 var(--hue));
+  --selection-bg: oklch(0.4 0.08 var(--hue));
   --codeblock-bg: oklch(0.17 0.015 var(--hue));
   --codeblock-topbar-bg: oklch(0.12 0.015 var(--hue));
   --license-block-bg: var(--codeblock-bg);
-  --link-underline: oklch(0.40 0.08 var(--hue));
-  --link-hover: oklch(0.40 0.08 var(--hue));
+  --link-underline: oklch(0.4 0.08 var(--hue));
+  --link-hover: oklch(0.4 0.08 var(--hue));
   --link-active: oklch(0.35 0.07 var(--hue));
   --float-panel-bg: oklch(0.19 0.015 var(--hue));
   --scrollbar-bg: rgb(255 255 255 / 40%);

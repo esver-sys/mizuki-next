@@ -72,7 +72,8 @@ body.wallpaper-transparent #navbar[data-transparent-mode="semifull"]:not(.scroll
   --nav-radius: 0;
 }
 /* 移动端首页特殊处理 */
-body.wallpaper-transparent #navbar[data-transparent-mode="semifull"][data-is-home="true"]:not(.scrolled) {
+body.wallpaper-transparent
+  #navbar[data-transparent-mode="semifull"][data-is-home="true"]:not(.scrolled) {
   --nav-bg: transparent;
   --nav-blur: none;
   --nav-shadow: none;
@@ -107,7 +108,14 @@ body.wallpaper-transparent #navbar[data-transparent-mode="semifull"].scrolled {
  * 注意：不再强制覆盖 .music-player .mini-player 的背景，
  * 让其使用自身的 card-base / 主题卡片背景，以保持与主播放器一致。
  */
-:is(.dropdown-content, #nav-menu-panel, #mobile-toc-panel, #display-setting, #search-panel, .float-panel) {
+:is(
+  .dropdown-content,
+  #nav-menu-panel,
+  #mobile-toc-panel,
+  #display-setting,
+  #search-panel,
+  .float-panel
+) {
   /* 使用面板专用变量 */
   background: var(--panel-bg);
   backdrop-filter: var(--panel-blur);
@@ -148,7 +156,8 @@ body.wallpaper-transparent #navbar[data-transparent-mode="semifull"].scrolled {
   }
 
   /* 非首页时，移动端各个弹出面板不透明 */
-  #navbar:not([data-is-home="true"]) :is(#nav-menu-panel, #mobile-toc-panel, #search-panel, #display-setting) {
+  #navbar:not([data-is-home="true"])
+    :is(#nav-menu-panel, #mobile-toc-panel, #search-panel, #display-setting) {
     background: var(--card-bg);
     backdrop-filter: none;
   }

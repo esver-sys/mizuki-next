@@ -1,986 +1,266 @@
 ---
-title: Markdown Tutorial
+title: Markdown 语法基础教程
 published: 2025-01-20
 pinned: true
-description: A simple example of a Markdown blog post.
-tags: [Markdown, Blogging]
-category: Examples
+description: 一篇涵盖基础语法与 GFM 扩展语法的 Markdown 常用排版教程与参考指南。
+tags: [Markdown, 博客, 教程]
+category: 示例
 licenseName: "Unlicensed"
 author: emn178
 sourceLink: "https://github.com/emn178/markdown"
 draft: false
 ---
 
-# Markdown Tutorial
+# Markdown 基础教程
 
-A markdown example shows how to write a markdown file. This document integrates core syntax and extensions (GMF).
+本示例展示了如何编写 Markdown 文件。本文集成了标准 Markdown 语法及 GFM (GitHub Flavored Markdown) 扩展语法。
 
-- [Block Elements](#block-elements)
-  - [Paragraphs and Line Breaks](#paragraphs-and-line-breaks)
-  - [Headers](#headers)
-  - [Blockquotes](#blockquotes)
-  - [Lists](#lists)
-  - [Code Blocks](#code-blocks)
-  - [Horizontal Rules](#horizontal-rules)
-  - [Table](#table)
-- [Span Elements](#span-elements)
-  - [Links](#links)
-  - [Emphasis](#emphasis)
-  - [Code](#code)
-  - [Images](#images)
-  - [Strikethrough](#strikethrough)
-- [Miscellaneous](#miscellaneous)
-  - [Automatic Links](#automatic-links)
-  - [Backslash Escapes](#backslash-escapes)
-- [Inline HTML](#inline-html)
+- [块级元素](#块级元素)
+  - [段落与换行](#段落与换行)
+  - [标题](#标题)
+  - [引用块](#引用块)
+  - [列表](#列表)
+  - [代码块](#代码块)
+  - [分割线](#分割线)
+  - [表格](#表格)
+- [行内元素](#行内元素)
+  - [超链接](#超链接)
+  - [文本强调](#文本强调)
+  - [行内代码](#行内代码)
+  - [图片](#图片)
+  - [删除线](#删除线)
+- [杂项说明](#杂项说明)
+  - [自动链接](#自动链接)
+  - [反斜杠转义](#反斜杠转义)
+- [行内 HTML](#行内-html)
 
-## Block Elements
+## 块级元素
 
-### Paragraphs and Line Breaks
+### 段落与换行
 
-#### Paragraphs
+#### 段落
 
-HTML Tag: `<p>`
+HTML 标签：`<p>`
 
-One or more blank lines. (A blank line is a line containing nothing but **spaces** or **tabs** is considered blank.)
+由一个或多个空行隔开。（只包含空格或制表符的行均视为空行。）
 
-Code:
+代码示例：
 
-    This will be
-    inline.
+    这是第一段文本。
 
-    This is second paragraph.
+    这是第二段文本。
 
-Preview:
-
----
-
-This will be
-inline.
-
-This is second paragraph.
+效果预览：
 
 ---
 
-#### Line Breaks
+这是第一段文本。
 
-HTML Tag: `<br />`
-
-End a line with **two or more spaces**.
-
-Code:
-
-    This will be not
-    inline.
-
-Preview:
+这是第二段文本。
 
 ---
 
-This will be not  
-inline.
+#### 强制换行
+
+HTML 标签：`<br />`
+
+在一行的末尾添加 **两个或多个空格** 后按回车。
+
+代码示例：
+
+    这是不会自动
+    换行的两行文本。
+
+    这是末尾加了两个空格
+    可以强制换行的文本。
+
+效果预览：
 
 ---
 
-### Headers
-
-Markdown supports two styles of headers, Setext and atx.
-
-#### Setext
-
-HTML Tags: `<h1>`, `<h2>`
-
-"Underlined" using **equal signs (=)** as `<h1>` and **dashes (-)** as `<h2>` in any number.
-
-Code:
-
-    This is an H1
-    =============
-    This is an H2
-    -------------
-
-Preview:
+这是末尾加了两个空格  
+可以强制换行的文本。
 
 ---
 
-# This is an H1
+### 标题
 
-## This is an H2
+Markdown 支持 Setext 和 atx 两种标题语法。
 
----
+#### atx 语法（推荐）
 
-#### atx
+HTML 标签：`<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, `<h6>`
 
-HTML Tags: `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, `<h6>`
+在行首使用 1 到 6 个 **井号 (#)**，分别对应 `<h1>` 到 `<h6>`。
 
-Uses 1-6 **hash characters (#)** at the start of the line, corresponding to `<h1>` - `<h6>`.
+代码示例：
 
-Code:
+    # 一级标题 H1
+    ## 二级标题 H2
+    ### 三级标题 H3
 
-    # This is an H1
-    ## This is an H2
-    ###### This is an H6
-
-Preview:
+效果预览：
 
 ---
 
-# This is an H1
+# 一级标题 H1
 
-## This is an H2
+## 二级标题 H2
 
-###### This is an H6
-
----
-
-Optionally, you may "close" atx-style headers. The closing hashes **don't need to match** the number of hashes used to open the header.
-
-Code:
-
-    # This is an H1 #
-    ## This is an H2 ##
-    ### This is an H3 ######
-
-Preview:
+### 三级标题 H3
 
 ---
 
-# This is an H1
+### 引用块
 
-## This is an H2
+HTML 标签：`<blockquote>`
 
-### This is an H3
+使用类似于电子邮件引用的 **>** 符号。
 
----
+代码示例：
 
-### Blockquotes
-
-HTML Tag: `<blockquote>`
-
-Markdown uses email-style **>** characters for blockquoting. It looks best if you hard wrap the text and put a > before every line.
-
-Code:
-
-    > This is a blockquote with two paragraphs. Lorem ipsum dolor sit amet,
-    > consectetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
-    > Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
+    > 这是一个引用块段落。落霞与孤鹜齐飞，秋水共长天一色。
     >
-    > Donec sit amet nisl. Aliquam semper ipsum sit amet velit. Suspendisse
-    > id sem consectetuer libero luctus adipiscing.
+    > 这是引用块中的第二个段落。
 
-Preview:
+效果预览：
 
 ---
 
-> This is a blockquote with two paragraphs. Lorem ipsum dolor sit amet,
-> consectetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
-> Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
+> 这是一个引用块段落。落霞与孤鹜齐飞，秋水共长天一色。
 >
-> Donec sit amet nisl. Aliquam semper ipsum sit amet velit. Suspendisse
-> id sem consectetuer libero luctus adipiscing.
+> 这是引用块中的第二个段落。
 
 ---
 
-Markdown allows you to be lazy and only put the > before the first line of a hard-wrapped paragraph.
+### 列表
 
-Code:
+#### 无序列表
 
-    > This is a blockquote with two paragraphs. Lorem ipsum dolor sit amet,
-    consectetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
-    Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
+HTML 标签：`<ul>`
 
-    > Donec sit amet nisl. Aliquam semper ipsum sit amet velit. Suspendisse
-    id sem consectetuer libero luctus adipiscing.
+使用 **星号 (\*)**、**加号 (+)** 或 **减号 (-)** 表示。
 
-Preview:
+代码示例：
 
----
+    - 红色
+    - 绿色
+    - 蓝色
 
-> This is a blockquote with two paragraphs. Lorem ipsum dolor sit amet,
-> consectetuer adipiscing elit. Aliquam hendrerit mi posuere lectus.
-> Vestibulum enim wisi, viverra nec, fringilla in, laoreet vitae, risus.
-
-> Donec sit amet nisl. Aliquam semper ipsum sit amet velit. Suspendisse
-> id sem consectetuer libero luctus adipiscing.
+效果预览：
 
 ---
 
-Blockquotes can be nested (i.e. a blockquote-in-a-blockquote) by adding additional levels of >.
-
-Code:
-
-    > This is the first level of quoting.
-    >
-    > > This is nested blockquote.
-    >
-    > Back to the first level.
-
-Preview:
+- 红色
+- 绿色
+- 蓝色
 
 ---
 
-> This is the first level of quoting.
->
-> > This is nested blockquote.
->
-> Back to the first level.
+#### 有序列表
+
+HTML 标签：`<ol>`
+
+数字后跟一个英文句点：
+
+代码示例：
+
+    1. 第一项内容
+    2. 第二项内容
+    3. 第三项内容
+
+效果预览：
 
 ---
 
-Blockquotes can contain other Markdown elements, including headers, lists, and code blocks.
-
-Code:
-
-    > ## This is a header.
-    >
-    > 1.   This is the first list item.
-    > 2.   This is the second list item.
-    >
-    > Here's some example code:
-    >
-    >     return shell_exec("echo $input | $markdown_script");
-
-Preview:
+1. 第一项内容
+2. 第二项内容
+3. 第三项内容
 
 ---
 
-> ## This is a header.
->
-> 1.  This is the first list item.
-> 2.  This is the second list item.
->
-> Here's some example code:
->
->     return shell_exec("echo $input | $markdown_script");
+### 代码块
 
----
+HTML 标签：`<pre>`
 
-### Lists
+#### 围栏代码块 (Fenced Code Blocks)
 
-Markdown supports ordered (numbered) and unordered (bulleted) lists.
+使用三个反引号 ` ``` ` 包裹代码即可：
 
-#### Unordered
-
-HTML Tag: `<ul>`
-
-Unordered lists use **asterisks (\*)**, **pluses (+)**, and **hyphens (-)**.
-
-Code:
-
-    *   Red
-    *   Green
-    *   Blue
-
-Preview:
-
----
-
-- Red
-- Green
-- Blue
-
----
-
-is equivalent to:
-
-Code:
-
-    +   Red
-    +   Green
-    +   Blue
-
-and:
-
-Code:
-
-    -   Red
-    -   Green
-    -   Blue
-
-#### Ordered
-
-HTML Tag: `<ol>`
-
-Ordered lists use numbers followed by periods:
-
-Code:
-
-    1.  Bird
-    2.  McHale
-    3.  Parish
-
-Preview:
-
----
-
-1.  Bird
-2.  McHale
-3.  Parish
-
----
-
-It's possible to trigger an ordered list by accident, by writing something like this:
-
-Code:
-
-    1986. What a great season.
-
-Preview:
-
----
-
-1986. What a great season.
-
----
-
-You can **backslash-escape (\\)** the period:
-
-Code:
-
-    1986\. What a great season.
-
-Preview:
-
----
-
-1986\. What a great season.
-
----
-
-#### Indented
-
-##### Blockquote
-
-To put a blockquote within a list item, the blockquote's > delimiters need to be indented:
-
-Code:
-
-    *   A list item with a blockquote:
-
-        > This is a blockquote
-        > inside a list item.
-
-Preview:
-
----
-
-- A list item with a blockquote:
-
-  > This is a blockquote
-  > inside a list item.
-
----
-
-##### Code Block
-
-To put a code block within a list item, the code block needs to be indented twice — **8 spaces** or **two tabs**:
-
-Code:
-
-    *   A list item with a code block:
-
-            <code goes here>
-
-Preview:
-
----
-
-- A list item with a code block:
-
-      <code goes here>
-
----
-
-##### Nested List
-
-Code:
-
-    * A
-      * A1
-      * A2
-    * B
-    * C
-
-Preview:
-
----
-
-- A
-  - A1
-  - A2
-- B
-- C
-
----
-
-### Code Blocks
-
-HTML Tag: `<pre>`
-
-Indent every line of the block by at least **4 spaces** or **1 tab**.
-
-Code:
-
-    This is a normal paragraph:
-
-        This is a code block.
-
-Preview:
-
----
-
-This is a normal paragraph:
-
-    This is a code block.
-
----
-
-A code block continues until it reaches a line that is not indented (or the end of the article).
-
-Within a code block, **_ampersands (&)_** and angle **brackets (< and >)** are automatically converted into HTML entities.
-
-Code:
-
-        <div class="footer">
-            &copy; 2004 Foo Corporation
-        </div>
-
-Preview:
-
----
-
-    <div class="footer">
-        &copy; 2004 Foo Corporation
-    </div>
-
----
-
-Following sections Fenced Code Blocks and Syntax Highlighting are extensions, you can use the other way to write the code block.
-
-#### Fenced Code Blocks
-
-Just wrap your code in ` ``` ` (as shown below) and you won't need to indent it by four spaces.
-
-Code:
-
-    Here's an example:
-
-    ```
-    function test() {
-      console.log("notice the blank line before this function?");
-    }
-    ```
-
-Preview:
-
----
-
-Here's an example:
-
-```
-function test() {
-  console.log("notice the blank line before this function?");
+```js
+function hello() {
+  console.log("Hello, Mizuki!");
 }
 ```
 
----
+#### 语法高亮 (Syntax Highlighting)
 
-#### Syntax Highlighting
+在反引号后加上语言标识符（如 `ts`、`python`、`css`）：
 
-In your fenced block, add an optional language identifier and we'll run it through syntax highlighting ([Support Languages](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml)).
-
-Code:
-
-    ```ruby
-    require 'redcarpet'
-    markdown = Redcarpet.new("Hello World!")
-    puts markdown.to_html
-    ```
-
-Preview:
-
----
-
-```ruby
-require 'redcarpet'
-markdown = Redcarpet.new("Hello World!")
-puts markdown.to_html
+```ts
+export interface User {
+  id: string;
+  name: string;
+}
 ```
 
----
+### 分割线
 
-### Horizontal Rules
+HTML 标签：`<hr />`
 
-HTML Tag: `<hr />`
-Places **three or more hyphens (-), asterisks (\*), or underscores (\_)** on a line by themselves. You may use spaces between the hyphens or asterisks.
-
-Code:
-
-    * * *
-    ***
-    *****
-    - - -
-    ---------------------------------------
-    ___
-
-Preview:
+在独占一行中使用 **三个或以上的连字符 (-)、星号 (\*) 或下划线 (\_)**：
 
 ---
 
----
+### 表格 (Table)
 
----
+HTML 标签：`<table>`
 
----
+使用 **竖线 (|)** 分隔列，使用 **连字符 (-)** 分隔表头，并可使用 **冒号 (:)** 设置对齐方式。
 
----
+代码示例：
 
----
-
----
-
----
-
-### Table
-
-HTML Tag: `<table>`
-
-It's an extension.
-
-Separates column by **pipe (|)** and header by **dashes (-)**, and uses **colon (:)** for alignment.
-
-The outer **pipes (|)** and alignment are optional. There are **3 delimiters** each cell at least for separating header.
-
-Code:
-
-```
-| Left | Center | Right |
-|:-----|:------:|------:|
-|aaa   |bbb     |ccc    |
-|ddd   |eee     |fff    |
-
- A | B
----|---
-123|456
-
-
-A |B
---|--
-12|45
+```markdown
+| 左对齐 | 居中对齐 | 右对齐 |
+| :----- | :------: | -----: |
+| 文本A  |  文本B   |  文本C |
 ```
 
-Preview:
+效果预览：
 
 ---
 
-| Left | Center | Right |
-| :--- | :----: | ----: |
-| aaa  |  bbb   |   ccc |
-| ddd  |  eee   |   fff |
-
-| A   | B   |
-| --- | --- |
-| 123 | 456 |
-
-| A   | B   |
-| --- | --- |
-| 12  | 45  |
+| 左对齐 | 居中对齐 | 右对齐 |
+| :----- | :------: | -----: |
+| 文本A  |  文本B   |  文本C |
 
 ---
 
-## Span Elements
+## 行内元素
 
-### Links
+### 超链接
 
-HTML Tag: `<a>`
+HTML 标签：`<a>`
 
-Markdown supports two style of links: inline and reference.
+语法格式：`[链接文本](URL "可选标题")`
 
-#### Inline
+例如：查看 [Mizuki 官方仓库](https://github.com/LyraVoid/Mizuki) 或访问 [关于我](/about/) 页面。
 
-Inline link format like this: `[Link Text](URL "Title")`
+### 文本强调
 
-Title is optional.
+使用 `*斜体*` 或 `_斜体_` 渲染 _斜体_ 文本。  
+使用 `**粗体**` 或 `__粗体__` 渲染 **粗体** 文本。
 
-Code:
+### 行内代码
 
-    This is [an example](http://example.com/ "Title") inline link.
+使用单个反引号包裹：比如 `console.log()`。
 
-    [This link](http://example.net/) has no title attribute.
+### 删除线
 
-Preview:
+使用两个波浪号 `~~` 包裹：~~这是被删除的文字~~。
 
----
+## 行内 HTML
 
-This is [an example](http://example.com/ "Title") inline link.
+对于 Markdown 语法未覆盖的特殊格式，您可以直接插入原生的 HTML 标签：
 
-[This link](http://example.net/) has no title attribute.
-
----
-
-If you're referring to a local resource on the same server, you can use relative paths:
-
-Code:
-
-    See my [About](/about/) page for details.
-
-Preview:
-
----
-
-See my [About](/about/) page for details.
-
----
-
-#### Reference
-
-You could predefine link references. Format like this: `[id]: URL "Title"`
-
-Title is also optional. And the you refer the link, format like this: `[Link Text][id]`
-
-Code:
-
-    [id]: http://example.com/  "Optional Title Here"
-    This is [an example][id] reference-style link.
-
-Preview:
-
----
-
-[id]: http://example.com/ "Optional Title Here"
-
-This is [an example][id] reference-style link.
-
----
-
-That is:
-
-- Square brackets containing the link identifier (**not case sensitive**, optionally indented from the left margin using up to three spaces);
-- followed by a colon;
-- followed by one or more spaces (or tabs);
-- followed by the URL for the link;
-- The link URL may, optionally, be surrounded by angle brackets.
-- optionally followed by a title attribute for the link, enclosed in double or single quotes, or enclosed in parentheses.
-
-The following three link definitions are equivalent:
-
-Code:
-
-    [foo]: http://example.com/  "Optional Title Here"
-    [foo]: http://example.com/  'Optional Title Here'
-    [foo]: http://example.com/  (Optional Title Here)
-    [foo]: <http://example.com/>  "Optional Title Here"
-
-Uses an empty set of square brackets, the link text itself is used as the name.
-
-Code:
-
-    [Google]: http://google.com/
-    [Google][]
-
-Preview:
-
----
-
-[Google]: http://google.com/
-
-[Google][]
-
----
-
-### Emphasis
-
-HTML Tags: `<em>`, `<strong>`
-
-Markdown treats **asterisks (\*)** and **underscores (\_)** as indicators of emphasis. **One delimiter** will be `<em>`; \*_double delimiters_ will be `<strong>`.
-
-Code:
-
-    *single asterisks*
-
-    _single underscores_
-
-    **double asterisks**
-
-    __double underscores__
-
-Preview:
-
----
-
-_single asterisks_
-
-_single underscores_
-
-**double asterisks**
-
-**double underscores**
-
----
-
-But if you surround an \* or \_ with spaces, it'll be treated as a literal asterisk or underscore.
-
-You can backslash escape it:
-
-Code:
-
-    \*this text is surrounded by literal asterisks\*
-
-Preview:
-
----
-
-\*this text is surrounded by literal asterisks\*
-
----
-
-### Code
-
-HTML Tag: `<code>`
-
-Wraps it with **backtick quotes (`)**.
-
-Code:
-
-    Use the `printf()` function.
-
-Preview:
-
----
-
-Use the `printf()` function.
-
----
-
-To include a literal backtick character within a code span, you can use **multiple backticks** as the opening and closing delimiters:
-
-Code:
-
-    ``There is a literal backtick (`) here.``
-
-Preview:
-
----
-
-``There is a literal backtick (`) here.``
-
----
-
-The backtick delimiters surrounding a code span may include spaces — one after the opening, one before the closing. This allows you to place literal backtick characters at the beginning or end of a code span:
-
-Code:
-
-    A single backtick in a code span: `` ` ``
-
-    A backtick-delimited string in a code span: `` `foo` ``
-
-Preview:
-
----
-
-A single backtick in a code span: `` ` ``
-
-A backtick-delimited string in a code span: `` `foo` ``
-
----
-
-### Images
-
-HTML Tag: `<img />`
-
-Markdown uses an image syntax that is intended to resemble the syntax for links, allowing for two styles: inline and reference.
-
-#### Inline
-
-Inline image syntax looks like this: `![Alt text](URL "Title")`
-
-Title is optional.
-
-Code:
-
-    ![Alt text](/path/to/img.jpg)
-
-    ![Alt text](/path/to/img.jpg "Optional title")
-
-Preview:
-
----
-
-![Alt text](https://s2.loli.net/2024/08/20/5fszgXeOxmL3Wdv.webp)
-
-![Alt text](https://s2.loli.net/2024/08/20/5fszgXeOxmL3Wdv.webp "Optional title")
-
----
-
-That is:
-
-- An exclamation mark: !;
-- followed by a set of square brackets, containing the alt attribute text for the image;
-- followed by a set of parentheses, containing the URL or path to the image, and an optional title attribute enclosed in double or single quotes.
-
-#### Reference
-
-Reference-style image syntax looks like this: `![Alt text][id]`
-
-Code:
-
-    [img id]: https://s2.loli.net/2024/08/20/5fszgXeOxmL3Wdv.webp  "Optional title attribute"
-    ![Alt text][img id]
-
-Preview:
-
----
-
-[img id]: https://s2.loli.net/2024/08/20/5fszgXeOxmL3Wdv.webp "Optional title attribute"
-
-![Alt text][img id]
-
----
-
-### Strikethrough
-
-HTML Tag: `<del>`
-
-It's an extension.
-
-GFM adds syntax to strikethrough text.
-
-Code:
-
-```
-~~Mistaken text.~~
-```
-
-Preview:
-
----
-
-~~Mistaken text.~~
-
----
-
-## Miscellaneous
-
-### Automatic Links
-
-Markdown supports a shortcut style for creating "automatic" links for URLs and email addresses: simply surround the URL or email address with angle brackets.
-
-Code:
-
-    <http://example.com/>
-
-    <address@example.com>
-
-Preview:
-
----
-
-<http://example.com/>
-
-<address@example.com>
-
----
-
-GFM will autolink standard URLs.
-
-Code:
-
-```
-https://github.com/emn178/markdown
-```
-
-Preview:
-
----
-
-https://github.com/emn178/markdown
-
----
-
-### Backslash Escapes
-
-Markdown allows you to use backslash escapes to generate literal characters which would otherwise have special meaning in Markdown's formatting syntax.
-
-Code:
-
-    \*literal asterisks\*
-
-Preview:
-
----
-
-\*literal asterisks\*
-
----
-
-Markdown provides backslash escapes for the following characters:
-
-Code:
-
-    \   backslash
-    `   backtick
-    *   asterisk
-    _   underscore
-    {}  curly braces
-    []  square brackets
-    ()  parentheses
-    #   hash mark
-    +   plus sign
-    -   minus sign (hyphen)
-    .   dot
-    !   exclamation mark
-
-## Inline HTML
-
-For any markup that is not covered by Markdown's syntax, you simply use HTML itself. There's no need to preface it or delimit it to indicate that you're switching from Markdown to HTML; you just use the tags.
-
-Code:
-
-    This is a regular paragraph.
-
-    <table>
-        <tr>
-            <td>Foo</td>
-        </tr>
-    </table>
-
-    This is another regular paragraph.
-
-Preview:
-
----
-
-This is a regular paragraph.
-
-<table>
-    <tr>
-        <td>Foo</td>
-    </tr>
-</table>
-
-This is another regular paragraph.
-
----
-
-Note that Markdown formatting syntax is **not processed within block-level HTML tags**.
-
-Unlike block-level HTML tags, Markdown syntax is **processed within span-level tags**.
-
-Code:
-
-    <span>**Work**</span>
-
-    <div>
-        **No Work**
-    </div>
-
-Preview:
-
----
-
-<span>**Work**</span>
-
-<div>
-  **No Work**
-</div>
-***
+<span>**行内 HTML 粗体元素**</span>

@@ -6,16 +6,54 @@ import { visit } from "unist-util-visit";
 import { plantUmlUrl } from "./plantuml";
 
 const admonitions = new Set([
-  "note", "tip", "important", "warning", "caution", "info", "abstract", "summary",
-  "tldr", "todo", "hint", "success", "check", "done", "question", "help", "faq",
-  "attention", "failure", "fail", "missing", "danger", "error", "bug", "example", "quote", "cite",
+  "note",
+  "tip",
+  "important",
+  "warning",
+  "caution",
+  "info",
+  "abstract",
+  "summary",
+  "tldr",
+  "todo",
+  "hint",
+  "success",
+  "check",
+  "done",
+  "question",
+  "help",
+  "faq",
+  "attention",
+  "failure",
+  "fail",
+  "missing",
+  "danger",
+  "error",
+  "bug",
+  "example",
+  "quote",
+  "cite",
 ]);
 
 const admonitionClass: Record<string, string> = {
-  tip: "tip", hint: "tip", success: "tip", check: "tip", done: "tip",
-  important: "important", question: "important", help: "important", faq: "important",
-  warning: "warning", attention: "warning",
-  caution: "caution", failure: "caution", fail: "caution", missing: "caution", danger: "caution", error: "caution", bug: "caution",
+  tip: "tip",
+  hint: "tip",
+  success: "tip",
+  check: "tip",
+  done: "tip",
+  important: "important",
+  question: "important",
+  help: "important",
+  faq: "important",
+  warning: "warning",
+  attention: "warning",
+  caution: "caution",
+  failure: "caution",
+  fail: "caution",
+  missing: "caution",
+  danger: "caution",
+  error: "caution",
+  bug: "caution",
 };
 
 interface DirectiveNode extends Parent {
@@ -27,7 +65,11 @@ interface DirectiveNode extends Parent {
 }
 
 function isDirectiveNode(node: Node): node is DirectiveNode {
-  return node.type === "containerDirective" || node.type === "leafDirective" || node.type === "textDirective";
+  return (
+    node.type === "containerDirective" ||
+    node.type === "leafDirective" ||
+    node.type === "textDirective"
+  );
 }
 
 function hasClass(node: Element, className: string) {
@@ -83,7 +125,11 @@ export function remarkMizukiDirectives() {
         return;
       }
 
-      const properties = Object.fromEntries(Object.entries(node.attributes).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+      const properties = Object.fromEntries(
+        Object.entries(node.attributes).filter(
+          (entry): entry is [string, string] => typeof entry[1] === "string"
+        )
+      );
       const element = h(node.name, properties as Properties);
       node.data.hName = element.tagName;
       node.data.hProperties = element.properties;
@@ -126,7 +172,7 @@ export function rehypeMizukiComponents() {
     visit(tree, "element", (node: Element) => {
       if (node.tagName === "blockquote" && node.properties?.dataAdmonitionTitle) {
         node.children.unshift(
-          h("div", { class: "bdm-title" }, String(node.properties.dataAdmonitionTitle)),
+          h("div", { class: "bdm-title" }, String(node.properties.dataAdmonitionTitle))
         );
       }
 
@@ -166,12 +212,16 @@ export function rehypeImageLinks() {
       node.children = images.map((image) => {
         const title = String(image.properties?.title ?? image.properties?.alt ?? "");
         return h("figure", { class: "image-grid__item" }, [
-          h("a", {
-            class: "image-grid__link no-styling",
-            href: image.properties.src,
-            "data-fancybox": galleryId,
-            "data-caption": title,
-          }, [image]),
+          h(
+            "a",
+            {
+              class: "image-grid__link no-styling",
+              href: image.properties.src,
+              "data-fancybox": galleryId,
+              "data-caption": title,
+            },
+            [image]
+          ),
           ...(title ? [h("figcaption", { class: "image-grid__caption" }, title)] : []),
         ]);
       });

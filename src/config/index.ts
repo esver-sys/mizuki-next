@@ -93,14 +93,14 @@ import { shareConfig } from "./shareConfig";
 import { sidebarLayoutConfig } from "./sidebarConfig";
 
 export const widgetConfigs = {
-	profile: profileConfig,
-	announcement: announcementConfig,
-	music: musicPlayerConfig,
-	layout: sidebarLayoutConfig,
-	sakura: sakuraConfig,
-	fullscreenWallpaper: fullscreenWallpaperConfig,
-	pio: pioConfig,
-	share: shareConfig,
-	relatedPosts: relatedPostsConfig,
-	randomPosts: randomPostsConfig,
+  profile: profileConfig,
+  announcement: announcementConfig,
+  music: musicPlayerConfig,
+  layout: sidebarLayoutConfig,
+  sakura: sakuraConfig,
+  fullscreenWallpaper: fullscreenWallpaperConfig,
+  pio: pioConfig,
+  share: shareConfig,
+  relatedPosts: relatedPostsConfig,
+  randomPosts: randomPostsConfig,
 } as const;

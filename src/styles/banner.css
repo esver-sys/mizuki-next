@@ -348,10 +348,10 @@ body.wallpaper-transparent #toc-inner-wrapper:has(table-of-contents[data-loaded=
    Banner 运行时开关控制
    ========================================================================== */
 html[data-waves-enabled="false"] #header-waves {
-	display: none !important;
+  display: none !important;
 }
 html[data-banner-title-enabled="false"] .banner-text-overlay {
-	display: none !important;
+  display: none !important;
 }
 
 /* ==========================================================================
@@ -420,11 +420,11 @@ html[data-banner-title-enabled="false"] .banner-text-overlay {
 }
 
 html.is-page-transitioning .banner-text-overlay {
-	display: none !important;
+  display: none !important;
 }
 
 html.is-page-transitioning #header-waves {
-	contain: layout style paint;
+  contain: layout style paint;
 }
 
 /* ==========================================================================
@@ -605,7 +605,11 @@ html.is-page-transitioning #header-waves {
   }
 
   /* 公告栏特殊样式调整 */
-  #main-grid[data-layout-mode="grid"] #sidebar widget-layout[data-id="announcement"] .flex.items-center.justify-between > div:first-child {
+  #main-grid[data-layout-mode="grid"]
+    #sidebar
+    widget-layout[data-id="announcement"]
+    .flex.items-center.justify-between
+    > div:first-child {
     width: 100% !important;
     flex: 1 !important;
   }
@@ -618,7 +622,10 @@ html.is-page-transitioning #header-waves {
   }
 
   /* 公告栏隐藏关闭按钮 */
-  #main-grid[data-layout-mode="grid"] #sidebar widget-layout[data-id="announcement"] button[onclick="closeAnnouncement()"] {
+  #main-grid[data-layout-mode="grid"]
+    #sidebar
+    widget-layout[data-id="announcement"]
+    button[onclick="closeAnnouncement()"] {
     display: none !important;
   }
 }
@@ -719,7 +726,12 @@ html.is-page-transitioning #header-waves {
    ========================================================================== */
 @media (width < 1280px) and (prefers-color-scheme: dark) {
   .banner-text-overlay {
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.8) 0%,
+      rgba(0, 0, 0, 0.4) 50%,
+      transparent 100%
+    );
   }
 
   .banner-title {
