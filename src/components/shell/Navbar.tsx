@@ -10,6 +10,7 @@ import { siteConfig } from "@/config";
 import type { PostSummary } from "@/lib/content-types";
 import { navigationLinks } from "@/lib/navigation";
 import { Icon } from "@/components/ui/Icon";
+import { HueWheel } from "@/components/ui/HueWheel";
 
 export function Navbar({ posts }: { posts: PostSummary[] }) {
   const pathname = usePathname();
@@ -371,25 +372,25 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
     >
       <div className="mb-4 flex items-center justify-between">
         <h2 className="font-bold">{i18n(I18nKey.displaySettings)}</h2>
-        <button className="btn-plain h-8 w-8 rounded-lg" onClick={onClose} aria-label={i18n(I18nKey.announcementClose)}>
+        <button
+          className="btn-plain h-8 w-8 rounded-lg"
+          onClick={onClose}
+          aria-label={i18n(I18nKey.announcementClose)}
+        >
           <X size={16} />
         </button>
       </div>
       <label className="block text-sm font-medium">{i18n(I18nKey.themeColor)}</label>
-      <input
-        aria-label={i18n(I18nKey.themeColor)}
-        type="range"
-        min="0"
-        max="360"
-        value={hue}
-        onChange={(event) => {
-          const value = Number(event.target.value);
-          setHue(value);
-          document.documentElement.style.setProperty("--hue", String(value));
-          localStorage.setItem("hue", String(value));
-        }}
-        className="mt-2 w-full accent-[var(--primary)]"
-      />
+      <div className="mt-3 flex justify-center">
+        <HueWheel
+          value={hue}
+          onChange={(value) => {
+            setHue(value);
+            document.documentElement.style.setProperty("--hue", String(value));
+            localStorage.setItem("hue", String(value));
+          }}
+        />
+      </div>
       <label className="mt-5 block text-sm font-medium">{i18n(I18nKey.wallpaperSettings)}</label>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {[
