@@ -6,6 +6,8 @@ export const zh_TW: Translation = {
   [Key.about]: "關於我們",
   [Key.archive]: "歸檔",
   [Key.search]: "搜尋",
+  [Key.searchPlaceholder]: "搜尋文章...",
+  [Key.searchNoResults]: "暫無相關結果",
   [Key.other]: "其他",
 
   // 導航欄標題
@@ -13,6 +15,7 @@ export const zh_TW: Translation = {
   [Key.navMy]: "我的",
   [Key.navAbout]: "關於",
   [Key.navOthers]: "其他",
+  [Key.displaySettings]: "顯示設定",
 
   [Key.tags]: "標籤",
   [Key.categories]: "分類",

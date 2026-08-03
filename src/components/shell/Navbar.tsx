@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Grid2X2, List, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import { siteConfig } from "@/config";
 import type { PostSummary } from "@/lib/content-types";
 import { navigationLinks } from "@/lib/navigation";
@@ -172,7 +174,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
           <button
             ref={searchBtnRef}
             className="btn-plain scale-animation h-11 w-11 rounded-lg"
-            aria-label="搜索"
+            aria-label={i18n(I18nKey.search)}
             onClick={() => {
               setSearch(!search);
               setMenu(false);
@@ -183,7 +185,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
           </button>
           <button
             className="btn-plain scale-animation h-11 w-11 rounded-lg"
-            aria-label="显示设置"
+            aria-label={i18n(I18nKey.displaySettings)}
             onClick={() => {
               setSettings(!settings);
               setMenu(false);
@@ -201,7 +203,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
           </button>
           <button
             className="btn-plain scale-animation h-11 w-11 rounded-lg md:hidden"
-            aria-label="菜单"
+            aria-label={i18n(I18nKey.more)}
             onClick={() => {
               setMenu(!menu);
               setSearch(false);
@@ -218,14 +220,14 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
             className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(28rem,calc(100vw-2rem))] p-3"
           >
             <label className="sr-only" htmlFor="site-search">
-              搜索文章
+              {i18n(I18nKey.search)}
             </label>
             <input
               id="site-search"
               autoFocus
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="搜索文章..."
+              placeholder={i18n(I18nKey.searchPlaceholder)}
               className="w-full rounded-lg bg-[var(--btn-regular-bg)] px-4 py-3 outline-none focus:ring-2 focus:ring-[var(--primary)]"
             />
             <div className="mt-2 max-h-80 overflow-y-auto">
@@ -242,7 +244,9 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
                   <span className="text-50 block text-xs">{post.data.description}</span>
                 </button>
               ))}
-              {query && !results.length && <p className="text-50 p-4 text-center">暂无相关结果</p>}
+              {query && !results.length && (
+                <p className="text-50 p-4 text-center">{i18n(I18nKey.searchNoResults)}</p>
+              )}
             </div>
           </div>
         )}
@@ -366,14 +370,14 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
       className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(22rem,calc(100vw-2rem))] p-5"
     >
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="font-bold">显示设置</h2>
-        <button className="btn-plain h-8 w-8 rounded-lg" onClick={onClose} aria-label="关闭设置">
+        <h2 className="font-bold">{i18n(I18nKey.displaySettings)}</h2>
+        <button className="btn-plain h-8 w-8 rounded-lg" onClick={onClose} aria-label={i18n(I18nKey.announcementClose)}>
           <X size={16} />
         </button>
       </div>
-      <label className="block text-sm font-medium">主题颜色</label>
+      <label className="block text-sm font-medium">{i18n(I18nKey.themeColor)}</label>
       <input
-        aria-label="主题色相"
+        aria-label={i18n(I18nKey.themeColor)}
         type="range"
         min="0"
         max="360"
@@ -386,12 +390,12 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
         }}
         className="mt-2 w-full accent-[var(--primary)]"
       />
-      <label className="mt-5 block text-sm font-medium">壁纸模式</label>
+      <label className="mt-5 block text-sm font-medium">{i18n(I18nKey.wallpaperSettings)}</label>
       <div className="mt-2 grid grid-cols-3 gap-2">
         {[
-          ["banner", "横幅"],
-          ["fullscreen", "全屏"],
-          ["none", "隐藏"],
+          ["banner", i18n(I18nKey.wallpaperBanner)],
+          ["fullscreen", i18n(I18nKey.wallpaperFullscreen)],
+          ["none", i18n(I18nKey.wallpaperNone)],
         ].map(([value, label]) => (
           <button
             key={value}
@@ -404,7 +408,7 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
       </div>
       {siteConfig.postListLayout.enable && siteConfig.postListLayout.allowSwitch && (
         <>
-          <label className="mt-5 block text-sm font-medium">文章布局</label>
+          <label className="mt-5 block text-sm font-medium">{i18n(I18nKey.postListLayout)}</label>
           <div className="mt-2 grid grid-cols-2 gap-2" role="group" aria-label="Post layout">
             <button
               type="button"
@@ -413,7 +417,7 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
               onClick={() => applyLayout("list")}
             >
               <List size={16} />
-              列表
+              {i18n(I18nKey.postListLayoutList)}
             </button>
             <button
               type="button"
@@ -422,7 +426,7 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
               onClick={() => applyLayout("grid")}
             >
               <Grid2X2 size={16} />
-              网格
+              {i18n(I18nKey.postListLayoutGrid)}
             </button>
           </div>
         </>

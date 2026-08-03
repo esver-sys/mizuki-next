@@ -6,6 +6,8 @@ export const ja: Translation = {
   [Key.about]: "このブログについて",
   [Key.archive]: "アーカイブ",
   [Key.search]: "検索",
+  [Key.searchPlaceholder]: "投稿を検索...",
+  [Key.searchNoResults]: "該当する結果がありません",
   [Key.other]: "その他",
 
   // ナビゲーションバータイトル
@@ -13,6 +15,7 @@ export const ja: Translation = {
   [Key.navMy]: "私の",
   [Key.navAbout]: "情報",
   [Key.navOthers]: "その他",
+  [Key.displaySettings]: "表示設定",
 
   [Key.tags]: "タグ",
   [Key.categories]: "カテゴリー",

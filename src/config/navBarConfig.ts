@@ -1,3 +1,5 @@
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
 import type { NavBarConfig } from "../types/config";
 import { LinkPreset } from "../types/config";
 
@@ -23,13 +25,15 @@ import { LinkPreset } from "../types/config";
  *     LinkPreset.Projects   → 项目
  *     LinkPreset.Skills     → 技能
  *     LinkPreset.Timeline   → 时间线
+ *     LinkPreset.AITools    → AI 工具
+ *     LinkPreset.Devices    → 我的设备
  *
  *   示例：
  *     links: [LinkPreset.Home, LinkPreset.Archive]
  *
  * 【类型二】自定义链接对象
  *   {
- *     name: "显示名称",           // 必填，菜单项显示的文字
+ *     name: "显示名称",           // 必填，菜单项显示的文字 (支持 i18n 函数，如 i18n(I18nKey.navMy))
  *     url: "/your-page/",        // 必填，链接地址
  *     icon: "icon-set:icon",     // 可选，Iconify 图标，格式为 "集合名:图标名"
  *     external: true,            // 可选，是否为外部链接（默认 false）
@@ -44,15 +48,11 @@ import { LinkPreset } from "../types/config";
  * LinkPreset 枚举或自定义链接对象，可以自由混合使用。
  *
  * 【单级菜单】（无 children，直接作为导航项显示）
- *   {
- *     name: "关于",
- *     url: "/about/",
- *     icon: "material-symbols:info",
- *   }
+ *   LinkPreset.About
  *
  * 【一级下拉菜单】（一个父级 + 多个子项）
  *   {
- *     name: "链接",
+ *     name: i18n(I18nKey.navLinks),
  *     url: "/links/",
  *     icon: "material-symbols:link",
  *     children: [
@@ -64,32 +64,14 @@ import { LinkPreset } from "../types/config";
  * 【混合使用预设和自定义链接】
  *   children 中可以同时包含 LinkPreset 枚举和自定义对象：
  *   {
- *     name: "More",
+ *     name: i18n(I18nKey.navOthers),
  *     url: "#",
  *     icon: "material-symbols:more-horiz",
  *     children: [
- *       LinkPreset.Projects,                                    // 使用预设
- *       { name: "技能", url: "/skills/", icon: "material-symbols:psychology" }, // 自定义
- *     ]
- *   }
- *
- * 【嵌套子菜单】（children 的 children，理论上支持无限层级）
- *   注意：当前 UI 仅渲染一级下拉。若需要更深层级，需配合前端组件改造。
- *   {
- *     name: "Resources",
- *     url: "#",
- *     icon: "material-symbols:folder",
- *     children: [
- *       {
- *         name: "文档",
- *         url: "#",
- *         icon: "material-symbols:description",
- *         children: [
- *           { name: "快速入门", url: "/docs/quick-start/", icon: "material-symbols:rocket" },
- *           { name: "API 参考", url: "/docs/api/", icon: "material-symbols:code" },
- *         ]
- *       },
- *       { name: "示例", url: "/examples/", icon: "material-symbols:sample" },
+ *       LinkPreset.Projects,
+ *       LinkPreset.Skills,
+ *       LinkPreset.AITools,
+ *       LinkPreset.Timeline,
  *     ]
  *   }
  *
@@ -125,6 +107,7 @@ import { LinkPreset } from "../types/config";
  * 3. 外部链接 URL 必须包含完整协议前缀（如 "https://"）。
  * 4. 导航栏在移动端会自动收拢为汉堡菜单，子菜单以折叠面板形式展示。
  * 5. links 数组的顺序即为导航栏从左到右的显示顺序。
+ * 6. 使用 i18n(I18nKey.*) 或 LinkPreset.* 可使导航菜单自动跟随多语言切换。
  */
 export const navBarConfig: NavBarConfig = {
   links: [
@@ -133,9 +116,9 @@ export const navBarConfig: NavBarConfig = {
     // 预设链接：归档
     LinkPreset.Archive,
 
-    // 自定义一级下拉菜单示例：外部链接集合
+    // 一级下拉菜单：外部链接集合
     {
-      name: "Links",
+      name: i18n(I18nKey.navLinks),
       url: "/links/",
       icon: "material-symbols:link",
       children: [
@@ -160,77 +143,40 @@ export const navBarConfig: NavBarConfig = {
       ],
     },
 
-    // 自定义一级下拉菜单示例：个人内容页面
+    // 一级下拉菜单：个人内容页面
     {
-      name: "我的",
+      name: i18n(I18nKey.navMy),
       url: "/content/",
       icon: "material-symbols:person",
       children: [
-        {
-          name: "追番",
-          url: "/anime/",
-          icon: "material-symbols:movie",
-        },
-        {
-          name: "日记",
-          url: "/diary/",
-          icon: "material-symbols:book",
-        },
-        {
-          name: "相册",
-          url: "/albums/",
-          icon: "material-symbols:photo-library",
-        },
-        {
-          name: "设备",
-          url: "/devices/",
-          icon: "material-symbols:devices",
-          external: false, // 内部链接，当前页导航
-        },
+        LinkPreset.Anime,
+        LinkPreset.Diary,
+        LinkPreset.Albums,
+        LinkPreset.Devices,
       ],
     },
 
-    // 自定义一级下拉菜单示例：关于相关
+    // 一级下拉菜单：关于相关
     {
-      name: "About",
+      name: i18n(I18nKey.navAbout),
       url: "/content/",
       icon: "material-symbols:info",
       children: [
-        {
-          name: "About",
-          url: "/about/",
-          icon: "material-symbols:person",
-        },
-        {
-          name: "友链",
-          url: "/friends/",
-          icon: "material-symbols:group",
-        },
+        LinkPreset.About,
+        LinkPreset.Friends,
       ],
     },
 
-    // 自定义一级下拉菜单示例：其他页面
+    // 一级下拉菜单：其他页面
     {
-      name: "其他",
+      name: i18n(I18nKey.navOthers),
       url: "#", // "#" 作为占位 URL，点击不会跳转
       icon: "material-symbols:more-horiz",
       children: [
-        {
-          name: "项目",
-          url: "/projects/",
-          icon: "material-symbols:work",
-        },
-        {
-          name: "Skills",
-          url: "/skills/",
-          icon: "material-symbols:psychology",
-        },
+        LinkPreset.Projects,
+        LinkPreset.Skills,
         LinkPreset.AITools,
-        {
-          name: "时间线",
-          url: "/timeline/",
-          icon: "material-symbols:timeline",
-        },
+        LinkPreset.Timeline,
       ],
     },
   ],

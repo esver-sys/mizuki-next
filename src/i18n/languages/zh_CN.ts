@@ -6,6 +6,8 @@ export const zh_CN: Translation = {
   [Key.about]: "关于我们",
   [Key.archive]: "归档",
   [Key.search]: "搜索",
+  [Key.searchPlaceholder]: "搜索文章...",
+  [Key.searchNoResults]: "暂无相关结果",
   [Key.other]: "其他",
 
   // 导航栏标题
@@ -13,6 +15,7 @@ export const zh_CN: Translation = {
   [Key.navMy]: "我的",
   [Key.navAbout]: "关于",
   [Key.navOthers]: "其他",
+  [Key.displaySettings]: "显示设置",
 
   [Key.tags]: "标签",
   [Key.categories]: "分类",

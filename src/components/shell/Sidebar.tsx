@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Folder, HeartPulse, Tags as TagsIcon, Text, Timer } from "lucide-react";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import { announcementConfig, profileConfig, siteConfig } from "@/config";
 import { categoryList, getAllPosts, tagList } from "@/lib/content";
 import type { MarkdownHeading } from "@/lib/content-types";
@@ -17,7 +19,7 @@ export async function LeftSidebar({ headings = [] }: { headings?: MarkdownHeadin
     >
       <Profile />
       <Announcement config={announcementConfig} />
-      <Widget title="Tags" icon="material-symbols:label-outline">
+      <Widget title={i18n(I18nKey.tags)} icon="material-symbols:label-outline">
         <div className="flex flex-wrap gap-2">
           {tags.map((tag) => (
             <Link
@@ -47,18 +49,18 @@ export async function RightSidebar() {
       id="right-sidebar"
       className="col-start-3 row-start-1 hidden w-full flex-col gap-4 self-start lg:flex"
     >
-      <Widget title="Site Statistics" icon="material-symbols:monitoring">
+      <Widget title={i18n(I18nKey.siteStats)} icon="material-symbols:monitoring">
         <div className="flex flex-col gap-1">
-          <Stat icon={<Text size={18} />} name="Posts" value={posts.length} />
-          <Stat icon={<Folder size={18} />} name="Categories" value={categories.length} />
-          <Stat icon={<TagsIcon size={18} />} name="Tags" value={tags.length} />
-          <Stat icon={<Text size={18} />} name="Total Words" value={totalWords.toLocaleString()} />
-          <Stat icon={<Timer size={18} />} name="Running Days" value={`${days} days`} />
-          <Stat icon={<HeartPulse size={18} />} name="Last Activity" value={`${last} days ago`} />
+          <Stat icon={<Text size={18} />} name={i18n(I18nKey.siteStatsPostCount)} value={posts.length} />
+          <Stat icon={<Folder size={18} />} name={i18n(I18nKey.siteStatsCategoryCount)} value={categories.length} />
+          <Stat icon={<TagsIcon size={18} />} name={i18n(I18nKey.siteStatsTagCount)} value={tags.length} />
+          <Stat icon={<Text size={18} />} name={i18n(I18nKey.siteStatsTotalWords)} value={totalWords.toLocaleString()} />
+          <Stat icon={<Timer size={18} />} name={i18n(I18nKey.siteStatsRunningDays)} value={i18n(I18nKey.siteStatsDays).replace("{days}", String(days))} />
+          <Stat icon={<HeartPulse size={18} />} name={i18n(I18nKey.siteStatsLastUpdate)} value={i18n(I18nKey.siteStatsDaysAgo).replace("{days}", String(last))} />
         </div>
       </Widget>
       <CalendarWidget />
-      <Widget title="Categories" icon="material-symbols:folder-outline">
+      <Widget title={i18n(I18nKey.categories)} icon="material-symbols:folder-outline">
         {categories.map((category) => (
           <Link
             key={category.name}
@@ -168,16 +170,42 @@ function CalendarWidget() {
     month = today.getMonth();
   const start = (new Date(year, month, 1).getDay() + 6) % 7;
   const count = new Date(year, month + 1, 0).getDate();
+
+  const months = [
+    I18nKey.calendarJanuary,
+    I18nKey.calendarFebruary,
+    I18nKey.calendarMarch,
+    I18nKey.calendarApril,
+    I18nKey.calendarMay,
+    I18nKey.calendarJune,
+    I18nKey.calendarJuly,
+    I18nKey.calendarAugust,
+    I18nKey.calendarSeptember,
+    I18nKey.calendarOctober,
+    I18nKey.calendarNovember,
+    I18nKey.calendarDecember,
+  ];
+
+  const weekDays = [
+    I18nKey.calendarMonday,
+    I18nKey.calendarTuesday,
+    I18nKey.calendarWednesday,
+    I18nKey.calendarThursday,
+    I18nKey.calendarFriday,
+    I18nKey.calendarSaturday,
+    I18nKey.calendarSunday,
+  ];
+
   return (
     <Widget>
       <div className="mb-3 flex items-center justify-between font-bold">
-        <span>{today.toLocaleString("en", { month: "long" })}</span>
+        <span>{i18n(months[month])}</span>
         <span>{year}</span>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center text-xs">
-        {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
-          <span key={`${day}-${index}`} className="text-50 py-1">
-            {day}
+        {weekDays.map((key) => (
+          <span key={key} className="text-50 py-1">
+            {i18n(key)}
           </span>
         ))}
         {Array.from({ length: start }).map((_, index) => (
@@ -198,7 +226,7 @@ function CalendarWidget() {
 
 export function TableOfContents({ headings }: { headings: MarkdownHeading[] }) {
   return (
-    <Widget title="Table of Contents" icon="material-symbols:toc">
+    <Widget title={i18n(I18nKey.tableOfContents)} icon="material-symbols:toc">
       {" "}
       <nav aria-label="Table of contents" className="max-h-80 overflow-y-auto">
         {headings

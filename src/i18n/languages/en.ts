@@ -6,6 +6,8 @@ export const en: Translation = {
   [Key.about]: "About",
   [Key.archive]: "Archive",
   [Key.search]: "Search",
+  [Key.searchPlaceholder]: "Search posts...",
+  [Key.searchNoResults]: "No matching results found",
   [Key.other]: "Other",
 
   // Navigation bar titles
@@ -13,6 +15,7 @@ export const en: Translation = {
   [Key.navMy]: "My",
   [Key.navAbout]: "About",
   [Key.navOthers]: "Others",
+  [Key.displaySettings]: "Display Settings",
 
   [Key.tags]: "Tags",
   [Key.categories]: "Categories",

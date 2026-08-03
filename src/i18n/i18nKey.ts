@@ -3,6 +3,8 @@ enum I18nKey {
   about = "about",
   archive = "archive",
   search = "search",
+  searchPlaceholder = "searchPlaceholder",
+  searchNoResults = "searchNoResults",
   other = "other",
 
   // 导航栏标题
@@ -10,6 +12,7 @@ enum I18nKey {
   navMy = "navMy",
   navAbout = "navAbout",
   navOthers = "navOthers",
+  displaySettings = "displaySettings",
 
   tags = "tags",
   categories = "categories",
