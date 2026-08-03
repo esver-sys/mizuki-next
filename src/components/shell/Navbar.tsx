@@ -13,6 +13,8 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const root = useRef<HTMLDivElement>(null);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
+  const searchPanelRef = useRef<HTMLDivElement>(null);
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   const [expandedMobileMenus, setExpandedMobileMenus] = useState<Record<string, boolean>>({});
@@ -33,6 +35,35 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
       setExpandedMobileMenus({});
     }
   }, [menu]);
+  useEffect(() => {
+    if (!search) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (
+        searchPanelRef.current &&
+        !searchPanelRef.current.contains(target) &&
+        searchBtnRef.current &&
+        !searchBtnRef.current.contains(target)
+      ) {
+        setSearch(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSearch(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [search]);
   useEffect(() => {
     const stored = localStorage.getItem("theme");
     const nextDark =
@@ -139,6 +170,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
         </nav>
         <div className="flex items-center gap-1">
           <button
+            ref={searchBtnRef}
             className="btn-plain scale-animation h-11 w-11 rounded-lg"
             aria-label="搜索"
             onClick={() => {
@@ -182,6 +214,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
         {search && (
           <div
             id="search-panel"
+            ref={searchPanelRef}
             className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(28rem,calc(100vw-2rem))] p-3"
           >
             <label className="sr-only" htmlFor="site-search">
