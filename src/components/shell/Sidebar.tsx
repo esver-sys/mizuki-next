@@ -51,12 +51,36 @@ export async function RightSidebar() {
     >
       <Widget title={i18n(I18nKey.siteStats)} icon="material-symbols:monitoring">
         <div className="flex flex-col gap-1">
-          <Stat icon={<Text size={18} />} name={i18n(I18nKey.siteStatsPostCount)} value={posts.length} />
-          <Stat icon={<Folder size={18} />} name={i18n(I18nKey.siteStatsCategoryCount)} value={categories.length} />
-          <Stat icon={<TagsIcon size={18} />} name={i18n(I18nKey.siteStatsTagCount)} value={tags.length} />
-          <Stat icon={<Text size={18} />} name={i18n(I18nKey.siteStatsTotalWords)} value={totalWords.toLocaleString()} />
-          <Stat icon={<Timer size={18} />} name={i18n(I18nKey.siteStatsRunningDays)} value={i18n(I18nKey.siteStatsDays).replace("{days}", String(days))} />
-          <Stat icon={<HeartPulse size={18} />} name={i18n(I18nKey.siteStatsLastUpdate)} value={i18n(I18nKey.siteStatsDaysAgo).replace("{days}", String(last))} />
+          <Stat
+            icon={<Text size={18} />}
+            name={i18n(I18nKey.siteStatsPostCount)}
+            value={posts.length}
+          />
+          <Stat
+            icon={<Folder size={18} />}
+            name={i18n(I18nKey.siteStatsCategoryCount)}
+            value={categories.length}
+          />
+          <Stat
+            icon={<TagsIcon size={18} />}
+            name={i18n(I18nKey.siteStatsTagCount)}
+            value={tags.length}
+          />
+          <Stat
+            icon={<Text size={18} />}
+            name={i18n(I18nKey.siteStatsTotalWords)}
+            value={totalWords.toLocaleString()}
+          />
+          <Stat
+            icon={<Timer size={18} />}
+            name={i18n(I18nKey.siteStatsRunningDays)}
+            value={i18n(I18nKey.siteStatsDays).replace("{days}", String(days))}
+          />
+          <Stat
+            icon={<HeartPulse size={18} />}
+            name={i18n(I18nKey.siteStatsLastUpdate)}
+            value={i18n(I18nKey.siteStatsDaysAgo).replace("{days}", String(last))}
+          />
         </div>
       </Widget>
       <CalendarWidget />

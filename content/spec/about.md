@@ -1,4 +1,4 @@
-本网站基于 **Astro** / **Next.js** 框架与 [Mizuki](https://github.com/LyraVoid/Mizuki) 博客主题构建。
+本网站基于 **Next.js App Router**、React 和 [Mizuki](https://github.com/LyraVoid/Mizuki) 博客主题构建。
 
 ::github{repo="LyraVoid/Mizuki"}
 

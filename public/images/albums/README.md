@@ -1,211 +1,108 @@
-# 相册功能使用说明
+# 相册内容说明
 
-Mizuki 主题的相册功能采用**自动扫描**机制，只需创建文件夹、放置图片和配置文件即可，无需手动编写代码（外链相册则需要手动定义每张图片的 `src` 等信息）。
+相册由服务端 `src/lib/albums.ts` 自动扫描 `public/images/albums/`。每个子目录的名称就是相册 ID；只有存在有效 `info.json` 和封面时才会进入相册集合。
 
 ## 快速开始
 
-创建一个相册只需 3 步：
+创建本地相册：
 
-1. 在 `public/images/albums/` （本说明文件所在目录）下创建一个文件夹（文件夹名即为相册 ID）
-2. 在文件夹中放置 `cover.jpg`（封面图）和其他照片
-3. 创建 `info.json` 配置文件
+1. 在 `public/images/albums/` 下创建相册目录，例如 `my-travel-2024/`。
+2. 放入 `info.json`、`cover.webp` 或 `cover.jpg`，以及其他图片。
+3. 在 `info.json` 中填写标题、日期等可选信息。
+4. 确认 `siteConfig.featurePages.albums` 为 `true`，访问 `/albums/`。
 
-完成！相册会自动出现在相册列表页面。
+目录示例：
 
-## 目录结构
-
-```
+```text
 public/images/albums/
-├── my-travel-2024/              # 相册文件夹（文件夹名 = 相册ID）
-│   ├── info.json                # 相册配置文件（必需）
-│   ├── cover.jpg                # 封面图（必需）
-│   ├── photo1.jpg               # 相册照片
-│   ├── photo2.jpg
-│   └── photo3.jpg
-├── daily-life/                  # 另一个相册
-│   ├── info.json
-│   ├── cover.jpg
-│   └── ...
-└── README.md                    # 本说明文件
+└── my-travel-2024/
+    ├── info.json
+    ├── cover.webp
+    ├── photo-01.jpg
+    └── photo-02.webp
 ```
 
-## 配置文件说明
+## 本地图片相册
 
-### 本地图片模式
-
-在相册文件夹中创建 `info.json`：
+最小配置：
 
 ```json
 {
   "title": "我的旅行相册",
-  "description": "2024年夏天的美好回忆",
+  "description": "2024 年夏天的旅行记录。",
   "date": "2024-08-01",
-  "location": "日本东京",
-  "tags": ["旅行", "风景", "夏天"],
-  "layout": "masonry",
-  "columns": 3,
+  "location": "东京",
+  "tags": ["旅行", "风景"],
   "hidden": false
 }
 ```
 
-**配置项说明：**
+实际读取的字段：
 
-| 字段 | 必需 | 说明 | 默认值 |
-|------|------|------|--------|
-| `title` | 是 | 相册标题 | 使用文件夹名 |
-| `description` | 否 | 相册描述 | 空 |
-| `date` | 否 | 相册日期（格式：YYYY-MM-DD） | 当前日期 |
-| `location` | 否 | 拍摄地点 | 空 |
-| `tags` | 否 | 标签数组 | `[]` |
-| `layout` | 否 | 布局方式：`grid`（网格）或 `masonry`（瀑布流） | `grid` |
-| `columns` | 否 | 列数（2-4） | `3` |
-| `hidden` | 否 | 是否隐藏相册 | `false` |
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `title` | string | 标题；缺省时使用目录名。 |
+| `description` | string | 相册描述；缺省为空。 |
+| `date` | string | 相册日期；缺省为 `1970-01-01`，相册按日期倒序排列。 |
+| `location` | string | 拍摄地点；缺省为空。 |
+| `tags` | string[] | 标签；缺省为空数组。 |
+| `hidden` | boolean | `true` 时忽略该目录，不出现在列表、静态参数或 sitemap 中。 |
+| `password` | string | 设置后启用客户端画廊解锁。 |
+| `passwordHint` | string | 显示在解锁界面的提示文本。 |
+| `mode` | `external` | 设置为 `external` 后使用外链相册模式。 |
 
-### 外链图片模式
+本地模式会扫描目录中的图片文件，支持 `.jpg`、`.jpeg`、`.png`、`.gif`、`.webp`、`.svg`、`.avif`、`.bmp`、`.tiff` 和 `.tif`。`cover.webp` 或 `cover.jpg` 只作为封面，不会再次列入画廊。其他图片的文件名会作为默认 `alt` 和标题。
 
-如果想使用外部图片链接（例如使用图床），设置 `mode: "external"`：
+## 外链图片相册
+
+设置 `mode: "external"`，并提供封面 URL 和至少一个带 `src` 的 `photos` 项：
 
 ```json
 {
   "mode": "external",
   "title": "外链相册示例",
-  "description": "使用外部图片链接的相册",
   "date": "2024-08-28",
-  "location": "网络",
-  "tags": ["外链", "示例"],
-  "layout": "masonry",
-  "columns": 3,
   "cover": "https://example.com/cover.jpg",
   "photos": [
     {
       "id": "photo-1",
-      "src": "https://example.com/photo1.jpg",
-      "alt": "图片描述",
-      "title": "图片标题",
-      "description": "详细描述",
-      "tags": ["标签1"],
-      "width": 1920,
-      "height": 1280
+      "src": "https://example.com/photo-1.jpg",
+      "thumbnail": "https://example.com/photo-1-small.jpg",
+      "alt": "海边日落",
+      "title": "日落"
     }
   ]
 }
 ```
 
-**外链模式额外字段：**
+外链模式会忽略没有 `cover` 的相册，并过滤掉 `src` 为空的照片。每张照片支持以下字段：
 
-| 字段 | 必需 | 说明 |
-|------|------|------|
-| `mode` | 是 | 设置为 `"external"` 启用外链模式 |
-| `cover` | 是 | 封面图片 URL （仅外链模式需要） |
-| `photos` | 是 | 照片数组，每张照片包含 `src`、`alt`、`title` 等字段，详见下表 |
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `id` | string | 可选的照片标识；缺省时前端使用 `src` 作为 key。 |
+| `src` | string | 必填的原图 URL。 |
+| `thumbnail` | string | 可选的缩略图 URL；不提供时使用 `src`。 |
+| `alt`、`title` | string | 可选的无障碍文本和标题。 |
+| `description`、`tags`、`date`、`location` | string 或数组 | 可附加的照片元数据；展示行为由相册组件决定。 |
+| `width`、`height` | number | 可选的尺寸元数据。 |
 
-**photos 数组中每张图片的字段说明（仅外链模式需要）：**
+## 隐藏与密码保护
 
-| 字段 | 必需 | 说明 | 示例 |
-|------|------|------|------|
-| `id` | 否 | 照片唯一标识符 | `"photo-1"` |
-| `src` | 是 | 照片 URL 地址 | `"https://example.com/photo.jpg"` |
-| `thumbnail` | 否 | 缩略图 URL（不提供则使用原图） | `"https://example.com/thumb.jpg"` |
-| `alt` | 否 | 图片替代文本（用于无障碍访问） | `"美丽的日落"` |
-| `title` | 否 | 照片标题 | `"海边日落"` |
-| `description` | 否 | 照片详细描述 | `"2024年夏天在海边拍摄的日落"` |
-| `tags` | 否 | 照片标签数组 | `["日落", "海边"]` |
-| `date` | 否 | 拍摄日期（格式：YYYY-MM-DD） | `"2024-08-01"` |
-| `location` | 否 | 拍摄地点 | `"冲绳海滩"` |
-| `width` | 否 | 照片宽度（像素） | `1920` |
-| `height` | 否 | 照片高度（像素） | `1280` |
-| `camera` | 否 | 相机型号 | `"Canon EOS R5"` |
-| `lens` | 否 | 镜头型号 | `"RF 24-70mm F2.8"` |
-| `settings` | 否 | 拍摄参数（字符串） | `"f/2.8, 1/500s, ISO 100"` |
+- `hidden: true` 的相册会被 `getAlbums()` 完全过滤，不会生成 `/albums/{id}/` 的静态参数。
+- 设置 `password` 后，服务端只向页面传递 AES-256-GCM 加密的画廊 HTML；浏览器输入正确密码后再解锁。
+- 密码保护的是画廊页面中的 HTML，不是访问控制系统。外链图片仍由外部服务直接提供；本地图片位于 `public/` 下，知道 URL 的访问者仍可能直接请求原图。不要把真正的私密照片放在 `public/`。
+- 示例密码和真实隐私数据不要提交到仓库。
 
-> **注意**：
-> - 本地图片模式**不需要**配置 `photos` 字段，系统会自动扫描文件夹中的所有图片文件
-> - 外链模式**必须**手动配置 `photos` 数组，至少需要提供 `src` 字段
-> - 建议为外链照片提供 `thumbnail` 缩略图以提升加载速度
+## 图片建议
 
-## 图片格式建议
+- 封面优先使用 `cover.webp`，也兼容 `cover.jpg`；建议准备稳定的宽高比和压缩后的文件。
+- 画廊支持 JPG、JPEG、PNG、WebP、GIF、SVG、AVIF、BMP、TIFF 和 TIF。
+- 建议将大图压缩到适合网页访问的大小，并为外链相册提供 `thumbnail`。
+- `layout` 和 `columns` 等字段目前不会被 `src/lib/albums.ts` 用于生成数据；不要把它们当作当前布局契约。
 
-### 封面图片 (cover.jpg)
-- **尺寸**：800×600px（4:3 比例）
-- **格式**：JPG （外链模式可支持更多格式）
-- **大小**：建议 < 200KB
+## 排查清单
 
-### 相册照片
-- **格式**：JPG、JPEG、PNG、WebP、GIF、SVG、AVIF
-- **尺寸**：建议最大宽度 1920px
-- **优化**：建议压缩后上传，提升加载速度
-
-## 布局选项
-
-### 网格布局 (Grid)
-```json
-{
-  "layout": "grid",
-  "columns": 3
-}
-```
-- 适合尺寸统一的照片
-- 支持 2-4 列
-- 照片会被裁剪为正方形
-
-### 瀑布流布局 (Masonry)
-```json
-{
-  "layout": "masonry",
-  "columns": 3
-}
-```
-- 适合不同尺寸的照片
-- 保持照片原始比例
-- 自动排列，视觉效果更自然
-
-## 示例相册
-
-项目包含以下示例相册供参考：
-
-### AcgExample
-- **本地图片模式**示例
-- 展示如何使用本地图片创建相册
-- 瀑布流布局，3 列
-
-### ExternalExample
-- **外链图片模式**示例（默认隐藏）
-- 展示如何使用外部图片链接
-- 适合使用图床的场景
-
-### HiddenExample
-- **隐藏相册**示例
-- 展示如何创建不在列表显示的相册
-- 可通过直接访问 URL 查看
-
-## 高级功能
-
-### 文件名标签（实验性）
-
-系统支持从文件名解析标签（格式：`基本名_标签1_标签2.ext`）：
-
-```
-photo_sunset_beach.jpg  →  标签：sunset, beach
-```
-
-### 隐藏相册
-
-设置 `"hidden": true` 可以隐藏相册，但仍可通过 URL 直接访问：
-
-```
-访问：/albums/your-album-id/
-```
-
-## 常见问题
-
-**Q: 为什么我的相册没有显示？**  
-A: 检查是否存在 `info.json` 和 `cover.jpg`，以及 `hidden` 是否设置为 `true`。
-
-**Q: 可以使用其他图片格式吗？**  
-A: 可以，支持 JPG、PNG、WebP、GIF、SVG、AVIF 等格式。
-
-**Q: 如何优化图片加载速度？**  
-A: 建议使用 WebP 等压缩率较高的格式压缩图片大小。使用外链模式时设置缩略图。
-
-**Q: 如何更改相册排序？**  
-A: 相册按时间顺序展示，可通过修改相册的 `date` 字段调整排序。
+- 相册不显示：检查目录是否位于 `public/images/albums/`，是否有合法 `info.json` 和 `cover.webp`/`cover.jpg`。
+- 相册被隐藏：检查 `hidden` 是否为 `true`，以及 `siteConfig.featurePages.albums` 是否开启。
+- 外链相册为空：检查 `mode`、`cover` 和 `photos[].src` 是否存在且为非空字符串。
+- 密码解锁失败：确认 `password` 与输入内容一致，并确保没有在构建过程中手动改写 payload。

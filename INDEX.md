@@ -1,109 +1,118 @@
-# Mizuki Next 全局索引
+# Mizuki Next 项目索引
 
-这是面向维护者的 Next.js 项目地图。需要定位路由、修改功能，或追踪 Markdown 到最终 HTML 的处理流程时，请从这里开始。
+这是面向维护者的代码地图。需要定位路由、修改功能，或追踪 Markdown 从源文件到页面与 Feed 的处理流程时，请从这里开始。安装、日常开发和内容作者说明见 [`README.md`](./README.md)。
 
 ## 文档索引
 
-| 文档                                                           | 用途                                        |
-| -------------------------------------------------------------- | ------------------------------------------- |
-| [`README.md`](./README.md)                                     | 安装、日常开发、配置、内容编写和故障排查。  |
-| [`AGENTS.md`](./AGENTS.md)                                     | 代理和维护者必须遵守的编码约束与验证规则。  |
-| [`FORMATTING.md`](./FORMATTING.md)                             | 代码格式化标准、工具链配置及格式规范说明。  |
-| [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)                     | Git 提交规范、分支管理及 Git Hooks 配置。   |
-| [`docs/migration-route-map.md`](./docs/migration-route-map.md) | Astro 到 Next.js 的公开路由映射和迁移边界。 |
+| 文档                                                                 | 读者                 | 用途                                             |
+| -------------------------------------------------------------------- | -------------------- | ------------------------------------------------ |
+| [`README.md`](./README.md)                                           | 所有开发者与内容作者 | 安装、命令、配置、文章编写、公共路由和排障。     |
+| [`AGENTS.md`](./AGENTS.md)                                           | 维护者与代理         | 项目边界、架构约束、内容规则和交付验证要求。     |
+| [`FORMATTING.md`](./FORMATTING.md)                                   | 所有贡献者           | Prettier、ESLint、EditorConfig 和 VS Code 规范。 |
+| [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)                           | 所有贡献者           | Conventional Commits、分支策略和 Git 工具说明。  |
+| [`docs/migration-route-map.md`](./docs/migration-route-map.md)       | 迁移维护者           | Astro 源项目到 Next.js 的公开路由对照和边界。    |
+| [`public/images/albums/README.md`](./public/images/albums/README.md) | 相册内容作者         | 本地相册、外链相册和密码保护相册的数据格式。     |
 
 ## 运行时拓扑
 
 ```text
 app/layout.tsx
   -> 全局 CSS、Metadata、主题初始化、MusicProvider
-  -> 页面壳层（MainGrid、Navbar、Banner、Sidebar、Footer、Runtime）
-  -> 页面路由或路由处理器
-       -> src/lib/content.ts / src/data/* / src/lib/*.ts
-       -> src/components/features/* 和 src/components/ui/*
-       -> src/styles/*
+  -> MainGrid
+       -> Navbar、Banner、Sidebar、Footer、Runtime
+       -> 页面路由或 Route Handler
+            -> src/lib/content.ts / src/lib/feeds.ts / src/lib/*.ts
+            -> src/data/*.ts / content/spec/*.md
+            -> src/components/features/* / src/components/ui/*
+            -> src/styles/*
 ```
 
-App Router 采用服务端优先的结构。除非页面需要浏览器状态、事件处理器或浏览器专用库，否则应保持为服务端组件。客户端逻辑主要集中在 `Runtime.tsx`、`MusicPlayer.tsx`、`DiaryClient.tsx`、`EncryptedContent.tsx`、筛选组件和文章交互组件中。
+页面和布局默认是服务端组件。需要浏览器状态、事件处理器或浏览器专用依赖的逻辑集中在 `Runtime.tsx`、`MusicPlayer.tsx`、`DiaryClient.tsx`、`EncryptedContent.tsx`、`FilteredCollection.tsx`、`post-client.tsx` 和相关客户端 UI 中。
 
 ## 路由索引
 
-| 公共 URL                      | 源码入口                                                                                             | 主要职责                                |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `/`                           | [`app/page.tsx`](./app/page.tsx)                                                                     | 首页 Feed、横幅和文章列表。             |
-| `/archive/`                   | [`app/archive/page.tsx`](./app/archive/page.tsx)                                                     | 文章归档、分类和标签视图。              |
-| `/about/`                     | [`app/about/page.tsx`](./app/about/page.tsx)                                                         | 渲染 `content/spec/about.md`。          |
-| `/posts/{slug}/`              | [`app/posts/[...slug]/page.tsx`](./app/posts/%5B...slug%5D/page.tsx)                                 | 默认文章 URL 方案的文章路由。           |
-| `/{permalink}/`               | [`app/[...permalink]/page.tsx`](./app/%5B...permalink%5D/page.tsx)                                   | Alias、配置的固定链接和规格页回退匹配。 |
-| `/anime/`                     | [`app/anime/page.tsx`](./app/anime/page.tsx)                                                         | 使用 `src/data/anime.ts` 的番剧数据。   |
-| `/diary/`                     | [`app/diary/page.tsx`](./app/diary/page.tsx)                                                         | 日记页面和可选的 Memos 客户端。         |
-| `/friends/`                   | [`app/friends/page.tsx`](./app/friends/page.tsx)                                                     | 友链数据和链接。                        |
-| `/projects/`                  | [`app/projects/page.tsx`](./app/projects/page.tsx)                                                   | 项目数据和卡片。                        |
-| `/skills/`                    | [`app/skills/page.tsx`](./app/skills/page.tsx)                                                       | 技能数据和筛选。                        |
-| `/timeline/`                  | [`app/timeline/page.tsx`](./app/timeline/page.tsx)                                                   | 时间线数据和时间顺序。                  |
-| `/devices/`                   | [`app/devices/page.tsx`](./app/devices/page.tsx)                                                     | 设备数据和客户端交互。                  |
-| `/ai-tools/`                  | [`app/ai-tools/page.tsx`](./app/ai-tools/page.tsx)                                                   | AI 工具目录。                           |
-| `/albums/`                    | [`app/albums/page.tsx`](./app/albums/page.tsx)                                                       | 相册索引和可见性过滤。                  |
-| `/albums/{id}/`               | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx)                                         | 相册详情和加密解锁流程。                |
-| `/rss/`、`/atom/`             | [`app/rss/page.tsx`](./app/rss/page.tsx)、[`app/atom/page.tsx`](./app/atom/page.tsx)                 | 面向用户的 Feed 说明页。                |
-| `/rss.xml`、`/atom.xml`       | [`app/rss.xml/route.ts`](./app/rss.xml/route.ts)、[`app/atom.xml/route.ts`](./app/atom.xml/route.ts) | XML Feed 路由处理器。                   |
-| `/robots.txt`、`/sitemap.xml` | [`app/robots.ts`](./app/robots.ts)、[`app/sitemap.ts`](./app/sitemap.ts)                             | 搜索引擎元数据路由。                    |
-| `/og/{slug}.png`              | [`app/og/[...slug]/route.tsx`](./app/og/%5B...slug%5D/route.tsx)                                     | 动态 Open Graph 图片响应。              |
-| `/api/allPostMeta.json`       | [`app/api/allPostMeta.json/route.ts`](./app/api/allPostMeta.json/route.ts)                           | 公开文章元数据 JSON。                   |
-| `/api/calendar-data.json`     | [`app/api/calendar-data.json/route.ts`](./app/api/calendar-data.json/route.ts)                       | 日历数据 JSON。                         |
+### 页面与文章
 
-特色路由会通过 `src/lib/navigation.ts` 根据 `siteConfig.featurePages` 过滤；修改功能开关时必须同步确认导航配置。
+| 公共 URL          | 源码入口                                                             | 主要职责                                   |
+| ----------------- | -------------------------------------------------------------------- | ------------------------------------------ |
+| `/`               | [`app/page.tsx`](./app/page.tsx)                                     | 首页文章 Feed、分类栏和分页。              |
+| `/{page}/`        | [`app/[...permalink]/page.tsx`](./app/%5B...permalink%5D/page.tsx)   | 首页分页；数字段由同一动态路由处理。       |
+| `/archive/`       | [`app/archive/page.tsx`](./app/archive/page.tsx)                     | 按年份、分类和标签浏览文章。               |
+| `/about/`         | [`app/about/page.tsx`](./app/about/page.tsx)                         | 读取并渲染 `content/spec/about.md`。       |
+| `/posts/{slug}/`  | [`app/posts/[...slug]/page.tsx`](./app/posts/%5B...slug%5D/page.tsx) | 默认文章路径，也处理文章目录 slug。        |
+| `/posts/{alias}/` | [`app/posts/[...slug]/page.tsx`](./app/posts/%5B...slug%5D/page.tsx) | 文章 `alias` 的兼容路径。                  |
+| `/{permalink}/`   | [`app/[...permalink]/page.tsx`](./app/%5B...permalink%5D/page.tsx)   | 配置生成的根路径固定链接和规格页回退匹配。 |
 
-## 组件职责
+### 特色页面
 
-| 区域     | 文件                                                                                                    | 说明                                                              |
-| -------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 页面壳层 | `src/components/shell/*.tsx`                                                                            | 布局、导航、横幅、侧边栏、页脚、音乐、樱花、Live2D 和运行时效果。 |
-| 文章渲染 | `src/components/features/PostArticle.tsx`、`PostList.tsx`、`post-client.tsx`                            | 文章 HTML、卡片、加密内容、分享、相关文章/随机文章和客户端控制。  |
-| 特色页面 | `src/components/features/FeedPage.tsx`、`FilteredCollection.tsx`、`FeatureCards.tsx`、`DiaryClient.tsx` | 通用页面组合和交互式列表。                                        |
-| UI 原语  | `src/components/ui/*.tsx`                                                                               | 卡片、页面标题、筛选器和图标渲染。                                |
-| 全局样式 | `src/styles/*.css`                                                                                      | 变量、布局、响应式修复、过渡、Markdown、Widget 和特色页面样式。   |
+| 公共 URL        | 源码入口                                                     | 数据与交互                                                    |
+| --------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
+| `/anime/`       | [`app/anime/page.tsx`](./app/anime/page.tsx)                 | `src/data/anime.ts` 或站点配置指定的数据源。                  |
+| `/diary/`       | [`app/diary/page.tsx`](./app/diary/page.tsx)                 | 静态日记数据，可选由 `diaryApiUrl` 提供客户端数据。           |
+| `/friends/`     | [`app/friends/page.tsx`](./app/friends/page.tsx)             | `src/data/friends.ts`、标签筛选和 `content/spec/friends.md`。 |
+| `/projects/`    | [`app/projects/page.tsx`](./app/projects/page.tsx)           | `src/data/projects.ts` 和卡片列表。                           |
+| `/skills/`      | [`app/skills/page.tsx`](./app/skills/page.tsx)               | `src/data/skills.ts` 和筛选。                                 |
+| `/timeline/`    | [`app/timeline/page.tsx`](./app/timeline/page.tsx)           | `src/data/timeline.ts` 和时间顺序。                           |
+| `/devices/`     | [`app/devices/page.tsx`](./app/devices/page.tsx)             | `src/data/devices.ts` 和客户端交互。                          |
+| `/ai-tools/`    | [`app/ai-tools/page.tsx`](./app/ai-tools/page.tsx)           | `src/data/ai-tools.ts` 和工具目录。                           |
+| `/albums/`      | [`app/albums/page.tsx`](./app/albums/page.tsx)               | 扫描 `public/images/albums/*/info.json`，过滤隐藏相册。       |
+| `/albums/{id}/` | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx) | 相册详情、Fancybox 画廊和客户端密码解锁。                     |
+
+特色页面在页面入口使用 `siteConfig.featurePages` 做访问控制；`src/lib/navigation.ts` 使用同一配置过滤导航；`app/sitemap.ts` 使用同一配置过滤 sitemap。新增、删除或重命名特色路由时，必须同步更新这三处行为及 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
+
+### Feed、Metadata 与 API
+
+| 公共 URL                  | 源码入口                                                                             | 响应内容                                               |
+| ------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `/rss/`、`/atom/`         | [`app/rss/page.tsx`](./app/rss/page.tsx)、[`app/atom/page.tsx`](./app/atom/page.tsx) | 面向读者的 Feed 说明页和最近文章列表。                 |
+| `/rss.xml`                | [`app/rss.xml/route.ts`](./app/rss.xml/route.ts)                                     | RSS 2.0 XML；排除草稿和加密文章。                      |
+| `/atom.xml`               | [`app/atom.xml/route.ts`](./app/atom.xml/route.ts)                                   | Atom XML；排除草稿和加密文章。                         |
+| `/robots.txt`             | [`app/robots.ts`](./app/robots.ts)                                                   | 允许站点内容、禁止 `/api/`，并指向 sitemap。           |
+| `/sitemap.xml`            | [`app/sitemap.ts`](./app/sitemap.ts)                                                 | 静态页、启用的特色页、公开文章和未加密相册。           |
+| `/og/{slug}.png`          | [`app/og/[...slug]/route.tsx`](./app/og/%5B...slug%5D/route.tsx)                     | Node.js Route Handler 生成文章 Open Graph PNG。        |
+| `/api/allPostMeta.json`   | [`app/api/allPostMeta.json/route.ts`](./app/api/allPostMeta.json/route.ts)           | 已发布文章元数据；加密文章只保留元数据和密码布尔标记。 |
+| `/api/calendar-data.json` | [`app/api/calendar-data.json/route.ts`](./app/api/calendar-data.json/route.ts)       | 已发布文章的日期和 URL。                               |
+
+站点的 `metadataBase`、canonical、Feed、sitemap、robots 和 Open Graph 绝对 URL 都从 `siteConfig.siteURL` 派生。修改 URL 格式时应同时检查 `src/lib/content.ts`、`src/lib/post-metadata.ts`、`src/lib/feeds.ts` 和相关测试。
 
 ## 内容与数据流
 
-1. `src/lib/content.ts` 递归读取 `content/posts/**/*.md` 和 `*.mdx`。
-2. `gray-matter` 将 front matter 解析为 `src/lib/content-types.ts` 中的 `PostFrontmatter`。
-3. `getAllPosts()` 负责草稿过滤、Slug 规范化、固定链接生成、摘要、字数和阅读时间计算。
-4. `renderMarkdown()` 在 `src/lib/markdown-plugins.ts` 中运行 unified/remark/rehype 管线。
-5. 页面路由通过 `PostArticle` 渲染 HTML，并将标题数据传递给 `Runtime` 实现目录行为。
-6. Feed 处理器复用相同的内容管线，清理生成的 HTML，并排除草稿和加密文章。
+1. `src/lib/content.ts` 递归读取 `content/posts/**/*.md` 和 `*.mdx`，并读取 `content/spec/*.md`；`.mdx` 使用普通 Markdown 解析器，不执行 JSX 或 MDX 组件。
+2. `gray-matter` 解析 front matter；`title` 和 `published` 缺失时，文章加载会失败，无法解析的日期当前回退到 Unix epoch。
+3. `getAllPosts()` 规范化 slug，计算封面路径、字数和阅读时间，按环境过滤草稿，再生成文章 URL、置顶排序和前后文章摘要。
+4. `renderMarkdown()` 使用 unified、remark 和 rehype 管线生成 HTML，同时收集标题目录；图片相对路径按文章 slug 转换。
+5. 页面路由通过 `PostArticle` 渲染正文；加密文章在服务端生成 AES-256-GCM payload，浏览器端输入密码后解锁 HTML。
+6. `src/lib/feeds.ts` 复用文章与 Markdown 管线，清理 HTML，并排除草稿和加密文章。
+7. API Route Handler 和 sitemap 复用文章集合，但公开元数据 API 仍可能包含已发布加密文章的标题、URL 等非正文信息。
 
-相册数据从 `public/images/albums/*/info.json` 读取；加密相册使用客户端解锁界面和 `src/lib/encryption.ts` 中的 AES-GCM 辅助函数。
+相册由 `src/lib/albums.ts` 扫描 `public/images/albums/`：缺少 `info.json`、封面或必需外链字段的目录会被忽略，`hidden: true` 的目录不会进入相册集合。相册密码只保护画廊 HTML 的客户端解锁；放在 `public/` 下的本地原图仍可能被知道 URL 的访问者直接请求，因此不要把 `public/` 当作真正的私密存储。
 
 ## 配置索引
 
-通过 `@/config` 导入配置。修改公开配置结构时，同时更新 `src/types/config.ts` 中对应的类型。
+应用代码通过 `@/config` 或 `@/config/<file>` 导入配置。
 
-| 配置内容                                   | 文件                                                                                       |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| 站点身份、功能开关、横幅、壁纸、目录和 SEO | `src/config/siteConfig.ts`                                                                 |
-| 导航和预设链接                             | `src/config/navBarConfig.ts`、`src/constants/link-presets.ts`                              |
-| 个人资料和社交链接                         | `src/config/profileConfig.ts`                                                              |
-| 侧边栏/Widget 顺序和断点                   | `src/config/sidebarConfig.ts`                                                              |
-| Markdown、许可协议、固定链接和分享         | `src/config/markdownConfig.ts`、`licenseConfig.ts`、`permalinkConfig.ts`、`shareConfig.ts` |
-| 评论、音乐和 Live2D                        | `commentConfig.ts`、`musicConfig.ts`、`pioConfig.ts`                                       |
-| 特效和文章推荐                             | `effectsConfig.ts`、`relatedPostsConfig.ts`、`randomPostsConfig.ts`                        |
-| 特色页面数据                               | `src/data/*.ts`                                                                            |
-| 翻译                                       | `src/i18n/i18nKey.ts`、`src/i18n/languages/*.ts`                                           |
+| 配置内容                                         | 文件                                                                     |
+| ------------------------------------------------ | ------------------------------------------------------------------------ |
+| 站点身份、语言、功能开关、横幅、壁纸、目录和 SEO | `src/config/siteConfig.ts`                                               |
+| 导航与预设链接                                   | `src/config/navBarConfig.ts`、`src/constants/link-presets.ts`            |
+| 个人资料和社交链接                               | `src/config/profileConfig.ts`                                            |
+| 侧边栏、Widget 顺序和断点                        | `src/config/sidebarConfig.ts`                                            |
+| Markdown 增强和 PlantUML                         | `src/config/markdownConfig.ts`                                           |
+| 许可协议、固定链接和分享                         | `licenseConfig.ts`、`permalinkConfig.ts`、`shareConfig.ts`               |
+| 评论、音乐、Live2D 和效果                        | `commentConfig.ts`、`musicConfig.ts`、`pioConfig.ts`、`effectsConfig.ts` |
+| 公告、页脚和代码块                               | `announcementConfig.ts`、`footerConfig.ts`、`expressiveCodeConfig.ts`    |
+| 相关文章和随机文章                               | `relatedPostsConfig.ts`、`randomPostsConfig.ts`                          |
+| 特色页面数据                                     | `src/data/*.ts`                                                          |
+| 翻译                                             | `src/i18n/i18nKey.ts`、`src/i18n/languages/*.ts`                         |
 
 ## 构建与质量门禁
 
-标准交付命令是 `pnpm check`，执行顺序如下：
+`pnpm check` 的实际执行顺序来自 `package.json`：
 
 ```text
-check:migration -> type-check -> lint -> test -> build
+check:migration -> type-check -> lint -> format:check -> test -> build
 ```
 
-迁移检查会扫描项目中的 `.astro`/`.svelte` 文件、Astro import/API 使用情况和 Astro 依赖。生成目录会被主动忽略。不要用开发服务器能正常打开页面替代生产构建，因为 Markdown 内容集合和 Metadata 路由会在构建阶段执行。
+迁移检查由 `scripts/check-migration.mjs` 实现，会忽略 `.git/`、`.next/` 和 `node_modules/`，并检查 `.astro`、`.svelte`、Astro import/API 以及 Astro 依赖。
 
-## 生成目录与静态资源
-
-- `.next/`、`tsconfig.tsbuildinfo`、`node_modules/`：生成或安装目录，禁止手动编辑。
-- `public/`：浏览器直接访问的静态资源；配置中使用的资源路径通常以 `/` 开头。
-- `content/`：内容源文件，修改可能影响静态生成、Feed、sitemap 和路由契约。
-- `docs/`：迁移和维护说明；公开 URL 发生变化时同步更新路由映射。
+不要以开发服务器能够打开页面替代生产构建；文章集合、动态参数、Metadata 路由和图片生成路径都可能在构建阶段暴露问题。

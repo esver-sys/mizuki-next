@@ -1,66 +1,73 @@
 # Mizuki Next
 
-Mizuki Next 是 Mizuki 个人博客与内容站点的 Next.js App Router 实现。项目使用 React 18、TypeScript、Tailwind CSS 和服务端 Markdown 处理，并且只在确实需要交互时使用客户端组件。目标项目不包含 Astro 或 Svelte 运行时。
+Mizuki Next 是一个基于 Next.js App Router、React 18 和 TypeScript 的个人博客与内容站点。项目使用服务端 Markdown 管线和 Tailwind CSS；只有需要浏览器 API、状态或事件处理时才使用客户端组件。
+
+项目是 Mizuki 源项目的 Next.js 实现，公开 URL 与页面行为默认保持兼容，并明确不引入 Astro、Svelte 运行时或专属 API。
 
 ## 环境要求
 
 - Node.js `>=20.9.0`
-- pnpm `11.5.3`（由 `packageManager` 字段声明）
+- pnpm `11.5.3`（由 `package.json` 的 `packageManager` 字段声明）
 
 ## 快速开始
+
+在项目根目录执行：
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-打开 <http://localhost:3000>。运行生产模式：
+开发服务器默认地址为 <http://localhost:3000>。验证生产构建：
 
 ```bash
 pnpm build
 pnpm start
 ```
 
-需要环境变量时，将 `.env.example` 复制为 `.env.local`。站点内容和大部分行为配置位于 `src/config/` 下的 TypeScript 文件中。
+`.env.example` 目前只提供可选的内容仓库同步变量模板。复制为 `.env.local` 后再填写实际值；不要把密钥提交到 `src/config/`、`public/` 或 Git。
 
 ## 常用命令
 
 | 命令                   | 用途                                                         |
 | ---------------------- | ------------------------------------------------------------ |
 | `pnpm dev`             | 启动 Next.js 开发服务器。                                    |
-| `pnpm build`           | 创建优化后的生产构建。                                       |
-| `pnpm start`           | 启动生产构建。                                               |
-| `pnpm type-check`      | 执行 TypeScript 类型检查，不生成文件。                       |
+| `pnpm build`           | 创建生产构建。                                               |
+| `pnpm start`           | 启动已生成的生产构建。                                       |
+| `pnpm type-check`      | 执行 TypeScript 类型检查，不生成输出文件。                   |
 | `pnpm lint`            | 执行 Next.js ESLint 检查。                                   |
-| `pnpm format`          | 执行 Prettier 代码格式化（自动修改文件）。                   |
-| `pnpm format:check`    | 检查代码格式是否符合规范（用于 CI）。                        |
-| `pnpm test`            | 执行 Node.js fixture、内容和路由契约测试。                   |
-| `pnpm check:migration` | 检查目标项目是否违反 Astro/Svelte 迁移边界。                 |
+| `pnpm format`          | 使用 Prettier 格式化项目文件，会修改文件。                   |
+| `pnpm format:check`    | 检查 Prettier 格式，不修改文件。                             |
+| `pnpm test`            | 执行 `tests/*.test.mjs` 中的 Node.js 测试。                  |
+| `pnpm check:migration` | 检查 Astro/Svelte 迁移边界。                                 |
 | `pnpm check`           | 依次执行迁移检查、类型检查、Lint、格式检查、测试和生产构建。 |
+
+`pnpm check` 是交付前的完整验证命令。
 
 ## 项目结构
 
 ```text
-app/                 App Router 页面、路由处理器、Metadata 路由和布局
-content/             Markdown 文章和内容规格文件
-public/              静态图片、字体、相册数据、Live2D 资源和兼容脚本
+app/                 App Router 页面、布局、Metadata 路由和 Route Handler
+content/posts/       Markdown 文章与文章资源
+content/spec/        About、Friends 等页面规格内容
+public/              浏览器直接访问的图片、字体、相册和 Live2D 资源
 src/components/      页面壳层、功能组件和可复用 UI 组件
-src/config/          站点、导航、功能、Widget 和行为配置
-src/data/            数据驱动的特色页面记录
-src/i18n/            翻译键和语言字典
-src/lib/             内容加载、Markdown、Feed、导航、加密和辅助函数
-src/styles/          全局 CSS 和功能页面样式
-src/types/           共享 TypeScript 类型契约
-scripts/             迁移边界和维护脚本
-tests/               路由、内容、加密和迁移测试
-docs/                迁移说明和路由映射
+src/config/          站点、导航、功能和 Widget 配置
+src/data/            特色页面的数据记录
+src/i18n/            翻译键与语言字典
+src/lib/             内容加载、Markdown、Feed、导航、加密和服务端辅助函数
+src/styles/          全局 CSS 与功能页面样式
+src/types/           共享 TypeScript 类型
+scripts/             维护和迁移检查脚本
+tests/               内容、路由、加密和迁移契约测试
+docs/                维护说明与公开路由映射
 ```
 
-详细的代码归属和路由索引见 [`INDEX.md`](./INDEX.md)，代码格式与规范见 [`FORMATTING.md`](./FORMATTING.md)，Git 提交与工程化规范见 [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)，Astro 到 Next.js 的路由映射见 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
+维护者入口见 [`INDEX.md`](./INDEX.md)；格式与编辑器规范见 [`FORMATTING.md`](./FORMATTING.md)；提交和分支规范见 [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)；迁移路由契约见 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
 
 ## 编写文章
 
-将 Markdown 文件（或使用当前 Markdown 管线支持语法的 `.mdx` 文件）放在 `content/posts/` 下。目录形式的文章使用 `index.md`，同目录可以放置文章图片。
+将 `.md` 或 `.mdx` 文件放在 `content/posts/` 下。内容加载器会递归扫描子目录；目录形式的文章使用 `index.md`，同目录可以放置相对图片资源。每篇文章的 front matter 必须包含非空的 `title` 和 `published`。`.mdx` 目前沿用同一套 Markdown 解析器，不会执行 JSX 或 MDX 组件。
 
 ```md
 ---
@@ -76,59 +83,84 @@ draft: false
 文章正文。
 ```
 
-支持的 front matter 字段包括 `title`、`published`、`updated`、`description`、`image`、`tags`、`category`、`lang`、`pinned`、`priority`、`author`、`sourceLink`、`licenseName`、`licenseUrl`、`draft`、`encrypted`、`password`、`passwordHint`、`hideHomeContent`、`alias` 和 `permalink`。
+支持的 front matter 字段：
 
-- 草稿在开发环境中可见，生产环境内容集合会排除草稿。
-- 加密文章使用 `src/lib/encryption.ts` 中的 AES-256-GCM 实现，并且不会进入首页摘要或 RSS/Atom Feed。
-- `alias` 和 `permalink` 用于保持稳定的公开 URL。修改前请先确认 `src/lib/content.ts` 中的路由匹配逻辑。
-- 相对图片路径会根据文章目录解析并从 `/content/posts/...` 提供；根路径和远程 URL 会保持不变。
+| 字段                                    | 说明                                                                               |
+| --------------------------------------- | ---------------------------------------------------------------------------------- |
+| `title`、`published`                    | 必填；标题必须是非空字符串，发布日期必须存在，建议使用可解析的日期值。             |
+| `updated`                               | 可选的最后修改时间，用于文章元数据和 sitemap。                                     |
+| `description`、`image`                  | 文章摘要和封面图。                                                                 |
+| `tags`、`category`、`lang`              | 标签、分类和文章语言。                                                             |
+| `pinned`、`priority`                    | 是否置顶以及置顶排序；`priority` 数值越小越靠前。                                  |
+| `author`、`sourceLink`                  | 作者和来源链接。                                                                   |
+| `licenseName`、`licenseUrl`             | 文章许可协议及其链接。                                                             |
+| `draft`                                 | `true` 时仅在非生产环境内容集合中保留。                                            |
+| `encrypted`、`password`、`passwordHint` | 启用文章加密、设置密码和密码提示。设置 `encrypted: true` 时应同时提供 `password`。 |
+| `hideHomeContent`                       | 是否在首页隐藏公开摘要；加密文章建议设为 `true`。                                  |
+| `alias`、`permalink`                    | 兼容旧链接或指定固定链接。                                                         |
 
-Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、Mizuki 指令、原始 HTML、标题锚点和图片链接。处理逻辑位于 `src/lib/content.ts` 和 `src/lib/markdown-plugins.ts`。
+文章 URL 的处理规则如下：
+
+- 默认使用 `/posts/{slug}/`；`alias` 可作为 `/posts/{alias}/` 的替代路径。
+- `permalink` 优先级最高；启用 `src/config/permalinkConfig.ts` 后，还可以按模板生成根路径固定链接。
+- 相对图片路径按文章文件所在目录解析，并由 `/content/posts/...` 提供；以 `/` 开头的路径按 `public/` 静态资源处理，远程 URL 保持不变。使用相对图片时，需要确保对应资源存在于 `public/content/posts/`。
+- 草稿不会出现在生产页面、API、sitemap 或 OG 图片中。
+- 加密文章仍会进入文章集合；为遵守首页不展示公开摘要的约定，应设置 `hideHomeContent: true`。加密正文不会进入 RSS/Atom Feed 或相关文章推荐；当前公开元数据 API 仍会返回已发布加密文章的标题、URL 和 `password` 布尔标记，但不会返回正文。
+
+Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、Mizuki 指令、原始 HTML、标题锚点、图片链接以及使用相同解析器的 `.mdx` 扩展名文件。实现位于 `src/lib/content.ts` 与 `src/lib/markdown-plugins.ts`。
 
 ## 配置
 
-导入配置时使用 `src/config/index.ts` 的统一导出。常用配置文件如下：
+公开配置统一从 `src/config/index.ts` 导入；修改配置结构时同步更新 `src/types/config.ts`。常用配置文件如下：
 
-| 文件                    | 控制内容                                                                      |
-| ----------------------- | ----------------------------------------------------------------------------- |
-| `siteConfig.ts`         | 标题、语言、站点 URL、主题色相、特色页面开关、横幅、壁纸、目录和 SEO 默认值。 |
-| `navBarConfig.ts`       | 内部链接、外部链接、预设链接和嵌套导航。                                      |
-| `profileConfig.ts`      | 头像、个人资料文本和社交链接。                                                |
-| `sidebarConfig.ts`      | Widget 的位置、顺序、动画和响应式断点。                                       |
-| `pioConfig.ts`          | Live2D 模型、位置、可见性和对话内容。                                         |
-| `musicConfig.ts`        | 本地音乐或 Meting 播放器配置。                                                |
-| `commentConfig.ts`      | Twikoo 或 Giscus 评论系统配置。                                               |
-| `permalinkConfig.ts`    | 可选的文章 URL 生成格式。                                                     |
-| `relatedPostsConfig.ts` | 相关文章评分方式和数量。                                                      |
+| 文件                                            | 控制内容                                                                      |
+| ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| `siteConfig.ts`                                 | 站点标题、语言、`siteURL`、主题色、特色页面开关、横幅、目录和 SEO 默认值。    |
+| `navBarConfig.ts`                               | 预设链接、自定义链接、外部链接和嵌套导航。                                    |
+| `profileConfig.ts`                              | 头像、个人资料和社交链接。                                                    |
+| `sidebarConfig.ts`                              | Widget 位置、顺序、动画和响应式断点。                                         |
+| `markdownConfig.ts`                             | 图片网格、Wiki Link 和 PlantUML 设置。                                        |
+| `permalinkConfig.ts`                            | 可选的文章 URL 生成格式。                                                     |
+| `commentConfig.ts`                              | Twikoo 或 Giscus 评论配置。                                                   |
+| `musicConfig.ts`                                | 本地音乐或 Meting 播放器配置。                                                |
+| `pioConfig.ts`                                  | Live2D 模型、位置、可见性和提示。                                             |
+| `relatedPostsConfig.ts`、`randomPostsConfig.ts` | 相关文章和随机文章数量与开关。                                                |
+| `src/data/*.ts`                                 | Anime、Diary、Friends、Projects、Skills、Timeline、Devices 和 AI Tools 数据。 |
 
-当 `siteConfig.featurePages` 中的功能被关闭时，对应路由和导航项会被过滤。修改配置结构时，请同步更新 `src/types/config.ts` 中的接口。
+`siteConfig.featurePages` 控制特色页面是否可访问，`src/lib/navigation.ts` 会同步过滤对应导航项；关闭功能时无需另行修改路由代码。站点 URL、canonical、Feed、sitemap 和 Open Graph 绝对 URL 均应从 `siteConfig.siteURL` 派生，该值建议以 `/` 结尾。
 
 ## 公共路由
 
-项目保持 Astro 版本的公开路由契约，主要路由包括：
+| 类型      | URL                                                                       | 说明                                  |
+| --------- | ------------------------------------------------------------------------- | ------------------------------------- |
+| 页面      | `/`、`/{page}/`、`/archive/`、`/about/`                                   | 首页分页、归档和规格内容页。          |
+| 文章      | `/posts/{slug}/`、根路径固定链接                                          | 默认文章路径、别名和 permalink 路径。 |
+| 特色页面  | `/anime/`、`/diary/`、`/friends/`、`/projects/`、`/skills/`、`/timeline/` | 由对应功能开关控制。                  |
+| 特色页面  | `/devices/`、`/ai-tools/`、`/albums/`、`/albums/{id}/`                    | 设备、AI 工具和相册。                 |
+| Feed 页面 | `/rss/`、`/atom/`                                                         | Feed 使用说明和最近文章列表。         |
+| Feed 数据 | `/rss.xml`、`/atom.xml`                                                   | RSS 2.0 和 Atom XML Route Handler。   |
+| Metadata  | `/robots.txt`、`/sitemap.xml`                                             | Next.js Metadata 路由。               |
+| 图片      | `/og/{slug}.png`                                                          | 动态生成文章 Open Graph PNG。         |
+| API       | `/api/allPostMeta.json`、`/api/calendar-data.json`                        | 公开文章元数据和日历数据。            |
 
-- `/`、`/archive/`、`/about/`
-- `/posts/{slug}/` 和配置生成的根路径固定链接
-- `/anime/`、`/diary/`、`/friends/`、`/projects/`、`/skills/`、`/timeline/`
-- `/devices/`、`/ai-tools/`、`/albums/`、`/albums/{id}/`
-- `/rss/`、`/atom/`、`/rss.xml`、`/atom.xml`
-- `/robots.txt`、`/sitemap.xml` 和 `/og/{slug}.png`
-- `/api/allPostMeta.json` 和 `/api/calendar-data.json`
+完整的源码入口和迁移对照见 [`INDEX.md`](./INDEX.md) 与 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
 
-Next Metadata 路由提供 canonical、Open Graph、Twitter、robots、sitemap、RSS 和 Atom 元数据。生成绝对链接时使用 `siteConfig.siteURL`，该值应以 `/` 结尾。
+## 架构约束
 
-## 架构说明
+- 页面和布局默认使用服务端组件；浏览器状态、事件处理器或浏览器专用依赖放在职责明确的客户端组件中。
+- 文件系统访问、Markdown 解析、Feed 生成和 Node 加密逻辑保留在服务端模块；客户端组件不得导入这些辅助函数。
+- 使用 `tsconfig.json` 中声明的 `@/`、`@components/` 等路径别名；项目没有设置 `baseUrl`。
+- 路由元数据使用 App Router Metadata API、Metadata 路由或 Route Handler，不额外写入与框架冲突的文档级元数据。
+- Live2D 通过 iframe 与 `public/pio/live2d-host.html` 通信；不要删除 iframe 边界或 Observer 兼容回退。
 
-- App Router 页面默认是服务端组件。只有需要浏览器状态、事件处理器或浏览器专用库时才添加 `"use client"`。
-- Markdown 和 Feed 生成在服务端执行。不要在客户端组件中导入 `node:fs`、`node:crypto` 或服务端内容辅助函数。
-- Fancybox、Mermaid、音乐播放器、樱花和 Live2D 由 `src/components/shell/` 下的专用客户端组件初始化。
-- `next.config.mjs` 启用尾部斜杠、远程图片模式、安全响应头以及 AVIF/WebP 图片格式。
-- `tsconfig.json` 有意移除了 `baseUrl`；路径别名直接声明在 `compilerOptions.paths` 中，以兼容 TypeScript 6 及更高版本。
+## 验证与排障
 
-## 验证与故障排查
+提交修改前运行：
 
-提交修改前运行 `pnpm check`，这是本项目的完整验收命令。
+```bash
+pnpm check
+```
 
-如果编辑器仍提示已移除的 `baseUrl` 弃用警告，请重启 TypeScript Server 或重新加载编辑器，使其重新读取 `mizuki-next/tsconfig.json`。嵌入式浏览器有时显示的 `MutationObserver` 信息来自跨 iframe 调试注入；`public/pio/live2d-host.html` 已提供兼容性保护，应用功能不依赖该诊断信息。
+不要手动编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。如果 `pnpm format:check` 报告格式问题，先运行 `pnpm format`，再查看变更是否超出本次任务范围。迁移检查会扫描项目中的 Astro/Svelte 文件、导入/API 使用情况和依赖；生成目录会被忽略。
 
-不要手动编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`，这些都是生成文件。新增依赖或从 Astro 源项目复制代码时，必须保持迁移检查通过。
+如果浏览器工具报告跨 iframe 的 `MutationObserver` 信息，应区分应用错误、浏览器工具诊断和 Live2D iframe 内部日志；生产构建和页面行为仍以 `pnpm check` 结果为准。

@@ -7,7 +7,7 @@
  *
  * 导出名称                      │ 文件                       │ 说明
  * ─────────────────────────────┼────────────────────────────┼──────────────────────────────
- * siteConfig                    │ siteConfig.ts              │ 站点核心配置（标题、语言、主题色、横幅、字体、特色页面开关等）
+ * siteConfig                    │ siteConfig.ts              │ 站点核心配置（标题、语言、主题色、横幅、特色页面开关等）
  * SITE_LANG                     │ siteConfig.ts              │ 站点语言常量（从 siteConfig 中导出）
  * fullscreenWallpaperConfig     │ backgroundWallpaper.ts     │ 全屏壁纸模式配置（图片源、轮播、透明度、模糊）
  * navBarConfig                  │ navBarConfig.ts            │ 导航栏菜单配置（链接、多级下拉菜单）
@@ -38,7 +38,7 @@
  * 使用方式
  * ══════════════════════════════════════════════════════════════
  *
- * 在 Astro 组件中：
+ * 在 Next.js 组件中：
  *   import { siteConfig, navBarConfig } from "@/config";
  *
  * 在相对路径引用中：
@@ -85,7 +85,7 @@ import { fullscreenWallpaperConfig } from "./backgroundWallpaper";
 import { sakuraConfig } from "./effectsConfig";
 import { musicPlayerConfig } from "./musicConfig";
 import { pioConfig } from "./pioConfig";
-// ─── Widget 配置聚合（供 Swup 等运行时使用）────────────────
+// ─── Widget 配置聚合（供客户端运行时使用）──────────────────
 import { profileConfig } from "./profileConfig";
 import { randomPostsConfig } from "./randomPostsConfig";
 import { relatedPostsConfig } from "./relatedPostsConfig";

@@ -12,9 +12,9 @@ tags: ["测试", "加密"]
 category: "技术"
 ---
 
-本博客模板基于 [Astro](https://astro.build/) 与 Next.js 构建。关于指南中未提及的内容，您可以在 [Astro 文档](https://docs.astro.build/) 中找到答案。
+本示例用于演示 Next.js App Router 项目中的文章加密、别名和 Markdown 内容行为。关于框架本身的用法，请参考 [Next.js App Router 文档](https://nextjs.org/docs/app)。
 
-## 文章 Front-matter 配置
+## 文章 front matter 配置
 
 ```yaml
 ---

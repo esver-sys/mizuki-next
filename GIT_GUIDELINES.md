@@ -1,91 +1,74 @@
-# Mizuki Next Git 规范与工程化指南
+# Mizuki Next Git 规范
 
-本文档为 Mizuki Next 项目的 Git 提交、分支管理、代码检核及自动化工程化配置指南。
+本文档说明提交消息、分支、换行符和本地质量检查约定。具体 Hook 是否启用，以仓库中实际跟踪的 `.husky/` 文件和 Git 配置为准。
 
----
+## Commit Message
 
-## 1. Commit Message 提交规范 (Conventional Commits)
-
-本项目严格遵循 [Conventional Commits](https://www.conventionalcommits.org/) 标准格式：
+提交消息遵循 [Conventional Commits](https://www.conventionalcommits.org/)：
 
 ```text
-<type>(<scope>): <short description>
+<type>(<scope>): <subject>
 ```
 
-### 1.1 Type 类型枚举
+`scope` 可选，用于说明影响范围，例如 `content`、`albums`、`config`、`router`、`ui` 或 `deps`。`subject` 使用简洁的动词短语，不以句号结尾。commitlint 当前允许的类型来自 `commitlint.config.mjs`：
 
-| Type       | 说明                                             | 示例                                           |
-| ---------- | ------------------------------------------------ | ---------------------------------------------- |
-| `feat`     | 新增功能 (feature)                               | `feat(albums): 支持相册密码解锁与密码提示`     |
-| `fix`      | 修复缺陷 / Bug                                   | `fix(content): 修复 Markdown 描述字段解析错误` |
-| `docs`     | 文档修改 (如 README, FORMATTING)                 | `docs: 补充 Git 规范与工程化说明文档`          |
-| `style`    | 代码格式调整（空格、分号等，不影响逻辑）         | `style: 运行 Prettier 格式化样式文件`          |
-| `refactor` | 代码重构（既非新功能亦非 Bug 修复）              | `refactor(lib): 重构内容读取与 Feed 生成逻辑`  |
-| `perf`     | 性能优化 (Performance)                           | `perf(images): 开启 Next Image 格式优化`       |
-| `test`     | 增加或重构单元测试、路由契约测试                 | `test: 补充相册加密契约测试`                   |
-| `build`    | 影响构建系统或外部依赖的改动 (pnpm, next.config) | `build: 升级 Next.js 与 React 相关依赖`        |
-| `ci`       | 持续集成与 CI 配置文件修改                       | `ci: 添加 GitHub Actions 自动格式化检查`       |
-| `chore`    | 辅助工具、脚手架或日常维护变动                   | `chore: 更新 .gitignore 与开发配置文件`        |
-| `revert`   | 撤销之前的提交                                   | `revert: 撤销提交 5c4d3a2`                     |
-| `init`     | 项目初始化提交                                   | `init: 初始化 Mizuki Next 项目`                |
+| 类型       | 用途                   | 示例                                    |
+| ---------- | ---------------------- | --------------------------------------- |
+| `feat`     | 新增功能               | `feat(albums): add password unlock`     |
+| `fix`      | 修复缺陷               | `fix(content): preserve post aliases`   |
+| `docs`     | 修改文档               | `docs: clarify route map`               |
+| `style`    | 只调整格式且不改变逻辑 | `style: format markdown files`          |
+| `refactor` | 重构且不改变功能意图   | `refactor(lib): split feed helpers`     |
+| `perf`     | 性能优化               | `perf(images): optimize banner loading` |
+| `test`     | 增加或修改测试         | `test(routes): cover metadata handlers` |
+| `build`    | 修改构建系统或依赖     | `build: update Next.js config`          |
+| `ci`       | 修改 CI 或自动化配置   | `ci: check formatting in pipeline`      |
+| `chore`    | 日常维护               | `chore: update editor settings`         |
+| `revert`   | 撤销之前的提交         | `revert: revert route change`           |
+| `init`     | 初始化项目             | `init: scaffold Mizuki Next`            |
 
-### 1.2 Scope 作用域（可选）
+## 分支
 
-指示本次修改影响的具体子系统或模块，如：`content`, `albums`, `ui`, `config`, `deps`, `auth`, `router` 等。
+- `main` 或 `master`：稳定主分支。
+- `codex/<topic>`：由 Codex 创建的工作分支；这是本项目协作环境的默认前缀。
+- `feat/<topic>`：功能开发。
+- `fix/<topic>`：问题修复。
+- `docs/<topic>`：文档维护。
+- `refactor/<topic>`：结构重构。
 
----
+分支名使用短的 kebab-case 主题，例如 `docs/normalize-project-docs`。合并前应运行 `pnpm check`，并在审查说明中记录失败项及其原因。
 
-## 2. 分支管理策略
+## 换行符与文件属性
 
-为了保证仓库提交历史清晰、可追溯，团队协作推荐以下分支命名规则：
+`.gitattributes` 将文本文件统一为 LF 换行，并将图片、字体、PDF、Live2D 模型等二进制资源标记为 binary。`.editorconfig` 与 Prettier 也要求文本文件使用 UTF-8、LF 和文件末尾换行。
 
-- **`main` / `master`**: 生产主分支，必须保证时刻处于零错误、可发布状态。
-- **`feat/<feature-name>`**: 新功能开发分支。
-- **`fix/<bug-description>`**: 问题修复分支。
-- **`docs/<doc-name>`**: 专有文档撰写与维护分支。
-- **`refactor/<module-name>`**: 模块重构分支。
+不要提交 `.next/`、`node_modules/`、`.env`、`.env.*`（`.env.example` 除外）或 `*.tsbuildinfo`。这些路径已经由 `.gitignore` 忽略；不要用 Git 强行添加。
 
-所有合并到主分支的代码建议通过 Pull Request (PR) 并经过 `pnpm check` 验证后合并。
+## Git Hooks 与增量检查
 
----
+项目依赖中包含 Husky、lint-staged 和 commitlint，但当前仓库没有跟踪 `.husky/commit-msg`、`.husky/pre-commit` 等项目级 Hook 文件；`.husky/_/` 是安装过程生成的内部文件，不等同于已配置的项目 Hook。因此，不能把提交消息校验或 lint-staged 自动执行当作当前仓库的强制门禁。
 
-## 3. Git Attributes 换行符与文件属性 (.gitattributes)
-
-针对跨操作系统（Windows / macOS / Linux）协作问题，项目配置了 `.gitattributes`：
-
-- **代码与文本文件**: 强制统一在 git 入库时转换为 **LF** (`\n`) 换行符。
-- **二进制资源**: 图片 (PNG, JPG, WebP)、字体文件 (WOFF2)、Live2D 模型文件被标记为 `binary` 保护，防止 git 混淆换行或损坏文件。
-
----
-
-## 4. Git Hooks 提交自动化检核 (Husky + lint-staged + Commitlint)
-
-项目集成了轻量级 Git Hooks 自动化工具：
-
-### 4.1 Commitlint 规范校验
-
-在提交时（`commit-msg` 钩子），自动读取并校验提交描述信息是否符合 Conventional Commits 标准。
-
-### 4.2 lint-staged 增量校验
-
-在提交前（`pre-commit` 钩子），只对**处于 git 暂存区 (Staged)** 的变更文件执行格式化与 Lint 校验：
-
-- `.ts`, `.tsx`, `.js`, `.jsx`: 执行 `prettier --write` 与 `eslint --fix`。
-- `.json`, `.css`, `.md`, `.yml`: 执行 `prettier --write`。
-
-相比全量扫描，增量检查速度提升 10 倍以上，极大地提升开发体验。
-
----
-
-## 5. 常用命令
+需要手动执行时：
 
 ```bash
-# 手动对暂存区运行格式化检查
-npx lint-staged
+# 对暂存文件执行 lint-staged（仅在已安装依赖时可用）
+pnpm exec lint-staged
 
-# 手动验证 Commit Message 语法
-npx commitlint --from=HEAD~1
+# 校验最近一次提交消息
+pnpm exec commitlint --from=HEAD~1 --to=HEAD --verbose
 
-# 运行全量格式化与质量管道
+# 完整项目验证
 pnpm check
 ```
+
+如果将来新增或启用项目级 Hook，应同时提交 `.husky/commit-msg`、`.husky/pre-commit` 等脚本，并更新本节说明。Hook 脚本应只调用仓库已声明的 pnpm 命令，不应把未记录的全局工具作为前置条件。
+
+## 提交前检查
+
+文档或代码修改至少应执行与范围相关的检查；完整交付必须执行：
+
+```bash
+pnpm check
+```
+
+提交前检查 `git diff` 和 `git status --short`，确认没有生成文件、密钥或无关格式化变更。

@@ -11,7 +11,7 @@
 
 ## 命令
 
-所有命令都应在 `mizuki-next` 目录下使用 pnpm 执行：
+所有命令都应在项目根目录使用 pnpm 执行：
 
 ```bash
 pnpm dev
@@ -33,7 +33,7 @@ pnpm check
 2. 文件系统访问、Markdown 解析、Feed 生成和 Node 加密逻辑必须留在 `src/lib/` 等服务端模块中。
 3. 浏览器行为应放在职责明确的客户端组件中。客户端组件不得导入服务端内容辅助函数。
 4. 新增抽象或依赖前，先复用现有组件、辅助函数和样式约定。
-5. 使用 `tsconfig.json` 中定义的 `@/` 路径别名。`baseUrl` 已有意移除，因为它在新版 TypeScript 中已弃用。
+5. 使用 `tsconfig.json` 中定义的 `@/`、`@components/` 等路径别名。项目没有设置 `baseUrl`。
 6. 路由元数据应使用 App Router Metadata API（`metadata`、`generateMetadata`、`robots`、`sitemap` 或路由处理器），不要额外手写与框架冲突的文档元数据。
 7. 遵守 [`FORMATTING.md`](./FORMATTING.md) 中定义的 Prettier 规范与编辑器规则（2 空格缩进、双引号、分号、LF 换行符、Tailwind 类名排序）。代码修改应保证 `pnpm format:check` 通过。
 8. 遵循 [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md) 中的 Conventional Commits 提交规范（如 `feat`, `fix`, `docs`, `style`, `refactor` 等），禁止提交不合规的提交描述。
@@ -42,17 +42,18 @@ pnpm check
 
 - 页面必须按 App Router 约定放在 `app/` 下。
 - 新增、删除或映射公开路由时，同步更新 `docs/migration-route-map.md` 和 `INDEX.md`。
-- 保持 `src/lib/content.ts` 处理的 alias 和固定链接行为不变。
-- Markdown 文章放在 `content/posts/` 下；front matter 必须包含非空的 `title` 和 `published`。
-- 草稿不得出现在生产内容集合中。加密文章不得泄漏到首页摘要或 RSS/Atom Feed。
-- 图片 URL 必须兼容当前的相对路径、根路径和远程 URL 规则。
-- 特色页面由 `siteConfig.featurePages` 控制；功能开关和导航配置必须保持一致。
+- 保持 `src/lib/content.ts` 处理的 slug、alias 和固定链接行为不变。
+- Markdown 文章放在 `content/posts/` 下；加载器递归支持 `.md` 和 `.mdx`，front matter 必须包含非空的 `title` 和 `published`。
+- 草稿不得出现在生产页面、Feed、sitemap 或 OG 图片中。加密文章不得进入首页公开摘要、相关文章或 RSS/Atom Feed。
+- 当前公开文章元数据 API 会返回已发布加密文章的非正文元数据和 `password` 布尔标记；修改该契约时必须同步测试和文档。
+- 图片 URL 必须兼容当前的相对路径、根路径和远程 URL 规则；相对文章图片还需要对应的 `public/content/posts/` 静态资源。
+- 特色页面由 `siteConfig.featurePages` 控制；页面入口、导航过滤和 sitemap 过滤必须保持一致。
 
 ## 配置规则
 
 - 通过 `src/config/index.ts` 导入公开配置。
 - 修改配置结构时同步更新 `src/types/config.ts`。
-- 站点 URL、canonical URL、Feed URL 和 Open Graph URL 必须从 `siteConfig.siteURL` 派生。
+- 站点 URL、canonical URL、Feed URL、sitemap URL 和 Open Graph URL 必须从 `siteConfig.siteURL` 派生。
 - 不要将密钥放入 `src/config` 或 `public`。只有存在对应服务端消费者时，才使用环境变量。
 - 不要在无关重构中悄悄修改默认语言、URL 格式、功能开关或资源路径。
 
@@ -60,13 +61,13 @@ pnpm check
 
 - 新增全局规则前，优先复用 `src/styles/` 中已有的 CSS 变量和样式。
 - 保持响应式断点、暗色模式、过渡动画、键盘焦点和 reduced-motion 行为。
-- 交互代码必须放在客户端组件中，并在卸载时清理事件监听器、定时器、Observer 和第三方绑定。
+- 交互代码必须放在客户端组件中，并在卸载时清理事件监听器、定时器、Observer 和第三方绑定；同时保留键盘焦点、暗色模式、响应式断点和 reduced-motion 行为。
 - Live2D 必须保留 iframe 边界和 `public/pio/live2d-host.html` 中的 Observer 兼容回退；不要为了消除嵌入式浏览器日志而关闭该功能。
 
 ## 编辑与验证
 
 - 不要编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。
-- 修改范围应紧贴用户请求，避免无关的依赖升级和格式化噪音。
+- 修改范围应紧贴用户请求，避免无关的依赖升级和格式化噪音。文档规范以 `README.md`、`INDEX.md`、`FORMATTING.md` 和本文件的职责划分为准。
 - 修改路由契约、内容解析、加密逻辑或迁移边界时，在 `tests/` 下补充或更新针对性测试。
 - 每完成一个有意义的模块修改，先运行相关的局部检查；交付前必须运行 `pnpm check`。
 - 如果浏览器专属问题无法通过生产服务和构建检查复现，应在交付说明中区分应用错误、浏览器工具错误和嵌入式 iframe 诊断信息。
@@ -78,4 +79,6 @@ pnpm check
 - [`FORMATTING.md`](./FORMATTING.md) 规定 Prettier、ESLint、EditorConfig 及 VSCode 的格式化标准。
 - [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md) 规定 Conventional Commits 提交格式、分支策略与 Git Hooks 检核策略。
 - [`docs/migration-route-map.md`](./docs/migration-route-map.md) 必须与 Astro 到 Next.js 的公开路由契约保持同步。
+- [`public/images/albums/README.md`](./public/images/albums/README.md) 面向相册内容作者，必须与 `src/lib/albums.ts` 支持的字段和过滤行为保持同步。
+- 修改公开路由、内容解析、Feed、Metadata、加密或相册数据格式时，应同步更新对应文档和 `tests/` 下的契约测试。
 - 架构、命令或非显然约束发生变化时，更新本文件。

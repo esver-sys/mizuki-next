@@ -58,7 +58,7 @@ export interface SiteConfig {
     targetWidth?: number; // 目标宽度，低于此宽度时开始缩放
   };
 
-  // 字体现在通过 astro.config.mjs 的 fonts 选项配置（Astro Font API）
+  // 字体通过 public/fonts/ 下的静态资源和 src/styles/ 中的 CSS 配置
 
   // 添加bangumi配置
   bangumi?: {

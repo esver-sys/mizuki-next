@@ -95,7 +95,7 @@ import { LinkPreset } from "../types/config";
  * ══════════════════════════════════════════════════════════════
  *
  * - external: true  → 外部链接，点击后在新标签页打开，并显示外链图标标识
- * - external: false → 内部链接，在当前页面内导航（使用 Swup 无刷新跳转）
+ * - external: false → 内部链接，在当前页面内导航（使用 Next.js 客户端跳转）
  * - 不设置        → 默认视为内部链接
  *
  * ══════════════════════════════════════════════════════════════
@@ -148,12 +148,7 @@ export const navBarConfig: NavBarConfig = {
       name: i18n(I18nKey.navMy),
       url: "/content/",
       icon: "material-symbols:person",
-      children: [
-        LinkPreset.Anime,
-        LinkPreset.Diary,
-        LinkPreset.Albums,
-        LinkPreset.Devices,
-      ],
+      children: [LinkPreset.Anime, LinkPreset.Diary, LinkPreset.Albums, LinkPreset.Devices],
     },
 
     // 一级下拉菜单：关于相关
@@ -161,10 +156,7 @@ export const navBarConfig: NavBarConfig = {
       name: i18n(I18nKey.navAbout),
       url: "/content/",
       icon: "material-symbols:info",
-      children: [
-        LinkPreset.About,
-        LinkPreset.Friends,
-      ],
+      children: [LinkPreset.About, LinkPreset.Friends],
     },
 
     // 一级下拉菜单：其他页面
@@ -172,12 +164,7 @@ export const navBarConfig: NavBarConfig = {
       name: i18n(I18nKey.navOthers),
       url: "#", // "#" 作为占位 URL，点击不会跳转
       icon: "material-symbols:more-horiz",
-      children: [
-        LinkPreset.Projects,
-        LinkPreset.Skills,
-        LinkPreset.AITools,
-        LinkPreset.Timeline,
-      ],
+      children: [LinkPreset.Projects, LinkPreset.Skills, LinkPreset.AITools, LinkPreset.Timeline],
     },
   ],
 };

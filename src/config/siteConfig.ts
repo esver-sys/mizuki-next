@@ -197,7 +197,7 @@ export const siteConfig: SiteConfig = {
     // }
   ],
 
-  // 字体现在通过 astro.config.mjs 的 fonts 选项配置（Astro Font API）
+  // 字体通过 public/fonts/ 下的静态资源和 src/styles/ 中的 CSS 配置
   showLastModified: true, // 控制"上次编辑"卡片显示的开关
   pageProgressBar: {
     enable: true, // 启用页面顶部进度条

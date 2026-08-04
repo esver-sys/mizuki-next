@@ -16,7 +16,7 @@ export interface MarkdownEnhancementConfig {
 }
 
 /**
- * Markdown 增强配置。修改后需要重启 Astro 开发服务器。
+ * Markdown 增强配置。修改后需要重启 Next.js 开发服务器。
  *
  * PlantUML 源码会编码进 URL 并交给配置的服务器渲染；私有内容可关闭该
  * 功能或改用自托管服务器。

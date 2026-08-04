@@ -1,38 +1,21 @@
-# Mizuki Next 代码格式与开发规范
+# Mizuki Next 格式与开发规范
 
-本文档为 Mizuki Next 项目的代码格式化、编辑器配置及代码风格规范指南。全员遵循统一的代码规范能极大提高项目的可读性、维护性与协作效率。
+本文档说明项目当前实际使用的格式化、编辑器和代码风格规则。工具配置文件是最终事实来源：`.prettierrc.json`、`.editorconfig`、`.eslintrc.json`、`.prettierignore` 以及 `.vscode/`。
 
----
+## 自动化工具
 
-## 1. 规范总览与架构
+| 工具         | 配置                                               | 职责                                                                |
+| ------------ | -------------------------------------------------- | ------------------------------------------------------------------- |
+| Prettier     | `.prettierrc.json`、`.prettierignore`              | 统一 TS、JS、JSON、CSS、Markdown 等文件格式，并排序 Tailwind 类名。 |
+| ESLint       | `.eslintrc.json`                                   | 检查 Next.js、React 和 TypeScript 代码质量。                        |
+| EditorConfig | `.editorconfig`                                    | 统一字符集、缩进、换行符和文件结尾。                                |
+| VS Code      | `.vscode/settings.json`、`.vscode/extensions.json` | 提供保存时格式化、显式 ESLint 修复和推荐扩展。                      |
 
-项目采用现代化 TypeScript + React 18 + Next.js App Router 栈，并集成了以下自动化工具链来保证代码质量与格式统一：
+Prettier 会忽略构建产物、依赖、第三方压缩资源以及 `public/` 下的大型静态资源；不要为了通过格式检查而改写这些文件。
 
-- **Prettier**: 负责全项目代码风格格式化（支持 TS/JS/JSON/CSS/Markdown 以及 Tailwind CSS 类名自动排序）。
-- **ESLint**: 负责代码质量规则校验与 React / Next.js 最佳实践指导。
-- **EditorConfig**: 跨编辑器/IDE 保证缩进、换行符、字符集一致。
-- **VSCode 插件及配置**: 提供保存时自动格式化 (Format on Save) 与保存时修复 (Fix on Save) 体验。
+## Prettier 规则
 
----
-
-## 2. 自动化配置文件
-
-项目根目录下已配置好标准化配置文件：
-
-| 配置文件                  | 说明                                                                   |
-| ------------------------- | ---------------------------------------------------------------------- |
-| `.prettierrc.json`        | Prettier 格式化主配置文件                                              |
-| `.prettierignore`         | Prettier 忽略目录/文件（排除构建产物、依赖及第三方 Minified 静态资源） |
-| `.editorconfig`           | 编辑器基础规范配置文件（支持 VSCode、JetBrains 等）                    |
-| `.eslintrc.json`          | Next.js 与 TypeScript 代码质量校验规则                                 |
-| `.vscode/settings.json`   | 工作区推荐编辑器设置（保存时自动格式化）                               |
-| `.vscode/extensions.json` | 工作区推荐安装的 VSCode 插件                                           |
-
----
-
-## 3. Prettier 代码格式标准
-
-具体的 Prettier 配置策略如下：
+当前配置等价于：
 
 ```json
 {
@@ -50,77 +33,63 @@
 }
 ```
 
-### 核心规则说明：
+因此，代码和文档应遵守以下约定：
 
-1. **缩进**: 统一使用 **2 个空格** 缩进，禁止使用 Tab。
-2. **引号**: JSX 与 TS/JS 中默认统一使用 **双引号 `"`**（与项目整体既有风格保持一致）。
-3. **分号**: 每一个语句末尾必须显式添加分号 `;`。
-4. **单行长度限制**: 单行最长为 **100 个字符**，超出将自动折行。
-5. **换行符**: 统一强制使用 **Unix/Linux 风格 `LF` (`\n`)**，防止 Windows 与 POSIX 协作时产生 `CRLF` 冲突。
-6. **Tailwind CSS 顺序**: 集成 `prettier-plugin-tailwindcss` 插件，自动对 `className` 中的 Tailwind 样式类进行标准化排序。
+- 使用 2 个空格缩进，不使用 Tab。
+- TS、JS 和 JSX 使用双引号，并保留语句末尾分号。
+- 单行目标宽度为 100 个字符；由 Prettier 自动换行。
+- 文本文件使用 UTF-8 和 LF 换行，并保留文件末尾换行。
+- JSX 的 Tailwind 类名交给 `prettier-plugin-tailwindcss` 排序，不手动制造例外。
+- Markdown 需要保留有意的行尾空格时，以 Prettier 和 `.editorconfig` 的实际检查结果为准。
 
----
+## 命名与目录
 
-## 4. 目录与命名规范
+- React 组件文件通常使用 `PascalCase.tsx`，例如 `PostArticle.tsx`、`EncryptedContent.tsx`。
+- 仅供客户端使用且属于文章交互的一组辅助文件可以使用已有的 `kebab-case` 约定，例如 `post-client.tsx`。新增文件优先跟随相邻目录的既有命名。
+- 配置和数据文件使用已有的 `camelCase` 或语义明确的 `kebab-case`，例如 `siteConfig.ts`、`ai-tools.ts`。
+- App Router 文件遵循 Next.js 约定：`page.tsx`、`layout.tsx`、`loading.tsx`、`not-found.tsx`、`route.ts` 或 `route.tsx`。
+- 共享类型放在 `src/types/` 或对应服务端模块的类型文件中；类型导入优先使用 `import type`。
 
-### 4.1 文件与目录命名
+```ts
+import type { PostEntry } from "@/lib/content-types";
+import type { SiteConfig } from "@/types/config";
+```
 
-- **React 组件文件**: 使用 `PascalCase`（例如：`PostArticle.tsx`, `EncryptedContent.tsx`）；客户端专用同级辅助组件文件可使用 `kebab-case`（如 `post-client.tsx`）。
-- **数据与配置文件**: 使用 `camelCase` 或 `kebab-case`（例如：`siteConfig.ts`, `ai-tools.ts`）。
-- **Next.js App Router 路由文件**: 遵循 Next.js 官方命名约定：
-  - `page.tsx`: 页面入口
-  - `layout.tsx`: 页面布局
-  - `loading.tsx`: 加载占位
-  - `not-found.tsx`: 404 页面
-  - `route.ts` / `route.tsx`: API 路由与动态生成处理器（如 RSS / Sitemap）
+## React 与 Next.js 约定
 
-### 4.2 TypeScript & React 编写规范
+- 页面和布局优先使用服务端组件。只有使用浏览器 API、状态、事件处理器或客户端专用依赖时，才在文件顶部声明 `"use client"`。
+- 文件系统、Markdown、Feed 和 Node 加密逻辑留在服务端模块；客户端组件不得导入这些模块。
+- 使用 `tsconfig.json` 中的路径别名，例如 `@/config`、`@/lib/content` 和 `@/components/...`；不要重新引入 `baseUrl`。
+- 页面元数据使用 `metadata`、`generateMetadata`、`robots`、`sitemap` 或 Route Handler，不额外手写冲突的 `<title>`、canonical 或 Feed 元数据。
+- 事件监听器、定时器、Observer 和第三方绑定必须在组件卸载时清理。交互应保留键盘焦点、响应式断点、暗色模式和 `prefers-reduced-motion` 行为。
 
-- **类型导入**: 引入 TypeScript 类型时推荐显式增加 `type` 关键字：
-  ```ts
-  import type { PostEntry } from "@/lib/content-types";
-  import type { SiteConfig } from "@/types/config";
-  ```
-- **服务端组件优先**: 页面默认使用 React Server Components (RSC)，仅在包含交互逻辑（如按钮状态、动画、状态存储）时在文件顶部声明 `"use client"`。
-- **组件导出**: 推荐使用具名导出声明函数：
-  ```tsx
-  export async function PostArticle({ post }: { post: PostEntry }) {
-    // ...
-  }
-  ```
-
----
-
-## 5. 格式化常用命令与 CI 集成
-
-在 `package.json` 中配置了以下方便的 npm/pnpm 命令：
+## 命令
 
 ```bash
-# 执行 Prettier 格式化（自动修复并格式化全项目文件）
+# 自动格式化项目文件
 pnpm format
 
-# 检查项目代码格式是否符合规范（不修改文件，常用于 CI/CD）
+# 只检查格式，不修改文件
 pnpm format:check
 
-# 运行 TypeScript 类型检查
+# 类型、Lint 和测试
 pnpm type-check
-
-# 运行 Next.js ESLint 检查
 pnpm lint
+pnpm test
 
-# 运行完整质量管道（包含迁移边界检查、类型检查、Lint、格式检查、单元测试与生产构建）
+# 完整验收：迁移检查、类型、Lint、格式、测试和生产构建
 pnpm check
 ```
 
----
+提交前先运行与修改范围对应的局部检查，交付前必须运行 `pnpm check`。`pnpm format` 可能修改多个文件；运行后请检查 Git diff，确认没有无关的格式化噪音。
 
-## 6. VSCode 开发体验配置
+## VS Code
 
-项目包含了 `.vscode/settings.json` 与 `.vscode/extensions.json`。建议开发人员安装以下 Recommended 插件：
+项目已提供推荐设置和扩展：
 
-1. **Prettier - Code formatter** (`esbenp.prettier-vscode`)
-2. **ESLint** (`dbaeumer.vscode-eslint`)
-3. **Tailwind CSS IntelliSense** (`bradlc.vscode-tailwindcss`)
-4. **EditorConfig for VS Code** (`editorconfig.editorconfig`)
+- `esbenp.prettier-vscode`
+- `dbaeumer.vscode-eslint`
+- `bradlc.vscode-tailwindcss`
+- `editorconfig.editorconfig`
 
-配置完成后，按下 <kbd>Ctrl</kbd> + <kbd>S</kbd>（Mac 下 <kbd>Cmd</kbd> + <kbd>S</kbd>）保存文件时即可自动格式化并修复排版。
+保存时会使用工作区 Prettier；ESLint 修复配置为 `explicit`，只有用户明确触发保存操作时才执行。若编辑器使用了全局 TypeScript 版本，建议切换到工作区 `node_modules/typescript/lib`。
