@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import type { PostSummary } from "@/lib/content-types";
 import { categoryList } from "@/lib/content";
+import { siteConfig } from "@/config";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 export async function CategoryBar({ active }: { active?: string }) {
   const categories = await categoryList();
@@ -57,7 +59,7 @@ export function PostList({ posts }: { posts: PostSummary[] }) {
 }
 
 export function PostCard({ post, index }: { post: PostSummary; index: number }) {
-  const hidden = post.data.encrypted && post.data.password && post.data.hideHomeContent;
+  const hidden = post.data.encrypted;
   return (
     <article
       className="card-base post-card-item relative flex w-full flex-col-reverse overflow-hidden rounded-[var(--radius-large)] md:flex-col"
@@ -78,9 +80,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
             />
           )}
           {post.data.title}
-          {post.data.encrypted && post.data.password && (
-            <LockKeyhole className="ml-2 inline align-middle" size={21} />
-          )}
+          {post.data.encrypted && <LockKeyhole className="ml-2 inline align-middle" size={21} />}
           <ChevronRight className="ml-1 inline text-[var(--primary)] opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100" />
         </Link>
         <PostMeta post={post} compact />
@@ -92,7 +92,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
             <Link
               key={tag}
               href={`/archive/?tag=${encodeURIComponent(tag)}`}
-              className="btn-regular rounded-lg px-2 py-1 text-xs"
+              className={`post-tag rounded-lg px-2 py-1 text-xs ${siteConfig.tagStyle?.useNewStyle ? "post-tag-new" : "post-tag-classic"}`}
             >
               # {tag}
             </Link>
@@ -106,7 +106,13 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
           className="group relative mx-4 mt-4 -mb-2 max-h-[20vh] overflow-hidden rounded-xl active:scale-95 md:absolute md:top-3 md:right-3 md:bottom-3 md:mx-0 md:mt-0 md:mb-0 md:max-h-none md:w-[28%]"
         >
           <span className="pointer-events-none absolute z-10 h-full w-full transition group-hover:bg-black/30" />
-          <img src={post.cover} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <SiteImage
+            fill
+            src={post.cover}
+            alt=""
+            sizes="(min-width: 768px) 28vw, 100vw"
+            className="object-cover"
+          />
         </Link>
       ) : (
         <Link

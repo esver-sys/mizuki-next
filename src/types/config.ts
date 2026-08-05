@@ -333,6 +333,23 @@ export interface ExpressiveCodeConfig {
   };
 }
 
+export interface MarkdownEnhancementConfig {
+  autoImageGrid: {
+    enable: boolean;
+    minImages: number;
+    maxColumns: number;
+  };
+  wikiLink: {
+    enable: boolean;
+  };
+  plantuml: {
+    enable: boolean;
+    server: string;
+    lightTheme: string;
+    darkTheme: string;
+  };
+}
+
 export interface AnnouncementConfig {
   // enable属性已移除，现在通过sidebarLayoutConfig统一控制
   title?: string; // 公告栏标题
@@ -357,6 +374,14 @@ export interface MusicPlayerConfig {
   id: string; // 歌单ID
   server: string; // 音乐源服务器
   type: string; // 音乐类型
+  tracks?: MusicTrack[];
+}
+
+export interface MusicTrack {
+  title: string;
+  artist: string;
+  cover: string;
+  url: string;
 }
 
 export interface FooterConfig {

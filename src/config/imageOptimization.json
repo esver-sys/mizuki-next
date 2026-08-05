@@ -1,0 +1,5 @@
+{
+  "formats": "webp",
+  "quality": 85,
+  "noReferrerDomains": ["*.hdslb.com"]
+}

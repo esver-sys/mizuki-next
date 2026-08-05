@@ -3,7 +3,7 @@ import { profileConfig, siteConfig } from "@/config";
 import { getPostByRoute } from "@/lib/content";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 function escapeXml(value: string) {
   return value.replace(
@@ -61,7 +61,7 @@ export async function GET(_: Request, { params }: { params: { slug: string[] } }
   return new Response(image, {
     headers: {
       "content-type": "image/png",
-      "cache-control": "public, immutable, no-transform, max-age=31536000",
+      "cache-control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }

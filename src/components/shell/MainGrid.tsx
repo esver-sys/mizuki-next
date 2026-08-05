@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { getAllPosts, toPostSummary } from "@/lib/content";
 import type { MarkdownHeading } from "@/lib/content-types";
+import { BANNER_HEIGHT } from "@/constants/constants";
 import { Banner } from "./Banner";
 import { Footer } from "./Footer";
+import { FullscreenWallpaper } from "./FullscreenWallpaper";
 import { Navbar } from "./Navbar";
 import { Runtime } from "./Runtime";
 import { LeftSidebar, RightSidebar } from "./Sidebar";
@@ -33,19 +35,7 @@ export async function MainGrid({
   return (
     <>
       <div className="top-gradient-highlight" />
-      <div className="fullscreen-wallpaper pointer-events-none fixed inset-0 -z-10 opacity-0">
-        <img
-          src="/assets/desktop-banner/1.webp"
-          alt=""
-          className="hidden h-full w-full object-cover md:block"
-        />
-        <img
-          src="/assets/mobile-banner/1.webp"
-          alt=""
-          className="block h-full w-full object-cover md:hidden"
-        />
-        <span className="absolute inset-0 bg-[var(--page-bg)]/20" />
-      </div>
+      <FullscreenWallpaper />
       <div
         id="top-row"
         className="pointer-events-none relative z-50 mx-auto max-w-[var(--page-width)] px-0 md:px-4"
@@ -63,7 +53,7 @@ export async function MainGrid({
       />
       <div
         className={`pointer-events-none absolute z-30 w-full ${home ? "" : "mobile-main-no-banner"}`}
-        style={{ top: "35vh" }}
+        style={{ top: `${BANNER_HEIGHT}vh` }}
       >
         <div className="pointer-events-auto relative mx-auto max-w-[var(--page-width)]">
           <div

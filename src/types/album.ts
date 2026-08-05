@@ -21,6 +21,6 @@ export interface AlbumGroup {
   location?: string;
   tags?: string[];
   photos: Photo[];
-  password?: string;
-  passwordHint?: string;
+  photoCount: number;
+  protected: boolean;
 }

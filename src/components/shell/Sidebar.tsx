@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { Folder, HeartPulse, Tags as TagsIcon, Text, Timer } from "lucide-react";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import { announcementConfig, profileConfig, siteConfig } from "@/config";
 import { categoryList, getAllPosts, tagList } from "@/lib/content";
 import type { MarkdownHeading } from "@/lib/content-types";
 import { Icon } from "@/components/ui/Icon";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { Typewriter } from "@/components/features/Typewriter";
 import { Announcement } from "./client-widgets";
 import { MusicWidget } from "./MusicPlayer";
+import { CalendarWidget, SiteStats } from "./SidebarTimeWidgets";
+import { TableOfContents } from "./TableOfContents";
 
 export async function LeftSidebar({ headings = [] }: { headings?: MarkdownHeading[] }) {
   const tags = await tagList();
@@ -32,7 +34,7 @@ export async function LeftSidebar({ headings = [] }: { headings?: MarkdownHeadin
           ))}
         </div>
       </Widget>
-      {headings.length > 0 && <TableOfContents headings={headings} />}
+      <TableOfContents headings={headings} />
     </aside>
   );
 }
@@ -40,49 +42,20 @@ export async function LeftSidebar({ headings = [] }: { headings?: MarkdownHeadin
 export async function RightSidebar() {
   const [posts, categories, tags] = await Promise.all([getAllPosts(), categoryList(), tagList()]);
   const totalWords = posts.reduce((sum, post) => sum + post.words, 0);
-  const start = new Date(siteConfig.siteStartDate ?? "2025-01-01");
-  const days = Math.max(0, Math.ceil((Date.now() - start.getTime()) / 86_400_000));
   const latest = posts.reduce((date, post) => Math.max(date, post.data.published.getTime()), 0);
-  const last = Math.max(0, Math.floor((Date.now() - latest) / 86_400_000));
   return (
     <aside
       id="right-sidebar"
       className="col-start-3 row-start-1 hidden w-full flex-col gap-4 self-start lg:flex"
     >
-      <Widget title={i18n(I18nKey.siteStats)} icon="material-symbols:monitoring">
-        <div className="flex flex-col gap-1">
-          <Stat
-            icon={<Text size={18} />}
-            name={i18n(I18nKey.siteStatsPostCount)}
-            value={posts.length}
-          />
-          <Stat
-            icon={<Folder size={18} />}
-            name={i18n(I18nKey.siteStatsCategoryCount)}
-            value={categories.length}
-          />
-          <Stat
-            icon={<TagsIcon size={18} />}
-            name={i18n(I18nKey.siteStatsTagCount)}
-            value={tags.length}
-          />
-          <Stat
-            icon={<Text size={18} />}
-            name={i18n(I18nKey.siteStatsTotalWords)}
-            value={totalWords.toLocaleString()}
-          />
-          <Stat
-            icon={<Timer size={18} />}
-            name={i18n(I18nKey.siteStatsRunningDays)}
-            value={i18n(I18nKey.siteStatsDays).replace("{days}", String(days))}
-          />
-          <Stat
-            icon={<HeartPulse size={18} />}
-            name={i18n(I18nKey.siteStatsLastUpdate)}
-            value={i18n(I18nKey.siteStatsDaysAgo).replace("{days}", String(last))}
-          />
-        </div>
-      </Widget>
+      <SiteStats
+        postCount={posts.length}
+        categoryCount={categories.length}
+        tagCount={tags.length}
+        totalWords={totalWords}
+        siteStart={siteConfig.siteStartDate ?? "2025-01-01"}
+        latestPublished={latest}
+      />
       <CalendarWidget />
       <Widget title={i18n(I18nKey.categories)} icon="material-symbols:folder-outline">
         {categories.map((category) => (
@@ -117,10 +90,12 @@ function Profile() {
             className="scale-90 text-5xl text-white opacity-0 transition group-hover:scale-100 group-hover:opacity-100"
           />
         </div>
-        <img
+        <SiteImage
+          fill
           src={`/${profileConfig.avatar ?? "assets/images/avatar.webp"}`}
           alt="Profile of the author"
-          className="h-full w-full object-cover"
+          sizes="(min-width: 768px) 18rem, 100vw"
+          className="object-cover"
         />
       </Link>
       <div className="px-2">
@@ -165,110 +140,5 @@ function Widget({
       </header>
       {children}
     </section>
-  );
-}
-
-function Stat({
-  icon,
-  name,
-  value,
-}: {
-  icon: React.ReactNode;
-  name: string;
-  value: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-center justify-between px-2 py-2">
-      <div className="flex min-w-0 items-center gap-2.5 text-sm font-medium">
-        <span className="shrink-0 text-[var(--primary)]">{icon}</span>
-        <span>{name}</span>
-      </div>
-      <strong className="ml-3 shrink-0">{value}</strong>
-    </div>
-  );
-}
-
-function CalendarWidget() {
-  const today = new Date();
-  const year = today.getFullYear(),
-    month = today.getMonth();
-  const start = (new Date(year, month, 1).getDay() + 6) % 7;
-  const count = new Date(year, month + 1, 0).getDate();
-
-  const months = [
-    I18nKey.calendarJanuary,
-    I18nKey.calendarFebruary,
-    I18nKey.calendarMarch,
-    I18nKey.calendarApril,
-    I18nKey.calendarMay,
-    I18nKey.calendarJune,
-    I18nKey.calendarJuly,
-    I18nKey.calendarAugust,
-    I18nKey.calendarSeptember,
-    I18nKey.calendarOctober,
-    I18nKey.calendarNovember,
-    I18nKey.calendarDecember,
-  ];
-
-  const weekDays = [
-    I18nKey.calendarMonday,
-    I18nKey.calendarTuesday,
-    I18nKey.calendarWednesday,
-    I18nKey.calendarThursday,
-    I18nKey.calendarFriday,
-    I18nKey.calendarSaturday,
-    I18nKey.calendarSunday,
-  ];
-
-  return (
-    <Widget>
-      <div className="mb-3 flex items-center justify-between font-bold">
-        <span>{i18n(months[month])}</span>
-        <span>{year}</span>
-      </div>
-      <div className="grid grid-cols-7 gap-1 text-center text-xs">
-        {weekDays.map((key) => (
-          <span key={key} className="text-50 py-1">
-            {i18n(key)}
-          </span>
-        ))}
-        {Array.from({ length: start }).map((_, index) => (
-          <span key={`e-${index}`} />
-        ))}
-        {Array.from({ length: count }, (_, index) => index + 1).map((day) => (
-          <span
-            key={day}
-            className={`rounded-md py-1.5 ${day === today.getDate() ? "bg-[var(--primary)] text-white" : "hover:bg-[var(--btn-plain-bg-hover)]"}`}
-          >
-            {day}
-          </span>
-        ))}
-      </div>
-    </Widget>
-  );
-}
-
-export function TableOfContents({ headings }: { headings: MarkdownHeading[] }) {
-  return (
-    <Widget title={i18n(I18nKey.tableOfContents)} icon="material-symbols:toc">
-      {" "}
-      <nav aria-label="Table of contents" className="max-h-80 overflow-y-auto">
-        {headings
-          .filter((heading) => heading.depth <= 3)
-          .map((heading) => (
-            <a
-              key={heading.slug}
-              href={`#${heading.slug}`}
-              className="floating-toc-item"
-              style={{ paddingLeft: `${(heading.depth - 1) * 0.75 + 0.5}rem` }}
-            >
-              <span
-                className={heading.depth === 2 ? "floating-toc-dot" : "floating-toc-dot-small"}
-              />
-              <span className="floating-toc-text">{heading.text}</span>
-            </a>
-          ))}
-      </nav>
-    </Widget>
   );
 }

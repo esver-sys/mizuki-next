@@ -6,11 +6,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { Grid2X2, List, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
-import { siteConfig } from "@/config";
+import { fullscreenWallpaperConfig, siteConfig } from "@/config";
 import type { PostSummary } from "@/lib/content-types";
 import { navigationLinks } from "@/lib/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { HueWheel } from "@/components/ui/HueWheel";
+import { SiteImage } from "@/components/ui/SiteImage";
 
 export function Navbar({ posts }: { posts: PostSummary[] }) {
   const pathname = usePathname();
@@ -94,9 +95,14 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
   const toggleTheme = () => {
     const value = !dark;
     const update = () => {
+      document.documentElement.classList.add("is-theme-transitioning");
       document.documentElement.classList.toggle("dark", value);
       localStorage.setItem("theme", value ? "dark" : "light");
       setDark(value);
+      window.setTimeout(
+        () => document.documentElement.classList.remove("is-theme-transitioning"),
+        350
+      );
     };
     if ("startViewTransition" in document)
       (
@@ -117,9 +123,11 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
           href="/"
           className="btn-plain scale-animation flex h-10 shrink-0 items-center rounded-lg px-5 font-bold active:scale-95"
         >
-          <img
+          <SiteImage
             src={`/${siteConfig.navbarTitle?.icon ?? "assets/home/home.webp"}`}
             alt=""
+            width={28}
+            height={28}
             className="mr-2 h-7 w-7 object-contain"
           />
           <span>{siteConfig.navbarTitle?.text ?? siteConfig.title}</span>
@@ -184,17 +192,21 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
           >
             <Search size={20} />
           </button>
-          <button
-            className="btn-plain scale-animation h-11 w-11 rounded-lg"
-            aria-label={i18n(I18nKey.displaySettings)}
-            onClick={() => {
-              setSettings(!settings);
-              setMenu(false);
-              setSearch(false);
-            }}
-          >
-            <Palette size={20} />
-          </button>
+          {(siteConfig.themeColor.fixed === false ||
+            (fullscreenWallpaperConfig.enable && fullscreenWallpaperConfig.switchable !== false) ||
+            (siteConfig.postListLayout.enable && siteConfig.postListLayout.allowSwitch)) && (
+            <button
+              className="btn-plain scale-animation h-11 w-11 rounded-lg"
+              aria-label={i18n(I18nKey.displaySettings)}
+              onClick={() => {
+                setSettings(!settings);
+                setMenu(false);
+                setSearch(false);
+              }}
+            >
+              <Palette size={20} />
+            </button>
+          )}
           <button
             className="btn-plain scale-animation h-11 w-11 rounded-lg"
             aria-label={dark ? "Use light theme" : "Use dark theme"}
@@ -348,6 +360,23 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
       value === "fullscreen" || value === "overlay"
     );
     document.body.classList.toggle("fullscreen-banner", value === "fullscreen");
+    const overlay = value === "overlay";
+    document.documentElement.style.setProperty(
+      "--wallpaper-opacity",
+      String(
+        overlay
+          ? (fullscreenWallpaperConfig.overlay?.opacity ?? 0.8)
+          : (fullscreenWallpaperConfig.opacity ?? 0.8)
+      )
+    );
+    document.documentElement.style.setProperty(
+      "--wallpaper-blur",
+      `${overlay ? (fullscreenWallpaperConfig.overlay?.blur ?? 0) : (fullscreenWallpaperConfig.blur ?? 0)}px`
+    );
+    document.documentElement.style.setProperty(
+      "--card-transparent-opacity",
+      String(overlay ? (fullscreenWallpaperConfig.overlay?.cardOpacity ?? 0.8) : 1)
+    );
   }, []);
   const applyLayout = useCallback((value: "list" | "grid") => {
     setLayout(value);
@@ -380,33 +409,44 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
           <X size={16} />
         </button>
       </div>
-      <label className="block text-sm font-medium">{i18n(I18nKey.themeColor)}</label>
-      <div className="mt-3 flex justify-center">
-        <HueWheel
-          value={hue}
-          onChange={(value) => {
-            setHue(value);
-            document.documentElement.style.setProperty("--hue", String(value));
-            localStorage.setItem("hue", String(value));
-          }}
-        />
-      </div>
-      <label className="mt-5 block text-sm font-medium">{i18n(I18nKey.wallpaperSettings)}</label>
-      <div className="mt-2 grid grid-cols-3 gap-2">
-        {[
-          ["banner", i18n(I18nKey.wallpaperBanner)],
-          ["fullscreen", i18n(I18nKey.wallpaperFullscreen)],
-          ["none", i18n(I18nKey.wallpaperNone)],
-        ].map(([value, label]) => (
-          <button
-            key={value}
-            className={`rounded-lg px-2 py-2 text-xs font-medium ${mode === value ? "bg-[var(--primary)] text-white" : "btn-regular"}`}
-            onClick={() => applyMode(value)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      {!siteConfig.themeColor.fixed && (
+        <>
+          <label className="block text-sm font-medium">{i18n(I18nKey.themeColor)}</label>
+          <div className="mt-3 flex justify-center">
+            <HueWheel
+              value={hue}
+              onChange={(value) => {
+                setHue(value);
+                document.documentElement.style.setProperty("--hue", String(value));
+                localStorage.setItem("hue", String(value));
+              }}
+            />
+          </div>
+        </>
+      )}
+      {fullscreenWallpaperConfig.enable && fullscreenWallpaperConfig.switchable !== false && (
+        <>
+          <label className="mt-5 block text-sm font-medium">
+            {i18n(I18nKey.wallpaperSettings)}
+          </label>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {[
+              ["banner", i18n(I18nKey.wallpaperBanner)],
+              ["fullscreen", i18n(I18nKey.wallpaperFullscreen)],
+              ["overlay", i18n(I18nKey.wallpaperFullscreen)],
+              ["none", i18n(I18nKey.wallpaperNone)],
+            ].map(([value, label]) => (
+              <button
+                key={value}
+                className={`rounded-lg px-2 py-2 text-xs font-medium ${mode === value ? "bg-[var(--primary)] text-white" : "btn-regular"}`}
+                onClick={() => applyMode(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       {siteConfig.postListLayout.enable && siteConfig.postListLayout.allowSwitch && (
         <>
           <label className="mt-5 block text-sm font-medium">{i18n(I18nKey.postListLayout)}</label>

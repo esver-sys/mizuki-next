@@ -9,7 +9,7 @@ export async function GET() {
       description: post.data.description || post.data.title,
       published: post.data.published.getTime(),
       category: post.data.category || "",
-      password: Boolean(post.data.password),
+      password: Boolean(post.data.passwordHash),
       url: post.url,
     }))
     .sort((a, b) => b.published - a.published);

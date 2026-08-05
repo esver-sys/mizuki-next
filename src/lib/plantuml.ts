@@ -24,6 +24,12 @@ export function encodePlantUml(source: string) {
   return result;
 }
 
-export function plantUmlUrl(source: string) {
-  return `https://www.plantuml.com/plantuml/svg/${encodePlantUml(source)}`;
+export function injectPlantUmlTheme(source: string, theme: string) {
+  const normalizedTheme = theme.trim();
+  if (!normalizedTheme || /^\s*!theme\s+/m.test(source)) return source;
+  return `!theme ${normalizedTheme}\n${source}`;
+}
+
+export function plantUmlUrl(source: string, server: string) {
+  return `${server.replace(/\/+$/, "")}/svg/${encodePlantUml(source)}`;
 }

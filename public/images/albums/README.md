@@ -47,8 +47,7 @@ public/images/albums/
 | `location` | string | 拍摄地点；缺省为空。 |
 | `tags` | string[] | 标签；缺省为空数组。 |
 | `hidden` | boolean | `true` 时忽略该目录，不出现在列表、静态参数或 sitemap 中。 |
-| `password` | string | 设置后启用客户端画廊解锁。 |
-| `passwordHint` | string | 显示在解锁界面的提示文本。 |
+| `passwordHash` | string | 仅在 `content/albums/<id>/info.json` 使用；由 `pnpm password:hash <password>` 生成。 |
 | `mode` | `external` | 设置为 `external` 后使用外链相册模式。 |
 
 本地模式会扫描目录中的图片文件，支持 `.jpg`、`.jpeg`、`.png`、`.gif`、`.webp`、`.svg`、`.avif`、`.bmp`、`.tiff` 和 `.tif`。`cover.webp` 或 `cover.jpg` 只作为封面，不会再次列入画廊。其他图片的文件名会作为默认 `alt` 和标题。
@@ -89,7 +88,7 @@ public/images/albums/
 ## 隐藏与密码保护
 
 - `hidden: true` 的相册会被 `getAlbums()` 完全过滤，不会生成 `/albums/{id}/` 的静态参数。
-- 设置 `password` 后，服务端只向页面传递 AES-256-GCM 加密的画廊 HTML；浏览器输入正确密码后再解锁。
+- 需要保护的相册必须移到 `content/albums/<id>/`，并在 `info.json` 中设置 `passwordHash`。浏览器将密码发给服务端校验，成功后才取得五分钟有效的签名媒体 URL；原图、密码哈希和密码提示不会传给页面。
 - 密码保护的是画廊页面中的 HTML，不是访问控制系统。外链图片仍由外部服务直接提供；本地图片位于 `public/` 下，知道 URL 的访问者仍可能直接请求原图。不要把真正的私密照片放在 `public/`。
 - 示例密码和真实隐私数据不要提交到仓库。
 
@@ -105,4 +104,4 @@ public/images/albums/
 - 相册不显示：检查目录是否位于 `public/images/albums/`，是否有合法 `info.json` 和 `cover.webp`/`cover.jpg`。
 - 相册被隐藏：检查 `hidden` 是否为 `true`，以及 `siteConfig.featurePages.albums` 是否开启。
 - 外链相册为空：检查 `mode`、`cover` 和 `photos[].src` 是否存在且为非空字符串。
-- 密码解锁失败：确认 `password` 与输入内容一致，并确保没有在构建过程中手动改写 payload。
+- 密码解锁失败：确认 `passwordHash` 由当前密码重新生成，并检查部署环境是否设置 `CONTENT_MEDIA_SIGNING_SECRET`。

@@ -3,63 +3,48 @@
 import { Fancybox } from "@fancyapps/ui";
 import { FormEvent, useEffect, useState } from "react";
 import { Eye, EyeOff, KeyRound, LockKeyhole } from "lucide-react";
-const verifyPrefix = "MIZUKI-VERIFY:";
+import type { MarkdownHeading } from "@/lib/content-types";
 
-export function EncryptedContent({ payload, hint }: { payload: string; hint?: string }) {
-  const [password, setPassword] = useState(""),
-    [html, setHtml] = useState(""),
-    [error, setError] = useState(""),
-    [show, setShow] = useState(false),
-    [busy, setBusy] = useState(false);
-  useEffect(() => {
-    if (!html) return;
-    const frame = requestAnimationFrame(() => Fancybox.bind("[data-fancybox]", {}));
-    return () => cancelAnimationFrame(frame);
-  }, [html]);
+interface UnlockResponse {
+  html: string;
+  headings: MarkdownHeading[];
+}
+
+export function PasswordPrompt({
+  endpoint,
+  hint,
+  onUnlock,
+}: {
+  endpoint: string;
+  hint?: string;
+  onUnlock: (payload: unknown) => boolean;
+}) {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setBusy(true);
     setError("");
     try {
-      const decoded = Uint8Array.from(atob(payload), (character) => character.charCodeAt(0));
-      const salt = decoded.slice(0, 16),
-        iv = decoded.slice(16, 28),
-        tag = decoded.slice(28, 44),
-        ciphertext = decoded.slice(44);
-      const material = await crypto.subtle.importKey(
-        "raw",
-        new TextEncoder().encode(password),
-        "PBKDF2",
-        false,
-        ["deriveKey"]
-      );
-      const key = await crypto.subtle.deriveKey(
-        { name: "PBKDF2", salt, iterations: 100_000, hash: "SHA-256" },
-        material,
-        { name: "AES-GCM", length: 256 },
-        false,
-        ["decrypt"]
-      );
-      const combined = new Uint8Array(ciphertext.length + tag.length);
-      combined.set(ciphertext);
-      combined.set(tag, ciphertext.length);
-      const plain = new TextDecoder().decode(
-        await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, combined)
-      );
-      if (!plain.startsWith(verifyPrefix)) throw new Error("verify");
-      setHtml(plain.slice(verifyPrefix.length));
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        cache: "no-store",
+        body: JSON.stringify({ password }),
+      });
+      if (!response.ok) throw new Error("unlock failed");
+      if (!onUnlock(await response.json())) throw new Error("invalid response");
+      setPassword("");
     } catch {
       setError("Incorrect password. Please try again.");
     } finally {
       setBusy(false);
     }
   };
-  if (html)
-    return (
-      <div className="markdown-shell">
-        <div className="custom-md" dangerouslySetInnerHTML={{ __html: html }} />
-      </div>
-    );
+
   return (
     <div className="card-base flex min-h-80 flex-col items-center justify-center p-8 text-center">
       <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--btn-regular-bg)] text-[var(--primary)]">
@@ -74,7 +59,7 @@ export function EncryptedContent({ payload, hint }: { payload: string; hint?: st
         <div className="relative">
           <KeyRound className="text-50 absolute top-3.5 left-3" size={18} />
           <input
-            aria-label="Post password"
+            aria-label="Content password"
             autoComplete="current-password"
             type={show ? "text" : "password"}
             value={password}
@@ -103,5 +88,34 @@ export function EncryptedContent({ payload, hint }: { payload: string; hint?: st
         </button>
       </form>
     </div>
+  );
+}
+
+export function EncryptedContent({ endpoint, hint }: { endpoint: string; hint?: string }) {
+  const [content, setContent] = useState<UnlockResponse | null>(null);
+  useEffect(() => {
+    if (!content) return;
+    Fancybox.bind("[data-fancybox]", {});
+    window.dispatchEvent(new CustomEvent("post:unlocked", { detail: content.headings }));
+    return () => Fancybox.unbind("[data-fancybox]");
+  }, [content]);
+  if (content)
+    return (
+      <div className="markdown-shell">
+        <div className="custom-md" dangerouslySetInnerHTML={{ __html: content.html }} />
+      </div>
+    );
+  return (
+    <PasswordPrompt
+      endpoint={endpoint}
+      hint={hint}
+      onUnlock={(payload) => {
+        if (!payload || typeof payload !== "object") return false;
+        const unlocked = payload as UnlockResponse;
+        if (typeof unlocked.html !== "string" || !Array.isArray(unlocked.headings)) return false;
+        setContent(unlocked);
+        return true;
+      }}
+    />
   );
 }

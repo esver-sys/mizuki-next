@@ -3,7 +3,7 @@ import { profileConfig, siteConfig } from "@/config";
 import type { PostEntry } from "./content-types";
 
 function ogImage(post: PostEntry) {
-  if (post.cover) return post.cover;
+  if (!siteConfig.generateOgImages) return post.cover;
   const parts = post.slug.split("/").map(encodeURIComponent);
   parts[parts.length - 1] += ".png";
   return `/og/${parts.join("/")}`;
@@ -27,8 +27,13 @@ export function postMetadata(post: PostEntry): Metadata {
       publishedTime: post.data.published.toISOString(),
       modifiedTime: post.data.updated?.toISOString(),
       tags: post.data.tags,
-      images: [{ url: image, alt: post.data.title }],
+      images: image ? [{ url: image, alt: post.data.title }] : undefined,
     },
-    twitter: { card: "summary_large_image", title: post.data.title, description, images: [image] },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title: post.data.title,
+      description,
+      images: image ? [image] : undefined,
+    },
   };
 }

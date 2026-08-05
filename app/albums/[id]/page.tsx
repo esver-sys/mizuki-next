@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MainGrid } from "@/components/shell/MainGrid";
 import { AlbumHero } from "@/components/features/FeatureCards";
-import { EncryptedContent } from "@/components/features/EncryptedContent";
+import { ProtectedAlbumGallery } from "@/components/features/ProtectedAlbumGallery";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { siteConfig } from "@/config";
-import { encryptContent } from "@/lib/encryption";
 import { getAlbum, getAlbums } from "@/lib/albums";
 
 export async function generateStaticParams() {
@@ -22,15 +22,6 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     : {};
 }
 
-function escapeHtml(value: string) {
-  return value.replace(
-    /[&<>"']/g,
-    (character) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ||
-      character
-  );
-}
-
 export default async function AlbumPage({ params }: { params: { id: string } }) {
   if (!siteConfig.featurePages.albums) notFound();
   const album = await getAlbum(params.id);
@@ -39,32 +30,29 @@ export default async function AlbumPage({ params }: { params: { id: string } }) 
     <div className="gallery-masonry">
       {album.photos.map((photo) => (
         <a
-          className="gallery-masonry-item"
+          className="gallery-masonry-item relative"
           href={photo.src}
           data-fancybox={`album-${album.id}`}
           data-caption={photo.alt || photo.title || ""}
           key={photo.id || photo.src}
         >
-          <img
+          <SiteImage
             src={photo.thumbnail || photo.src}
             alt={photo.alt || photo.title || ""}
-            loading="lazy"
+            width={photo.width ?? 1600}
+            height={photo.height ?? 1200}
+            sizes="(min-width: 1024px) 33vw, 100vw"
           />
         </a>
       ))}
     </div>
   );
-  let payload = "";
-  if (album.password) {
-    const html = `<div class="gallery-masonry">${album.photos.map((photo) => `<a class="gallery-masonry-item" href="${escapeHtml(photo.src)}" data-fancybox="album-${escapeHtml(album.id)}" data-caption="${escapeHtml(photo.alt || photo.title || "")}"><img src="${escapeHtml(photo.thumbnail || photo.src)}" alt="${escapeHtml(photo.alt || photo.title || "")}" loading="lazy" /></a>`).join("")}</div>`;
-    payload = encryptContent(html, album.password);
-  }
   return (
     <MainGrid>
       <AlbumHero album={album} />
       <section className="card-base mt-4 p-6">
-        {album.password ? (
-          <EncryptedContent payload={payload} hint={album.passwordHint} />
+        {album.protected ? (
+          <ProtectedAlbumGallery endpoint={`/api/unlock/album/${encodeURIComponent(album.id)}`} />
         ) : (
           gallery
         )}

@@ -4,14 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ListTree } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Fancybox } from "@fancyapps/ui";
-import { pioConfig, sakuraConfig } from "@/config";
+import { expressiveCodeConfig, pioConfig, sakuraConfig, siteConfig } from "@/config";
 import type { MarkdownHeading } from "@/lib/content-types";
+import { filterTocHeadings, tocBadge } from "@/lib/toc";
 import { FloatingMusic } from "./MusicPlayer";
 
 export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
   const pathname = usePathname();
   const [top, setTop] = useState(false),
-    [toc, setToc] = useState(false);
+    [toc, setToc] = useState(false),
+    [activeHeadings, setActiveHeadings] = useState(headings);
+  useEffect(() => setActiveHeadings(headings), [headings]);
+  useEffect(() => {
+    const update = (event: Event) => {
+      const next = (event as CustomEvent<unknown>).detail;
+      if (Array.isArray(next)) setActiveHeadings(next as MarkdownHeading[]);
+    };
+    addEventListener("post:unlocked", update);
+    return () => removeEventListener("post:unlocked", update);
+  }, []);
   useEffect(() => {
     const listener = () => setTop(scrollY > 400);
     listener();
@@ -31,6 +42,20 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
           return mermaid.run({ nodes: diagrams });
         })
         .catch(() => {});
+    const updatePlantUmlTheme = () => {
+      const dark = document.documentElement.classList.contains("dark");
+      for (const image of document.querySelectorAll<HTMLImageElement>("img[data-plantuml-light]")) {
+        image.src = dark
+          ? image.dataset.plantumlDark || image.dataset.plantumlLight || ""
+          : image.dataset.plantumlLight || "";
+      }
+    };
+    updatePlantUmlTheme();
+    const themeObserver = new MutationObserver(updatePlantUmlTheme);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
     for (const block of document.querySelectorAll<HTMLElement>("pre code")) {
       if (block.parentElement?.querySelector(".code-copy")) continue;
       const button = document.createElement("button");
@@ -46,8 +71,60 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
       });
       block.parentElement?.append(button);
     }
-    return () => Fancybox.unbind("[data-fancybox]");
-  }, [pathname]);
+    if (expressiveCodeConfig.collapsible.enable) {
+      for (const wrapper of document.querySelectorAll<HTMLElement>(
+        ".expressive-code.auto-collapsible"
+      )) {
+        if (wrapper.querySelector(".collapse-toggle-btn")) continue;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "collapse-toggle-btn";
+        button.setAttribute("aria-label", "Expand code block");
+        button.textContent = "⌄";
+        button.addEventListener("click", () => {
+          const collapsed = wrapper.classList.toggle("collapsed");
+          button.setAttribute(
+            "aria-label",
+            collapsed ? "Expand code block" : "Collapse code block"
+          );
+        });
+        wrapper.querySelector(".frame")?.append(button);
+      }
+    }
+    if (expressiveCodeConfig.codeGroup.enable) {
+      for (const group of document.querySelectorAll<HTMLElement>(".code-group")) {
+        if (group.dataset.codeGroupReady) continue;
+        const blocks = [...group.children].filter((child): child is HTMLElement =>
+          child.classList.contains("expressive-code")
+        );
+        if (blocks.length < 2) continue;
+        group.dataset.codeGroupReady = "true";
+        group.classList.add("rehype-code-group");
+        const tabs = document.createElement("div");
+        tabs.className = "rcg-tab-container";
+        blocks.forEach((block, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `rcg-tab${index === 0 ? " active" : ""}`;
+          button.textContent = block.dataset.language || "Code";
+          button.addEventListener("click", () => {
+            blocks.forEach((item, itemIndex) => {
+              item.hidden = itemIndex !== index;
+            });
+            for (const tab of tabs.querySelectorAll("button"))
+              tab.classList.toggle("active", tab === button);
+          });
+          tabs.append(button);
+          block.hidden = index !== 0;
+        });
+        group.prepend(tabs);
+      }
+    }
+    return () => {
+      themeObserver.disconnect();
+      Fancybox.unbind("[data-fancybox]");
+    };
+  }, [activeHeadings, pathname]);
   useEffect(() => {
     const apply = (layout: string) => {
       const grid = document.getElementById("main-grid");
@@ -80,9 +157,18 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
   return (
     <>
       <div className="fixed right-4 bottom-4 z-40 flex flex-col gap-2 lg:right-5 lg:bottom-16">
-        {headings.length > 0 && (
+        {siteConfig.toc.enable && siteConfig.toc.mobileTop && activeHeadings.length > 0 && (
           <button
-            className="btn-card flex h-11 w-11 items-center justify-center rounded-xl shadow-lg 2xl:hidden"
+            className="btn-card fixed top-16 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-xl shadow-lg md:hidden"
+            aria-label="Table of contents"
+            onClick={() => setToc(!toc)}
+          >
+            <ListTree size={18} />
+          </button>
+        )}
+        {siteConfig.toc.enable && siteConfig.toc.floating && activeHeadings.length > 0 && (
+          <button
+            className="btn-card hidden h-11 w-11 items-center justify-center rounded-xl shadow-lg md:flex"
             aria-label="Table of contents"
             onClick={() => setToc(!toc)}
           >
@@ -99,10 +185,10 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
           </button>
         )}
       </div>
-      {toc && (
+      {toc && siteConfig.toc.enable && (
         <div className="card-base fixed inset-x-4 bottom-20 z-50 max-h-[55vh] overflow-y-auto p-4 shadow-2xl md:left-auto md:w-96">
           <h2 className="mb-3 font-bold">Table of Contents</h2>
-          {headings.map((heading) => (
+          {filterTocHeadings(activeHeadings, siteConfig.toc.depth).map((heading, index) => (
             <a
               key={heading.slug}
               href={`#${heading.slug}`}
@@ -110,6 +196,9 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
               className="floating-toc-item"
               style={{ paddingLeft: `${heading.depth - 1}rem` }}
             >
+              <span className="mr-2 text-xs text-[var(--primary)]">
+                {tocBadge(index, Boolean(siteConfig.toc.useJapaneseBadge))}
+              </span>
               {heading.text}
             </a>
           ))}

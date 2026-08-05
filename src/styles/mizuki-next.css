@@ -220,10 +220,33 @@ a {
   transition: opacity 0.5s ease;
 }
 body.wallpaper-transparent .fullscreen-wallpaper {
-  opacity: 1;
+  opacity: var(--wallpaper-opacity);
+  filter: blur(var(--wallpaper-blur));
 }
 body.wallpaper-transparent {
   background: transparent;
+}
+
+@media (min-width: 768px) {
+  html[data-page-scaling="true"] body {
+    zoom: var(--page-scale, 1);
+  }
+}
+
+body[data-tag-style="classic"] .post-tag-classic {
+  border: 1px solid color-mix(in oklch, var(--primary) 45%, transparent);
+}
+
+body[data-tag-style="new"] .post-tag-new {
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+body[data-tag-style="new"] .post-tag-new:hover {
+  background: var(--primary);
+  color: white;
 }
 
 .code-copy {

@@ -4,23 +4,29 @@ import {
   commentConfig,
   licenseConfig,
   profileConfig,
+  randomPostsConfig,
   relatedPostsConfig,
   shareConfig,
   siteConfig,
 } from "@/config";
 import { getAllPosts, renderMarkdown, toPostSummary } from "@/lib/content";
-import { encryptContent } from "@/lib/encryption";
-import type { PostEntry } from "@/lib/content-types";
+import type { PostEntry, RenderedMarkdown } from "@/lib/content-types";
 import { EncryptedContent } from "./EncryptedContent";
 import { PostMeta, PostList } from "./PostList";
 import { ShareButton, Comments } from "./post-client";
+import { SiteImage } from "@/components/ui/SiteImage";
 
-export async function PostArticle({ post }: { post: PostEntry }) {
-  const rendered = await renderMarkdown(post.body, post);
-  const encrypted =
-    post.data.encrypted && post.data.password
-      ? encryptContent(rendered.html, post.data.password)
-      : "";
+export async function PostArticle({
+  post,
+  rendered: renderedProp,
+}: {
+  post: PostEntry;
+  rendered?: RenderedMarkdown;
+}) {
+  const encrypted = post.data.encrypted;
+  const rendered = encrypted
+    ? undefined
+    : (renderedProp ?? (await renderMarkdown(post.body, post)));
   const all = await getAllPosts();
   const related = all
     .filter((candidate) => candidate.slug !== post.slug && !candidate.data.encrypted)
@@ -37,6 +43,22 @@ export async function PostArticle({ post }: { post: PostEntry }) {
     )
     .slice(0, relatedPostsConfig.maxCount)
     .map(({ candidate }) => toPostSummary(candidate));
+  const relatedSlugs = new Set(related.map((item) => item.slug));
+  const random = randomPostsConfig.enable
+    ? [...all]
+        .filter(
+          (candidate) =>
+            candidate.slug !== post.slug &&
+            !candidate.data.encrypted &&
+            !relatedSlugs.has(candidate.slug)
+        )
+        .sort(
+          (left, right) =>
+            randomOrder(`${post.slug}:${left.slug}`) - randomOrder(`${post.slug}:${right.slug}`)
+        )
+        .slice(0, randomPostsConfig.maxCount)
+        .map(toPostSummary)
+    : [];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -68,7 +90,7 @@ export async function PostArticle({ post }: { post: PostEntry }) {
                 <Link
                   key={tag}
                   href={`/archive/?tag=${encodeURIComponent(tag)}`}
-                  className="btn-regular rounded-lg px-2.5 py-1 text-xs"
+                  className={`post-tag rounded-lg px-2.5 py-1 text-xs ${siteConfig.tagStyle?.useNewStyle ? "post-tag-new" : "post-tag-classic"}`}
                 >
                   # {tag}
                 </Link>
@@ -77,20 +99,30 @@ export async function PostArticle({ post }: { post: PostEntry }) {
           )}
         </header>
         {siteConfig.showCoverInContent && post.cover && !post.data.encrypted && (
-          <div id="post-cover" className="mx-6 mb-6 overflow-hidden rounded-xl sm:mx-9">
-            <img
+          <div
+            id="post-cover"
+            className="relative mx-6 mb-6 aspect-[16/9] overflow-hidden rounded-xl sm:mx-9"
+          >
+            <SiteImage
+              fill
               src={post.cover}
               alt={`Cover for ${post.data.title}`}
-              className="max-h-[32rem] w-full object-cover"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
             />
           </div>
         )}
         <div className="px-6 pb-8 sm:px-9">
           {encrypted ? (
-            <EncryptedContent payload={encrypted} hint={post.data.passwordHint} />
+            <EncryptedContent
+              endpoint={`/api/unlock/post/${post.slug.split("/").map(encodeURIComponent).join("/")}`}
+            />
           ) : (
             <div className="markdown-shell">
-              <div className="custom-md" dangerouslySetInnerHTML={{ __html: rendered.html }} />
+              <div
+                className="custom-md"
+                dangerouslySetInnerHTML={{ __html: rendered?.html ?? "" }}
+              />
             </div>
           )}
           {!encrypted && (
@@ -116,9 +148,27 @@ export async function PostArticle({ post }: { post: PostEntry }) {
           <PostList posts={related} />
         </section>
       )}
+      {!encrypted && random.length > 0 && (
+        <section className="mt-4">
+          <div className="text-90 mb-3 flex items-center gap-2 px-2 font-bold">
+            <Heart size={18} className="text-[var(--primary)]" />
+            随机文章
+          </div>
+          <PostList posts={random} />
+        </section>
+      )}
       {post.data.comment && <Comments path={post.url} config={commentConfig} />}
     </>
   );
+}
+
+function randomOrder(value: string) {
+  let hash = 2166136261;
+  for (const character of value) {
+    hash ^= character.charCodeAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
 }
 
 function LicenseBlock({ post }: { post: PostEntry }) {

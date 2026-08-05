@@ -85,19 +85,19 @@ draft: false
 
 支持的 front matter 字段：
 
-| 字段                                    | 说明                                                                               |
-| --------------------------------------- | ---------------------------------------------------------------------------------- |
-| `title`、`published`                    | 必填；标题必须是非空字符串，发布日期必须存在，建议使用可解析的日期值。             |
-| `updated`                               | 可选的最后修改时间，用于文章元数据和 sitemap。                                     |
-| `description`、`image`                  | 文章摘要和封面图。                                                                 |
-| `tags`、`category`、`lang`              | 标签、分类和文章语言。                                                             |
-| `pinned`、`priority`                    | 是否置顶以及置顶排序；`priority` 数值越小越靠前。                                  |
-| `author`、`sourceLink`                  | 作者和来源链接。                                                                   |
-| `licenseName`、`licenseUrl`             | 文章许可协议及其链接。                                                             |
-| `draft`                                 | `true` 时仅在非生产环境内容集合中保留。                                            |
-| `encrypted`、`password`、`passwordHint` | 启用文章加密、设置密码和密码提示。设置 `encrypted: true` 时应同时提供 `password`。 |
-| `hideHomeContent`                       | 是否在首页隐藏公开摘要；加密文章建议设为 `true`。                                  |
-| `alias`、`permalink`                    | 兼容旧链接或指定固定链接。                                                         |
+| 字段                        | 说明                                                                                                            |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `title`、`published`        | 必填；标题必须是非空字符串，发布日期必须存在，建议使用可解析的日期值。                                          |
+| `updated`                   | 可选的最后修改时间，用于文章元数据和 sitemap。                                                                  |
+| `description`、`image`      | 文章摘要和封面图。                                                                                              |
+| `tags`、`category`、`lang`  | 标签、分类和文章语言。                                                                                          |
+| `pinned`、`priority`        | 是否置顶以及置顶排序；`priority` 数值越小越靠前。                                                               |
+| `author`、`sourceLink`      | 作者和来源链接。                                                                                                |
+| `licenseName`、`licenseUrl` | 文章许可协议及其链接。                                                                                          |
+| `draft`                     | `true` 时仅在非生产环境内容集合中保留。                                                                         |
+| `encrypted`、`passwordHash` | 启用服务端密码校验。设置 `encrypted: true` 时必须提供由 `pnpm password:hash <password>` 生成的 `passwordHash`。 |
+| `hideHomeContent`           | 是否在首页隐藏公开摘要；加密文章建议设为 `true`。                                                               |
+| `alias`、`permalink`        | 兼容旧链接或指定固定链接。                                                                                      |
 
 文章 URL 的处理规则如下：
 
@@ -105,7 +105,8 @@ draft: false
 - `permalink` 优先级最高；启用 `src/config/permalinkConfig.ts` 后，还可以按模板生成根路径固定链接。
 - 相对图片路径按文章文件所在目录解析，并由 `/content/posts/...` 提供；以 `/` 开头的路径按 `public/` 静态资源处理，远程 URL 保持不变。使用相对图片时，需要确保对应资源存在于 `public/content/posts/`。
 - 草稿不会出现在生产页面、API、sitemap 或 OG 图片中。
-- 加密文章仍会进入文章集合；为遵守首页不展示公开摘要的约定，应设置 `hideHomeContent: true`。加密正文不会进入 RSS/Atom Feed 或相关文章推荐；当前公开元数据 API 仍会返回已发布加密文章的标题、URL 和 `password` 布尔标记，但不会返回正文。
+- 加密文章仍会进入文章集合，并且首页始终不显示正文摘要。解锁请求只会在服务端校验 scrypt 哈希，正文和标题目录不会写入初始 HTML、RSC payload、RSS/Atom 或相关文章；公开元数据 API 仍会返回已发布文章的标题、URL 与 `password` 布尔标记。
+- 受保护相册放在 `content/albums/<id>/`，不要放入 `public/`。部署时必须设置随机的 `CONTENT_MEDIA_SIGNING_SECRET`，用于生成五分钟有效的签名媒体 URL。
 
 Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、Mizuki 指令、原始 HTML、标题锚点、图片链接以及使用相同解析器的 `.mdx` 扩展名文件。实现位于 `src/lib/content.ts` 与 `src/lib/markdown-plugins.ts`。
 

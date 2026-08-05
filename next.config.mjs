@@ -1,10 +1,17 @@
+import imageOptimization from "./src/config/imageOptimization.json" with { type: "json" };
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
   poweredByHeader: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats:
+      imageOptimization.formats === "avif"
+        ? ["image/avif"]
+        : imageOptimization.formats === "webp"
+          ? ["image/webp"]
+          : ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "**" },
       { protocol: "http", hostname: "**" },

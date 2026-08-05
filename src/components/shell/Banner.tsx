@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { siteConfig } from "@/config";
+import { BANNER_HEIGHT_EXTEND } from "@/constants/constants";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { Typewriter } from "@/components/features/Typewriter";
 
 function array(value: string | string[] | undefined) {
@@ -48,7 +50,7 @@ export function Banner({
     <div
       id="banner-wrapper"
       className={`absolute z-10 w-full overflow-hidden transition duration-700 ${home ? "" : "mobile-hide-banner"}`}
-      style={{ top: "-30vh" }}
+      style={{ top: `-${BANNER_HEIGHT_EXTEND}vh` }}
     >
       <div id="banner-carousel" className="relative h-full w-full" aria-hidden="true">
         {mobile.map((src, position) => (
@@ -56,7 +58,7 @@ export function Banner({
             key={`m-${src}`}
             className={`banner-image-slot-mobile absolute inset-0 block overflow-hidden transition-opacity duration-1000 md:hidden ${position === index % mobile.length ? "opacity-100" : "opacity-0"}`}
           >
-            <img src={src} alt="" className="banner-kb h-full w-full object-cover" />
+            <SiteImage fill src={src} alt="" sizes="100vw" className="banner-kb object-cover" />
           </div>
         ))}
         {desktop.map((src, position) => (
@@ -64,11 +66,13 @@ export function Banner({
             key={`d-${src}`}
             className={`banner-image-slot-desktop absolute inset-0 hidden overflow-hidden transition-opacity duration-1000 md:block ${position === index % desktop.length ? "opacity-100" : "opacity-0"}`}
           >
-            <img
+            <SiteImage
+              fill
               id={position === 0 ? "banner" : undefined}
               src={src}
               alt=""
-              className="banner-kb h-full w-full object-cover"
+              sizes="100vw"
+              className="banner-kb object-cover"
             />
           </div>
         ))}

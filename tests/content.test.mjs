@@ -18,9 +18,10 @@ test("content fixtures preserve aliases, drafts, and extended Markdown examples"
 
 test("album fixtures expose the visible/encrypted contract", async () => {
   const visible = JSON.parse(await read("public/images/albums/AcgExample/info.json"));
-  const encrypted = JSON.parse(await read("public/images/albums/EncryptedExample/info.json"));
+  const encrypted = JSON.parse(await read("content/albums/EncryptedExample/info.json"));
   const hidden = JSON.parse(await read("public/images/albums/HiddenExample/info.json"));
   assert.equal(visible.hidden, false);
-  assert.equal(encrypted.password, "123456");
+  assert.match(encrypted.passwordHash, /^scrypt\$v1\$/);
+  assert.equal(Object.hasOwn(encrypted, "password"), false);
   assert.equal(hidden.hidden, true);
 });

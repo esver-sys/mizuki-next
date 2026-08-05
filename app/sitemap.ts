@@ -25,7 +25,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = ["", "archive", "about", "rss", "atom", ...featurePaths];
   const pages: MetadataRoute.Sitemap = staticPaths.map((route) => ({
     url: new URL(`/${route}${route ? "/" : ""}`, base).toString(),
-    lastModified: new Date(),
     changeFrequency: route ? "monthly" : "daily",
     priority: route ? 0.7 : 1,
   }));
@@ -39,10 +38,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   const albums: MetadataRoute.Sitemap = siteConfig.featurePages.albums
     ? (await getAlbums())
-        .filter((album) => !album.password)
+        .filter((album) => !album.protected)
         .map((album) => ({
           url: new URL(`/albums/${album.id}/`, base).toString(),
-          lastModified: new Date(album.date),
+          lastModified: album.date === "1970-01-01" ? undefined : new Date(album.date),
           changeFrequency: "yearly",
           priority: 0.5,
         }))

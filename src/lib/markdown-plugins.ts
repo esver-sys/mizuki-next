@@ -1,9 +1,12 @@
 import { h } from "hastscript";
+import GithubSlugger from "github-slugger";
 import type { Element, Properties, Root as HastRoot } from "hast";
 import type { Code, Root as MdastRoot } from "mdast";
 import type { Data, Node, Parent } from "unist";
 import { visit } from "unist-util-visit";
-import { plantUmlUrl } from "./plantuml";
+import type { ExpressiveCodeConfig, MarkdownEnhancementConfig } from "@/types/config";
+import type { PostEntry } from "./content-types";
+import { injectPlantUmlTheme, plantUmlUrl } from "./plantuml";
 
 const admonitions = new Set([
   "note",
@@ -77,7 +80,7 @@ function hasClass(node: Element, className: string) {
   return Array.isArray(classes) && classes.includes(className);
 }
 
-export function remarkMizukiDirectives() {
+export function remarkMizukiDirectives(options: Pick<ExpressiveCodeConfig, "codeGroup">) {
   return (tree: MdastRoot) => {
     visit(tree, (node) => {
       if (!isDirectiveNode(node)) return;
@@ -119,7 +122,7 @@ export function remarkMizukiDirectives() {
         return;
       }
 
-      if (node.name === "code-group") {
+      if (node.name === "code-group" && options.codeGroup.enable) {
         node.data.hName = "div";
         node.data.hProperties = { className: ["code-group"] };
         return;
@@ -137,7 +140,103 @@ export function remarkMizukiDirectives() {
   };
 }
 
-export function remarkDiagrams() {
+function paragraphImageCount(node: { type?: string; children?: unknown[] }) {
+  if (node.type !== "paragraph") return 0;
+  let count = 0;
+  for (const child of node.children ?? []) {
+    if (!child || typeof child !== "object") return 0;
+    const value = child as { type?: string; value?: string; children?: { type?: string }[] };
+    if (value.type === "text" && !value.value?.trim()) continue;
+    if (value.type === "image") {
+      count++;
+      continue;
+    }
+    if (
+      value.type === "link" &&
+      value.children?.length === 1 &&
+      value.children[0].type === "image"
+    ) {
+      count++;
+      continue;
+    }
+    return 0;
+  }
+  return count;
+}
+
+export function remarkAutoImageGrid(options: MarkdownEnhancementConfig["autoImageGrid"]) {
+  return (tree: MdastRoot) => {
+    if (!options.enable) return;
+    const children = tree.children;
+    const output: typeof children = [];
+    for (let index = 0; index < children.length;) {
+      const run: typeof children = [];
+      let imageCount = 0;
+      let cursor = index;
+      while (cursor < children.length) {
+        const count = paragraphImageCount(children[cursor]);
+        if (!count) break;
+        run.push(children[cursor]);
+        imageCount += count;
+        cursor++;
+      }
+      if (imageCount >= options.minImages) {
+        output.push({
+          type: "containerDirective",
+          name: "grid",
+          attributes: { columns: String(Math.min(imageCount, options.maxColumns)) },
+          children: run,
+        } as never);
+        index = cursor;
+      } else {
+        output.push(children[index]);
+        index++;
+      }
+    }
+    tree.children = output;
+  };
+}
+
+export function remarkWikiLinks(posts: PostEntry[]) {
+  return (tree: MdastRoot) => {
+    visit(tree, "text", (node, index, parent) => {
+      if (index == null || !parent || parent.type === "link" || parent.type === "linkReference")
+        return;
+      const matches = [...node.value.matchAll(/\[\[([^\]\n]+)\]\]/g)];
+      if (!matches.length) return;
+      const replacements: unknown[] = [];
+      let cursor = 0;
+      for (const match of matches) {
+        const raw = match[1].trim();
+        const [targetPart, labelPart] = raw.split("|", 2);
+        const [target, anchor] = targetPart.trim().split("#", 2);
+        const post = posts.find(
+          (item) =>
+            item.slug === target ||
+            item.data.alias === target ||
+            item.data.title === target ||
+            item.url.replace(/^\/posts\//, "").replace(/^\/|\/$/g, "") === target
+        );
+        if (!post) continue;
+        if (match.index! > cursor)
+          replacements.push({ type: "text", value: node.value.slice(cursor, match.index) });
+        const anchorSlug = anchor ? new GithubSlugger().slug(anchor.trim()) : "";
+        replacements.push({
+          type: "link",
+          url: `${post.url}${anchorSlug ? `#${anchorSlug}` : ""}`,
+          children: [{ type: "text", value: labelPart?.trim() || post.data.title }],
+        });
+        cursor = match.index! + match[0].length;
+      }
+      if (!replacements.length) return;
+      if (cursor < node.value.length)
+        replacements.push({ type: "text", value: node.value.slice(cursor) });
+      parent.children.splice(index, 1, ...(replacements as never[]));
+    });
+  };
+}
+
+export function remarkDiagrams(options: MarkdownEnhancementConfig["plantuml"]) {
   return (tree: MdastRoot) => {
     visit(tree, "code", (node: Code) => {
       const language = String(node.lang ?? "").toLowerCase();
@@ -148,8 +247,13 @@ export function remarkDiagrams() {
           hChildren: [{ type: "text", value: node.value }],
         };
       }
-      if (language === "plantuml") {
+      if (language === "plantuml" && options.enable) {
         const source = String(node.value ?? "");
+        const lightUrl = plantUmlUrl(
+          injectPlantUmlTheme(source, options.lightTheme),
+          options.server
+        );
+        const darkUrl = plantUmlUrl(injectPlantUmlTheme(source, options.darkTheme), options.server);
         node.data = {
           hName: "figure",
           hProperties: { className: ["plantuml"] },
@@ -157,12 +261,66 @@ export function remarkDiagrams() {
             {
               type: "element",
               tagName: "img",
-              properties: { src: plantUmlUrl(source), alt: "PlantUML diagram", loading: "lazy" },
+              properties: {
+                src: lightUrl,
+                alt: "PlantUML diagram",
+                loading: "lazy",
+                dataPlantumlLight: lightUrl,
+                dataPlantumlDark: darkUrl,
+              },
               children: [],
             },
           ],
         };
       }
+    });
+  };
+}
+
+export function rehypeExpressiveCode(options: ExpressiveCodeConfig) {
+  return (tree: HastRoot) => {
+    visit(tree, "element", (node: Element, index, parent) => {
+      if (node.tagName !== "pre" || index == null || !parent) return;
+      const code = node.children.find(
+        (child): child is Element => child.type === "element" && child.tagName === "code"
+      );
+      if (!code) return;
+      const classNames = Array.isArray(code.properties.className) ? code.properties.className : [];
+      const languageClass = classNames.find(
+        (className): className is string =>
+          typeof className === "string" && className.startsWith("language-")
+      );
+      const language = languageClass?.slice("language-".length) || "text";
+      const source = code.children
+        .filter((child): child is { type: "text"; value: string } => child.type === "text")
+        .map((child) => child.value)
+        .join("");
+      const lineCount = source ? source.split("\n").length : 0;
+      const collapsible =
+        options.collapsible.enable && lineCount > options.collapsible.lineThreshold;
+      node.properties.className = [options.defaultWrap ? "wrap" : "nowrap"];
+      node.properties.dataLanguage = language;
+      const wrapperClasses = ["expressive-code"];
+      if (collapsible) {
+        wrapperClasses.push("auto-collapsible");
+        if (options.collapsible.defaultCollapsed) wrapperClasses.push("collapsed");
+      }
+      if (options.languageBadge.enable) wrapperClasses.push("has-language-badge");
+      if (options.languageLogo.enable && !options.languageLogo.excludedLangs?.includes(language))
+        wrapperClasses.push(`language-logo-${options.languageLogo.color ?? "mono"}`);
+      parent.children[index] = h(
+        "div",
+        {
+          className: wrapperClasses,
+          dataLanguage: language,
+          dataThemeDark: options.darkTheme,
+          dataThemeLight: options.lightTheme,
+          style: collapsible
+            ? `--code-collapse-preview-height:${Math.max(1, options.collapsible.previewLines) * 1.5}em`
+            : undefined,
+        },
+        [h("div", { className: ["frame"] }, [node])]
+      ) as unknown as (typeof parent.children)[number];
     });
   };
 }

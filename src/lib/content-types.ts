@@ -16,11 +16,11 @@ export interface PostFrontmatter {
   licenseName: string;
   licenseUrl: string;
   encrypted: boolean;
-  password: string;
-  passwordHint: string;
+  passwordHash: string;
   hideHomeContent?: boolean;
   alias?: string;
   permalink?: string;
+  permalinkId?: number;
 }
 
 export interface MarkdownHeading {
@@ -43,7 +43,17 @@ export interface PostEntry {
   next?: PostSummary;
 }
 
-export type PostSummary = Omit<PostEntry, "body" | "prev" | "next">;
+export type PublicPostFrontmatter = Omit<PostFrontmatter, "passwordHash">;
+
+export interface PostSummary {
+  id: string;
+  slug: string;
+  data: PublicPostFrontmatter;
+  url: string;
+  cover?: string;
+  words: number;
+  minutes: number;
+}
 
 export interface RenderedMarkdown {
   html: string;

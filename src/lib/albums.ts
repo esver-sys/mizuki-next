@@ -12,12 +12,19 @@ interface AlbumInfo {
   date?: string;
   location?: string;
   tags?: string[];
-  password?: string;
-  passwordHint?: string;
+  passwordHash?: string;
   photos?: Photo[];
 }
 
-const albumsRoot = path.join(process.cwd(), "public", "images", "albums");
+interface AlbumEntry extends AlbumGroup {
+  root: "public" | "private";
+  passwordHash?: string;
+  privatePhotos: Photo[];
+}
+
+const publicAlbumsRoot = path.join(process.cwd(), "public", "images", "albums");
+const privateAlbumsRoot = path.join(process.cwd(), "content", "albums");
+const protectedCover = "/assets/home/default-logo.webp";
 const imageExtensions = new Set([
   ".jpg",
   ".jpeg",
@@ -31,53 +38,19 @@ const imageExtensions = new Set([
   ".tif",
 ]);
 
-export const getAlbums = cache(async (): Promise<AlbumGroup[]> => {
-  let entries;
+async function directoryIds(root: string) {
   try {
-    entries = await readdir(albumsRoot, { withFileTypes: true });
+    return (await readdir(root, { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
   } catch {
     return [];
   }
-  const albums = await Promise.all(
-    entries.filter((entry) => entry.isDirectory()).map((entry) => readAlbum(entry.name))
-  );
-  return albums
-    .filter((album): album is AlbumGroup => Boolean(album))
-    .sort((a, b) => b.date.localeCompare(a.date));
-});
+}
 
-async function readAlbum(id: string): Promise<AlbumGroup | null> {
-  const directory = path.join(albumsRoot, id);
-  let info: AlbumInfo;
-  try {
-    info = JSON.parse(await readFile(path.join(directory, "info.json"), "utf8")) as AlbumInfo;
-  } catch {
-    return null;
-  }
-  if (info.hidden) return null;
-  if (info.mode === "external") {
-    if (!info.cover) return null;
-    return {
-      id,
-      title: info.title || id,
-      description: info.description || "",
-      cover: info.cover,
-      date: info.date || "1970-01-01",
-      location: info.location || "",
-      tags: info.tags || [],
-      photos: (info.photos || []).filter((photo) => Boolean(photo.src)),
-      password: info.password,
-      passwordHint: info.passwordHint,
-    };
-  }
+async function localPhotos(directory: string, id: string, root: AlbumEntry["root"]) {
   const files = await readdir(directory);
-  const coverFile = files.includes("cover.webp")
-    ? "cover.webp"
-    : files.includes("cover.jpg")
-      ? "cover.jpg"
-      : "";
-  if (!coverFile) return null;
-  const photos = await Promise.all(
+  return Promise.all(
     files
       .filter(
         (file) =>
@@ -86,31 +59,114 @@ async function readAlbum(id: string): Promise<AlbumGroup | null> {
           file !== "cover.jpg"
       )
       .map(async (file, index) => {
-        const name = path.basename(file, path.extname(file));
         const metadata = await stat(path.join(directory, file));
         return {
           id: `${id}-${index}`,
-          src: `/images/albums/${id}/${file}`,
-          alt: name,
-          title: name,
+          src: root === "public" ? `/images/albums/${id}/${file}` : file,
+          alt: path.basename(file, path.extname(file)),
+          title: path.basename(file, path.extname(file)),
           date: metadata.mtime.toISOString().slice(0, 10),
         } satisfies Photo;
       })
   );
+}
+
+async function readAlbum(id: string, root: AlbumEntry["root"]): Promise<AlbumEntry | null> {
+  const base = root === "public" ? publicAlbumsRoot : privateAlbumsRoot;
+  const directory = path.join(base, id);
+  let info: AlbumInfo;
+  try {
+    info = JSON.parse(await readFile(path.join(directory, "info.json"), "utf8")) as AlbumInfo;
+  } catch {
+    return null;
+  }
+  if (info.hidden) return null;
+  const protectedAlbum = Boolean(info.passwordHash);
+  let privatePhotos: Photo[];
+  let cover = info.cover || "";
+  if (info.mode === "external") {
+    if (!cover) return null;
+    privatePhotos = (info.photos || []).filter((photo) => Boolean(photo.src));
+  } else {
+    const files = await readdir(directory);
+    const coverFile = files.includes("cover.webp")
+      ? "cover.webp"
+      : files.includes("cover.jpg")
+        ? "cover.jpg"
+        : "";
+    if (!coverFile) return null;
+    cover = root === "public" ? `/images/albums/${id}/${coverFile}` : coverFile;
+    privatePhotos = await localPhotos(directory, id, root);
+  }
+  const publicPhotos = protectedAlbum ? [] : privatePhotos;
   return {
     id,
     title: info.title || id,
     description: info.description || "",
-    cover: `/images/albums/${id}/${coverFile}`,
+    cover: protectedAlbum ? protectedCover : cover,
     date: info.date || "1970-01-01",
     location: info.location || "",
     tags: info.tags || [],
-    photos,
-    password: info.password,
-    passwordHint: info.passwordHint,
+    photos: publicPhotos,
+    photoCount: privatePhotos.length,
+    protected: protectedAlbum,
+    root,
+    passwordHash: info.passwordHash,
+    privatePhotos,
   };
 }
 
-export async function getAlbum(id: string) {
-  return (await getAlbums()).find((album) => album.id === id);
+const getAlbumEntries = cache(async () => {
+  const [publicIds, privateIds] = await Promise.all([
+    directoryIds(publicAlbumsRoot),
+    directoryIds(privateAlbumsRoot),
+  ]);
+  const entries = await Promise.all([
+    ...publicIds.map((id) => readAlbum(id, "public")),
+    ...privateIds.map((id) => readAlbum(id, "private")),
+  ]);
+  const albums = entries.filter((album): album is AlbumEntry => Boolean(album));
+  const duplicate = albums.find(
+    (album, index) => albums.findIndex((item) => item.id === album.id) !== index
+  );
+  if (duplicate) throw new Error(`Album ID collision: ${duplicate.id}`);
+  return albums.sort((a, b) => b.date.localeCompare(a.date));
+});
+
+function publicAlbum(album: AlbumEntry): AlbumGroup {
+  return {
+    id: album.id,
+    title: album.title,
+    description: album.description,
+    cover: album.cover,
+    date: album.date,
+    location: album.location,
+    tags: album.tags,
+    photos: album.photos,
+    photoCount: album.photoCount,
+    protected: album.protected,
+  };
+}
+
+export const getAlbums = cache(async (): Promise<AlbumGroup[]> =>
+  (await getAlbumEntries()).map(publicAlbum)
+);
+
+export const getAlbum = cache(async (id: string) => {
+  const album = (await getAlbumEntries()).find((item) => item.id === id);
+  return album ? publicAlbum(album) : undefined;
+});
+
+export const getProtectedAlbum = cache(async (id: string) => {
+  const album = (await getAlbumEntries()).find((item) => item.id === id);
+  return album?.protected ? album : undefined;
+});
+
+export async function getProtectedAlbumPhoto(id: string, index: number) {
+  const album = await getProtectedAlbum(id);
+  return album?.privatePhotos[index];
+}
+
+export function privateAlbumPath(id: string, file: string) {
+  return path.join(privateAlbumsRoot, id, file);
 }

@@ -11,6 +11,7 @@
 | [`FORMATTING.md`](./FORMATTING.md)                                   | 所有贡献者           | Prettier、ESLint、EditorConfig 和 VS Code 规范。 |
 | [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)                           | 所有贡献者           | Conventional Commits、分支策略和 Git 工具说明。  |
 | [`docs/migration-route-map.md`](./docs/migration-route-map.md)       | 迁移维护者           | Astro 源项目到 Next.js 的公开路由对照和边界。    |
+| [`docs/fix/defects.md`](./docs/fix/defects.md)                       | 维护者               | 当前代码审查发现的缺陷清单与严重程度。           |
 | [`public/images/albums/README.md`](./public/images/albums/README.md) | 相册内容作者         | 本地相册、外链相册和密码保护相册的数据格式。     |
 
 ## 运行时拓扑
@@ -55,23 +56,26 @@ app/layout.tsx
 | `/timeline/`    | [`app/timeline/page.tsx`](./app/timeline/page.tsx)           | `src/data/timeline.ts` 和时间顺序。                           |
 | `/devices/`     | [`app/devices/page.tsx`](./app/devices/page.tsx)             | `src/data/devices.ts` 和客户端交互。                          |
 | `/ai-tools/`    | [`app/ai-tools/page.tsx`](./app/ai-tools/page.tsx)           | `src/data/ai-tools.ts` 和工具目录。                           |
-| `/albums/`      | [`app/albums/page.tsx`](./app/albums/page.tsx)               | 扫描 `public/images/albums/*/info.json`，过滤隐藏相册。       |
-| `/albums/{id}/` | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx) | 相册详情、Fancybox 画廊和客户端密码解锁。                     |
+| `/albums/`      | [`app/albums/page.tsx`](./app/albums/page.tsx)               | 扫描公开与受保护相册目录，过滤隐藏相册。                      |
+| `/albums/{id}/` | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx) | 相册详情、Fancybox 画廊和服务端密码解锁。                     |
 
 特色页面在页面入口使用 `siteConfig.featurePages` 做访问控制；`src/lib/navigation.ts` 使用同一配置过滤导航；`app/sitemap.ts` 使用同一配置过滤 sitemap。新增、删除或重命名特色路由时，必须同步更新这三处行为及 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
 
 ### Feed、Metadata 与 API
 
-| 公共 URL                  | 源码入口                                                                             | 响应内容                                               |
-| ------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `/rss/`、`/atom/`         | [`app/rss/page.tsx`](./app/rss/page.tsx)、[`app/atom/page.tsx`](./app/atom/page.tsx) | 面向读者的 Feed 说明页和最近文章列表。                 |
-| `/rss.xml`                | [`app/rss.xml/route.ts`](./app/rss.xml/route.ts)                                     | RSS 2.0 XML；排除草稿和加密文章。                      |
-| `/atom.xml`               | [`app/atom.xml/route.ts`](./app/atom.xml/route.ts)                                   | Atom XML；排除草稿和加密文章。                         |
-| `/robots.txt`             | [`app/robots.ts`](./app/robots.ts)                                                   | 允许站点内容、禁止 `/api/`，并指向 sitemap。           |
-| `/sitemap.xml`            | [`app/sitemap.ts`](./app/sitemap.ts)                                                 | 静态页、启用的特色页、公开文章和未加密相册。           |
-| `/og/{slug}.png`          | [`app/og/[...slug]/route.tsx`](./app/og/%5B...slug%5D/route.tsx)                     | Node.js Route Handler 生成文章 Open Graph PNG。        |
-| `/api/allPostMeta.json`   | [`app/api/allPostMeta.json/route.ts`](./app/api/allPostMeta.json/route.ts)           | 已发布文章元数据；加密文章只保留元数据和密码布尔标记。 |
-| `/api/calendar-data.json` | [`app/api/calendar-data.json/route.ts`](./app/api/calendar-data.json/route.ts)       | 已发布文章的日期和 URL。                               |
+| 公共 URL                        | 源码入口                                                                                           | 响应内容                                               |
+| ------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `/rss/`、`/atom/`               | [`app/rss/page.tsx`](./app/rss/page.tsx)、[`app/atom/page.tsx`](./app/atom/page.tsx)               | 面向读者的 Feed 说明页和最近文章列表。                 |
+| `/rss.xml`                      | [`app/rss.xml/route.ts`](./app/rss.xml/route.ts)                                                   | RSS 2.0 XML；排除草稿和加密文章。                      |
+| `/atom.xml`                     | [`app/atom.xml/route.ts`](./app/atom.xml/route.ts)                                                 | Atom XML；排除草稿和加密文章。                         |
+| `/robots.txt`                   | [`app/robots.ts`](./app/robots.ts)                                                                 | 允许站点内容、禁止 `/api/`，并指向 sitemap。           |
+| `/sitemap.xml`                  | [`app/sitemap.ts`](./app/sitemap.ts)                                                               | 静态页、启用的特色页、公开文章和未加密相册。           |
+| `/og/{slug}.png`                | [`app/og/[...slug]/route.tsx`](./app/og/%5B...slug%5D/route.tsx)                                   | Node.js Route Handler 生成文章 Open Graph PNG。        |
+| `/api/allPostMeta.json`         | [`app/api/allPostMeta.json/route.ts`](./app/api/allPostMeta.json/route.ts)                         | 已发布文章元数据；加密文章只保留元数据和密码布尔标记。 |
+| `/api/calendar-data.json`       | [`app/api/calendar-data.json/route.ts`](./app/api/calendar-data.json/route.ts)                     | 已发布文章的日期和 URL。                               |
+| `/api/unlock/post/{slug}`       | [`app/api/unlock/post/[...slug]/route.ts`](./app/api/unlock/post/%5B...slug%5D/route.ts)           | 服务端校验密码后返回加密文章正文。                     |
+| `/api/unlock/album/{id}`        | [`app/api/unlock/album/[id]/route.ts`](./app/api/unlock/album/%5Bid%5D/route.ts)                   | 服务端校验相册密码并签发短期媒体 URL。                 |
+| `/api/media/album/{id}/{index}` | [`app/api/media/album/[id]/[index]/route.ts`](./app/api/media/album/%5Bid%5D/%5Bindex%5D/route.ts) | 校验签名后提供受保护媒体。                             |
 
 站点的 `metadataBase`、canonical、Feed、sitemap、robots 和 Open Graph 绝对 URL 都从 `siteConfig.siteURL` 派生。修改 URL 格式时应同时检查 `src/lib/content.ts`、`src/lib/post-metadata.ts`、`src/lib/feeds.ts` 和相关测试。
 
@@ -81,11 +85,11 @@ app/layout.tsx
 2. `gray-matter` 解析 front matter；`title` 和 `published` 缺失时，文章加载会失败，无法解析的日期当前回退到 Unix epoch。
 3. `getAllPosts()` 规范化 slug，计算封面路径、字数和阅读时间，按环境过滤草稿，再生成文章 URL、置顶排序和前后文章摘要。
 4. `renderMarkdown()` 使用 unified、remark 和 rehype 管线生成 HTML，同时收集标题目录；图片相对路径按文章 slug 转换。
-5. 页面路由通过 `PostArticle` 渲染正文；加密文章在服务端生成 AES-256-GCM payload，浏览器端输入密码后解锁 HTML。
+5. 页面路由通过 `PostArticle` 渲染正文；加密文章的密码只在服务端按 scrypt 哈希校验，成功后由解锁 API 返回正文与目录。
 6. `src/lib/feeds.ts` 复用文章与 Markdown 管线，清理 HTML，并排除草稿和加密文章。
 7. API Route Handler 和 sitemap 复用文章集合，但公开元数据 API 仍可能包含已发布加密文章的标题、URL 等非正文信息。
 
-相册由 `src/lib/albums.ts` 扫描 `public/images/albums/`：缺少 `info.json`、封面或必需外链字段的目录会被忽略，`hidden: true` 的目录不会进入相册集合。相册密码只保护画廊 HTML 的客户端解锁；放在 `public/` 下的本地原图仍可能被知道 URL 的访问者直接请求，因此不要把 `public/` 当作真正的私密存储。
+相册由 `src/lib/albums.ts` 扫描 `public/images/albums/` 和 `content/albums/`：缺少 `info.json`、封面或必需外链字段的目录会被忽略，`hidden: true` 的目录不会进入相册集合。含 `passwordHash` 的相册只允许放在 `content/albums/`，服务端在校验密码后签发短期媒体 URL；必须在部署环境设置 `CONTENT_MEDIA_SIGNING_SECRET`。
 
 ## 配置索引
 

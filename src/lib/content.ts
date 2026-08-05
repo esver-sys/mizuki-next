@@ -17,7 +17,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
-import { permalinkConfig } from "@/config";
+import { expressiveCodeConfig, markdownConfig, permalinkConfig } from "@/config";
 import type { Heading, Image } from "mdast";
 import type {
   MarkdownHeading,
@@ -28,9 +28,12 @@ import type {
 } from "./content-types";
 import {
   rehypeImageLinks,
+  rehypeExpressiveCode,
+  remarkAutoImageGrid,
   rehypeMizukiComponents,
   remarkDiagrams,
   remarkMizukiDirectives,
+  remarkWikiLinks,
 } from "./markdown-plugins";
 
 const contentRoot = path.join(process.cwd(), "content");
@@ -64,6 +67,13 @@ function frontmatter(data: Record<string, unknown>): PostFrontmatter {
   if (typeof data.title !== "string" || !data.title.trim())
     throw new Error("Post title is required");
   if (!data.published) throw new Error(`Post ${data.title} is missing published`);
+  const encrypted = data.encrypted === true;
+  const passwordHash = typeof data.passwordHash === "string" ? data.passwordHash.trim() : "";
+  if (encrypted && !passwordHash)
+    throw new Error(`Encrypted post ${data.title} is missing passwordHash`);
+  const permalinkId = typeof data.permalinkId === "number" ? data.permalinkId : undefined;
+  if (permalinkId != null && (!Number.isSafeInteger(permalinkId) || permalinkId < 1))
+    throw new Error(`Post ${data.title} has an invalid permalinkId`);
   return {
     title: data.title,
     published: parseDate(data.published),
@@ -81,12 +91,12 @@ function frontmatter(data: Record<string, unknown>): PostFrontmatter {
     sourceLink: typeof data.sourceLink === "string" ? data.sourceLink : "",
     licenseName: typeof data.licenseName === "string" ? data.licenseName : "",
     licenseUrl: typeof data.licenseUrl === "string" ? data.licenseUrl : "",
-    encrypted: data.encrypted === true,
-    password: typeof data.password === "string" ? data.password : "",
-    passwordHint: typeof data.passwordHint === "string" ? data.passwordHint : "",
+    encrypted,
+    passwordHash,
     hideHomeContent: typeof data.hideHomeContent === "boolean" ? data.hideHomeContent : undefined,
     alias: typeof data.alias === "string" ? data.alias : undefined,
     permalink: typeof data.permalink === "string" ? data.permalink : undefined,
+    permalinkId,
   };
 }
 
@@ -97,22 +107,37 @@ function publicPostImage(value: string, slug: string) {
   return `/content/posts/${directory ? `${directory}/` : ""}${value.replace(/^\.\//, "")}`;
 }
 
-function postUrl(post: { slug: string; data: PostFrontmatter }, numericId = 0) {
+function postUrl(post: { slug: string; data: PostFrontmatter }) {
   if (post.data.permalink) return `/${post.data.permalink.replace(/^\/+|\/+$/g, "")}/`;
   if (permalinkConfig.enable) {
     const date = post.data.published;
     const name = post.slug;
+    const requiresPermalinkId = permalinkConfig.format.includes("%post_id%");
+    if (requiresPermalinkId && post.data.permalinkId == null)
+      throw new Error(
+        `Post ${post.slug} requires a permalinkId for the configured permalink format`
+      );
     const generated = permalinkConfig.format
       .replaceAll("%year%", String(date.getFullYear()))
       .replaceAll("%monthnum%", String(date.getMonth() + 1).padStart(2, "0"))
       .replaceAll("%day%", String(date.getDate()).padStart(2, "0"))
-      .replaceAll("%post_id%", String(numericId))
+      .replaceAll("%post_id%", String(post.data.permalinkId ?? ""))
       .replaceAll("%postname%", name)
       .replaceAll("%raw_postname%", name)
       .replaceAll("%category%", post.data.category || "uncategorized");
     return `/${generated.replace(/^\/+|\/+$/g, "")}/`;
   }
   return `/posts/${(post.data.alias || post.slug).replace(/^\/+|\/+$/g, "")}/`;
+}
+
+function assertUnique(values: Iterable<[string, string]>, label: string) {
+  const seen = new Map<string, string>();
+  for (const [value, owner] of values) {
+    const existing = seen.get(value);
+    if (existing)
+      throw new Error(`${label} collision: ${value} is used by ${existing} and ${owner}`);
+    seen.set(value, owner);
+  }
 }
 
 function wordCount(body: string) {
@@ -131,9 +156,10 @@ function wordCount(body: string) {
 
 export const getAllPosts = cache(async (): Promise<PostEntry[]> => {
   const files = await markdownFiles(postsRoot);
-  const initial: PostEntry[] = await Promise.all(
-    files.map(async (file): Promise<PostEntry> => {
+  const initial = await Promise.all(
+    files.map(async (file): Promise<PostEntry | null> => {
       const parsed = matter(await readFile(file, "utf8"));
+      if (process.env.NODE_ENV === "production" && parsed.data.draft === true) return null;
       const data = frontmatter(parsed.data);
       const slug = normalizeSlug(file);
       const stats = readingTime(parsed.content);
@@ -151,14 +177,42 @@ export const getAllPosts = cache(async (): Promise<PostEntry[]> => {
     })
   );
 
-  const visible = initial.filter(
-    (post) => process.env.NODE_ENV !== "production" || !post.data.draft
+  const visible = initial.filter((post): post is PostEntry => post != null);
+  assertUnique(
+    visible.map((post) => [post.slug, post.slug]),
+    "Post slug"
   );
-  const numeric = [...visible].sort(
-    (a, b) => a.data.published.getTime() - b.data.published.getTime()
+  assertUnique(
+    visible.flatMap((post) => [
+      [`posts/${post.slug}`, post.slug],
+      ...(post.data.alias
+        ? [[`posts/${post.data.alias.replace(/^posts\//, "")}`, post.slug] as [string, string]]
+        : []),
+    ]),
+    "Post route"
   );
-  numeric.forEach((post, index) => {
-    post.url = postUrl(post, index + 1);
+  if (permalinkConfig.enable && permalinkConfig.format.includes("%post_id%"))
+    assertUnique(
+      visible.map((post) => [String(post.data.permalinkId), post.slug]),
+      "Permalink ID"
+    );
+  for (const post of visible) {
+    post.url = postUrl(post);
+    const root = post.url.replace(/^\/+|\/+$/g, "");
+    if (/^\d+$/.test(root) && Number(root) > 1)
+      throw new Error(`Post ${post.slug} conflicts with the /${root}/ pagination route`);
+  }
+  assertUnique(
+    visible.map((post) => [post.url, post.slug]),
+    "Post URL"
+  );
+
+  const chronological = [...visible].sort(
+    (a, b) => b.data.published.getTime() - a.data.published.getTime()
+  );
+  chronological.forEach((post, index) => {
+    post.prev = chronological[index + 1] ? toPostSummary(chronological[index + 1]) : undefined;
+    post.next = chronological[index - 1] ? toPostSummary(chronological[index - 1]) : undefined;
   });
   visible.sort((a, b) => {
     if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
@@ -169,10 +223,6 @@ export const getAllPosts = cache(async (): Promise<PostEntry[]> => {
       if (b.data.priority != null) return 1;
     }
     return b.data.published.getTime() - a.data.published.getTime();
-  });
-  visible.forEach((post, index) => {
-    if (visible[index + 1]) post.prev = toPostSummary(visible[index + 1]);
-    if (visible[index - 1]) post.next = toPostSummary(visible[index - 1]);
   });
   return visible;
 });
@@ -204,13 +254,16 @@ export async function renderMarkdown(
 ): Promise<RenderedMarkdown> {
   const headings: MarkdownHeading[] = [];
   const slugger = new GithubSlugger();
+  const wikiPosts = markdownConfig.wikiLink.enable ? await getAllPosts() : [];
   const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkMath)
     .use(remarkDirective)
-    .use(remarkMizukiDirectives)
-    .use(remarkDiagrams)
+    .use(remarkAutoImageGrid, markdownConfig.autoImageGrid)
+    .use(remarkMizukiDirectives, expressiveCodeConfig)
+    .use(remarkWikiLinks, wikiPosts)
+    .use(remarkDiagrams, markdownConfig.plantuml)
     .use(() => (tree) => {
       visit(tree, "heading", (node: Heading) => {
         const text = node.children
@@ -234,6 +287,7 @@ export async function renderMarkdown(
     })
     .use(rehypeKatex)
     .use(rehypeHighlight)
+    .use(rehypeExpressiveCode, expressiveCodeConfig)
     .use(rehypeMizukiComponents)
     .use(rehypeImageLinks)
     .use(rehypeStringify, { allowDangerousHtml: true });
@@ -245,8 +299,29 @@ export function toPostSummary(post: PostEntry): PostSummary {
   return {
     id: post.id,
     slug: post.slug,
-    filePath: post.filePath,
-    data: post.data,
+    data: {
+      title: post.data.title,
+      published: post.data.published,
+      updated: post.data.updated,
+      draft: post.data.draft,
+      description: post.data.description,
+      image: post.data.image,
+      tags: post.data.tags,
+      category: post.data.category,
+      lang: post.data.lang,
+      pinned: post.data.pinned,
+      comment: post.data.comment,
+      priority: post.data.priority,
+      author: post.data.author,
+      sourceLink: post.data.sourceLink,
+      licenseName: post.data.licenseName,
+      licenseUrl: post.data.licenseUrl,
+      encrypted: post.data.encrypted,
+      hideHomeContent: post.data.hideHomeContent,
+      alias: post.data.alias,
+      permalink: post.data.permalink,
+      permalinkId: post.data.permalinkId,
+    },
     url: post.url,
     cover: post.cover,
     words: post.words,

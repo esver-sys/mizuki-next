@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteImage } from "@/components/ui/SiteImage";
 import {
   ArrowLeft,
   ArrowRight,
@@ -60,8 +61,14 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="feature-card project-card group">
       {project.showImage !== false && project.image && (
-        <div className="feature-cover aspect-video">
-          <img src={project.image} alt={project.title} loading="lazy" />
+        <div className="feature-cover relative aspect-video">
+          <SiteImage
+            fill
+            src={project.image}
+            alt={project.title}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
           {project.featured && <Star className="feature-star" size={22} fill="currentColor" />}
         </div>
       )}
@@ -277,12 +284,13 @@ export function FriendCard({ friend }: { friend: FriendItem }) {
   return (
     <article className="feature-card friend-card group p-6">
       <div className="mb-4 flex items-start gap-4">
-        <span className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[var(--btn-regular-bg)]">
-          <img
+        <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[var(--btn-regular-bg)]">
+          <SiteImage
+            fill
             src={friend.imgurl}
             alt={friend.title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-            loading="lazy"
+            sizes="64px"
+            className="object-cover transition-transform duration-300 group-hover:scale-110"
           />
         </span>
         <div className="min-w-0 flex-1">
@@ -335,12 +343,13 @@ export function DeviceCard({ device, index }: { device: Device; index: number })
       style={{ animationDelay: `${index * 100}ms` }}
     >
       <div className="p-6 pb-0">
-        <div className="flex h-48 items-center justify-center overflow-hidden rounded-lg bg-[var(--btn-regular-bg)]">
-          <img
+        <div className="relative flex h-48 items-center justify-center overflow-hidden rounded-lg bg-[var(--btn-regular-bg)]">
+          <SiteImage
+            fill
             src={device.image}
             alt={device.name}
-            className="relative z-10 h-full max-h-full w-auto object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-110"
-            loading="lazy"
+            sizes="(min-width: 768px) 24rem, 100vw"
+            className="z-10 object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-110"
           />
         </div>
       </div>
@@ -444,11 +453,12 @@ export function AnimeCard({ anime }: { anime: AnimeItem }) {
     <article className="anime-item group">
       <div className="relative aspect-[2/3] overflow-hidden">
         <a href={anime.link} target="_blank" rel="noopener noreferrer" className="block h-full">
-          <img
+          <SiteImage
+            fill
             src={anime.cover}
             alt={anime.title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-            loading="lazy"
+            sizes="(min-width: 768px) 18rem, 50vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-110"
           />
         </a>
         <span className={`anime-status ${status.className}`}>
@@ -521,13 +531,14 @@ export function DiaryCard({ moment, index }: { moment: DiaryItem; index: number 
               href={image}
               data-fancybox={`diary-${index}`}
               key={image}
-              className="aspect-square overflow-hidden rounded-lg"
+              className="relative aspect-square overflow-hidden rounded-lg"
             >
-              <img
+              <SiteImage
+                fill
                 src={image}
                 alt="Diary moment"
-                className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                loading="lazy"
+                sizes="(min-width: 768px) 20rem, 50vw"
+                className="object-cover transition-transform duration-300 hover:scale-105"
               />
             </a>
           ))}
@@ -563,21 +574,22 @@ export function AlbumCard({ album }: { album: AlbumGroup }) {
   return (
     <Link href={`/albums/${album.id}/`} className="album-card group">
       <div className="relative aspect-[4/3] overflow-hidden">
-        <img
+        <SiteImage
+          fill
           src={album.cover}
           alt={album.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="album-overlay" />
         <div className="absolute top-2 right-2 flex gap-1.5">
-          {album.password && (
+          {album.protected && (
             <span className="album-count">
               <LockKeyhole size={12} />
             </span>
           )}
           <span className="album-count">
-            {album.photos.length} {i18n(I18nKey.albumsPhotosCount)}
+            {album.photoCount} {i18n(I18nKey.albumsPhotosCount)}
           </span>
         </div>
         <div className="absolute inset-x-0 bottom-0 p-4 text-white">
@@ -614,7 +626,7 @@ export function AlbumCard({ album }: { album: AlbumGroup }) {
 export function AlbumHero({ album }: { album: AlbumGroup }) {
   return (
     <section className="album-hero relative overflow-hidden rounded-[var(--radius-large)]">
-      <img src={album.cover} alt={album.title} className="h-full w-full object-cover" />
+      <SiteImage fill src={album.cover} alt={album.title} sizes="100vw" className="object-cover" />
       <div className="album-overlay" />
       <Link
         href="/albums/"
@@ -640,7 +652,7 @@ export function AlbumHero({ album }: { album: AlbumGroup }) {
             </span>
           )}
           <span>
-            {album.photos.length} {i18n(I18nKey.albumsPhotosCount)}
+            {album.photoCount} {i18n(I18nKey.albumsPhotosCount)}
           </span>
         </div>
       </div>

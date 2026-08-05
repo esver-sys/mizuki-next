@@ -1,19 +1,4 @@
-export interface MarkdownEnhancementConfig {
-  autoImageGrid: {
-    enable: boolean;
-    minImages: number;
-    maxColumns: number;
-  };
-  wikiLink: {
-    enable: boolean;
-  };
-  plantuml: {
-    enable: boolean;
-    server: string;
-    lightTheme: string;
-    darkTheme: string;
-  };
-}
+import type { MarkdownEnhancementConfig } from "../types/config";
 
 /**
  * Markdown 增强配置。修改后需要重启 Next.js 开发服务器。

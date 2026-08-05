@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   ListMusic,
   Music,
@@ -14,35 +22,43 @@ import {
   VolumeX,
   X,
 } from "lucide-react";
+import { musicPlayerConfig } from "@/config";
+import { SiteImage } from "@/components/ui/SiteImage";
+import type { MusicTrack } from "@/types/config";
 
-const tracks = [
-  {
-    title: "口笛で愛は歌えない",
-    artist: "Dazbee",
-    cover: "/assets/music/cover/dazbee.webp",
-    url: "/assets/music/url/dazbee.mp3",
-  },
-  {
-    title: "ひとり上手",
-    artist: "Kaya",
-    cover: "/assets/music/cover/hitori.webp",
-    url: "/assets/music/url/hitori.mp3",
-  },
-  {
-    title: "眩耀夜行",
-    artist: "スリーズブーケ",
-    cover: "/assets/music/cover/xryx.webp",
-    url: "/assets/music/url/xryx.mp3",
-  },
-  {
-    title: "春雷の頃",
-    artist: "22/7",
-    cover: "/assets/music/cover/cl.webp",
-    url: "/assets/music/url/cl.mp3",
-  },
-] as const;
+function metingUrl() {
+  return musicPlayerConfig.meting_api
+    .replaceAll(":server", encodeURIComponent(musicPlayerConfig.server))
+    .replaceAll(":type", encodeURIComponent(musicPlayerConfig.type))
+    .replaceAll(":id", encodeURIComponent(musicPlayerConfig.id))
+    .replaceAll(":auth", "")
+    .replaceAll(":r", String(Date.now()));
+}
+
+function parseMetingPlaylist(payload: unknown): MusicTrack[] {
+  const items = Array.isArray(payload)
+    ? payload
+    : payload && typeof payload === "object" && Array.isArray((payload as { data?: unknown }).data)
+      ? (payload as { data: unknown[] }).data
+      : [];
+  return items.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const value = item as Record<string, unknown>;
+    const title = value.title ?? value.name;
+    const artist = value.artist ?? value.author;
+    const cover = value.cover ?? value.pic;
+    const url = value.url;
+    return typeof title === "string" &&
+      typeof artist === "string" &&
+      typeof cover === "string" &&
+      typeof url === "string"
+      ? [{ title, artist, cover, url }]
+      : [];
+  });
+}
 
 interface MusicState {
+  tracks: MusicTrack[];
   index: number;
   playing: boolean;
   current: number;
@@ -59,17 +75,20 @@ interface MusicState {
   cycleRepeat: () => void;
   select: (index: number) => void;
 }
+
 const MusicContext = createContext<MusicState | null>(null);
 
 export function MusicProvider({ children }: { children: React.ReactNode }) {
   const audio = useRef<HTMLAudioElement>(null);
-  const [index, setIndex] = useState(0),
-    [playing, setPlaying] = useState(false),
-    [current, setCurrent] = useState(0),
-    [duration, setDuration] = useState(0),
-    [volume, updateVolume] = useState(0.7),
-    [muted, setMuted] = useState(false),
-    [repeat, setRepeat] = useState<0 | 1 | 2>(0);
+  const [tracks, setTracks] = useState<MusicTrack[]>(() => musicPlayerConfig.tracks ?? []);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, updateVolume] = useState(0.7);
+  const [muted, setMuted] = useState(false);
+  const [repeat, setRepeat] = useState<0 | 1 | 2>(0);
+
   useEffect(() => {
     const stored = Number(localStorage.getItem("music-player-volume"));
     if (Number.isFinite(stored) && stored >= 0 && stored <= 1) updateVolume(stored);
@@ -83,10 +102,37 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (playing) audio.current?.play().catch(() => setPlaying(false));
   }, [index, playing]);
-  const next = () => setIndex((value) => (value + 1) % tracks.length),
-    prev = () => setIndex((value) => (value - 1 + tracks.length) % tracks.length);
+  useEffect(() => {
+    if (!musicPlayerConfig.enable || musicPlayerConfig.mode !== "meting") return;
+    let active = true;
+    void fetch(metingUrl(), { cache: "no-store" })
+      .then((response) =>
+        response.ok ? response.json() : Promise.reject(new Error("Meting failed"))
+      )
+      .then((payload) => {
+        const playlist = parseMetingPlaylist(payload);
+        if (active && playlist.length) {
+          setTracks(playlist);
+          setIndex(0);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const next = useCallback(
+    () => setIndex((value) => (tracks.length ? (value + 1) % tracks.length : 0)),
+    [tracks.length]
+  );
+  const prev = useCallback(
+    () => setIndex((value) => (tracks.length ? (value - 1 + tracks.length) % tracks.length : 0)),
+    [tracks.length]
+  );
   const state = useMemo<MusicState>(
     () => ({
+      tracks,
       index,
       playing,
       current,
@@ -118,30 +164,35 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       toggleMute: () => setMuted((value) => !value),
       cycleRepeat: () => setRepeat((value) => ((value + 1) % 3) as 0 | 1 | 2),
       select: (value) => {
+        if (!tracks[value]) return;
         setIndex(value);
         setPlaying(true);
       },
     }),
-    [current, duration, index, muted, playing, repeat, volume]
+    [current, duration, index, muted, next, playing, prev, repeat, tracks, volume]
   );
+
+  if (!musicPlayerConfig.enable) return <>{children}</>;
   return (
     <MusicContext.Provider value={state}>
       {children}
-      <audio
-        ref={audio}
-        src={tracks[index].url}
-        preload="metadata"
-        onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)}
-        onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => {
-          if (repeat === 1 && audio.current) {
-            audio.current.currentTime = 0;
-            void audio.current.play();
-          } else next();
-        }}
-      />
+      {tracks[index] && (
+        <audio
+          ref={audio}
+          src={tracks[index].url}
+          preload="metadata"
+          onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)}
+          onLoadedMetadata={(event) => setDuration(event.currentTarget.duration || 0)}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => {
+            if (repeat === 1 && audio.current) {
+              audio.current.currentTime = 0;
+              void audio.current.play();
+            } else next();
+          }}
+        />
+      )}
     </MusicContext.Provider>
   );
 }
@@ -151,14 +202,21 @@ function useMusic() {
   if (!value) throw new Error("MusicProvider is missing");
   return value;
 }
+
 function format(value: number) {
   if (!Number.isFinite(value)) return "0:00";
   return `${Math.floor(value / 60)}:${String(Math.floor(value % 60)).padStart(2, "0")}`;
 }
 
 export function MusicWidget() {
-  const player = useMusic(),
-    track = tracks[player.index];
+  if (!musicPlayerConfig.enable) return null;
+  return <MusicWidgetContent />;
+}
+
+function MusicWidgetContent() {
+  const player = useMusic();
+  const track = player.tracks[player.index];
+  if (!track) return null;
   return (
     <section className="card-base onload-animation p-4">
       <header className="mb-3 flex items-center gap-2 font-bold">
@@ -166,9 +224,11 @@ export function MusicWidget() {
         Music Player
       </header>
       <div className="flex items-center gap-3">
-        <img
+        <SiteImage
           src={track.cover}
           alt=""
+          width={56}
+          height={56}
           className={`h-14 w-14 rounded-lg object-cover ${player.playing ? "animate-[spin_12s_linear_infinite]" : ""}`}
         />
         <div className="min-w-0">
@@ -207,14 +267,21 @@ export function MusicWidget() {
 }
 
 export function FloatingMusic() {
-  const player = useMusic(),
-    track = tracks[player.index];
-  const [open, setOpen] = useState(false),
-    [playlist, setPlaylist] = useState(false);
+  if (!musicPlayerConfig.enable || !musicPlayerConfig.showFloatingPlayer) return null;
+  return <FloatingMusicContent />;
+}
+
+function FloatingMusicContent() {
+  const player = useMusic();
+  const track = player.tracks[player.index];
+  const [open, setOpen] = useState(false);
+  const [playlist, setPlaylist] = useState(false);
+  if (!track) return null;
   return (
     <>
       <button
         className="btn-card fixed right-4 bottom-16 z-50 flex h-11 w-11 items-center justify-center rounded-xl shadow-lg lg:right-5 lg:bottom-5"
+        data-entry-mode={musicPlayerConfig.floatingEntryMode ?? "default"}
         aria-label="Music player"
         onClick={() => setOpen(!open)}
       >
@@ -223,7 +290,13 @@ export function FloatingMusic() {
       {open && (
         <div className="card-base fixed right-4 bottom-28 z-50 w-[min(23rem,calc(100vw-2rem))] p-4 shadow-2xl lg:right-5 lg:bottom-20">
           <div className="flex items-center gap-3">
-            <img src={track.cover} alt="" className="h-16 w-16 rounded-xl object-cover" />
+            <SiteImage
+              src={track.cover}
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 rounded-xl object-cover"
+            />
             <div className="min-w-0 flex-1">
               <div className="truncate font-bold">{track.title}</div>
               <div className="text-50 truncate text-sm">{track.artist}</div>
@@ -270,13 +343,19 @@ export function FloatingMusic() {
           </div>
           {playlist && (
             <div className="mt-3 max-h-52 overflow-y-auto border-t border-[var(--line-divider)] pt-2">
-              {tracks.map((item, index) => (
+              {player.tracks.map((item, itemIndex) => (
                 <button
                   key={item.url}
-                  className={`flex w-full items-center gap-2 rounded-lg p-2 text-left ${index === player.index ? "bg-[var(--btn-regular-bg)]" : "hover:bg-[var(--btn-plain-bg-hover)]"}`}
-                  onClick={() => player.select(index)}
+                  className={`flex w-full items-center gap-2 rounded-lg p-2 text-left ${itemIndex === player.index ? "bg-[var(--btn-regular-bg)]" : "hover:bg-[var(--btn-plain-bg-hover)]"}`}
+                  onClick={() => player.select(itemIndex)}
                 >
-                  <img src={item.cover} alt="" className="h-9 w-9 rounded-md object-cover" />
+                  <SiteImage
+                    src={item.cover}
+                    alt=""
+                    width={36}
+                    height={36}
+                    className="h-9 w-9 rounded-md object-cover"
+                  />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium">{item.title}</span>
                     <span className="text-50 block truncate text-xs">{item.artist}</span>

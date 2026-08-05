@@ -24,16 +24,16 @@ export async function generateMetadata({
 export default async function PostPage({ params }: { params: { slug: string[] } }) {
   const post = await getPostByRoute(params.slug);
   if (!post) notFound();
-  const { headings } = await renderMarkdown(post.body, post);
+  const rendered = post.data.encrypted ? undefined : await renderMarkdown(post.body, post);
   return (
     <MainGrid
       title={post.data.title}
       date={post.data.published}
       category={post.data.category}
       words={post.words}
-      headings={headings}
+      headings={rendered?.headings}
     >
-      <PostArticle post={post} />
+      <PostArticle post={post} rendered={rendered} />
     </MainGrid>
   );
 }

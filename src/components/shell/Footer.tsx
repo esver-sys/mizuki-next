@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { profileConfig, siteConfig } from "@/config";
+import { footerConfig, profileConfig, siteConfig } from "@/config";
 
 export function Footer() {
   return (
@@ -41,6 +41,9 @@ export function Footer() {
           </a>
           &nbsp; Version 9.0
         </div>
+        {footerConfig.enable && footerConfig.customHtml && (
+          <div className="mt-2" dangerouslySetInnerHTML={{ __html: footerConfig.customHtml }} />
+        )}
       </div>
     </footer>
   );

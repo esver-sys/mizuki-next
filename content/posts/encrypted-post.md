@@ -4,8 +4,7 @@ published: 2024-01-15
 description: 用于测试页面加密与密码解锁功能的示例文章
 encrypted: true
 pinned: true
-password: "123456"
-passwordHint: "123456"
+passwordHash: "scrypt$v1$16384$8$1$usKpmNvm2P65BRTjeN0rng$CCknsVQKVN7nboNT7E4ErY_IznfgOE8kvc-5xV4BlFs"
 hideHomeContent: true
 alias: "encrypted-example"
 tags: ["测试", "加密"]
@@ -43,8 +42,7 @@ draft: false
 | `sourceLink`      | 原文出处或参考链接。                                                                                                                                               |
 | `draft`           | 是否为草稿。                                                                                                                                                       |
 | `encrypted`       | 是否启用密码保护加密。                                                                                                                                             |
-| `password`        | 解密文章所需的密码。                                                                                                                                               |
-| `passwordHint`    | 密码提示信息，显示在密码输入框下方。                                                                                                                               |
+| `passwordHash`    | 使用 `pnpm password:hash` 生成的 scrypt 密码哈希。                                                                                                                 |
 | `hideHomeContent` | 是否隐藏公开摘要（显示为“该文章已加密”）。设置密码时默认为 `true`。                                                                                                |
 
 ## 文章存放位置
@@ -98,8 +96,7 @@ graph LR
 title: 我的私密文章
 published: 2024-01-15
 encrypted: true
-password: "my-secret-password"
-passwordHint: "提示：密码是我宠物的名字"
+passwordHash: "scrypt$v1$16384$8$1$..."
 hideHomeContent: true
 ---
 ```
