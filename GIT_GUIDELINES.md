@@ -10,22 +10,22 @@
 <type>(<scope>): <subject>
 ```
 
-`scope` 可选，用于说明影响范围，例如 `content`、`albums`、`config`、`router`、`ui` 或 `deps`。`subject` 使用简洁的动词短语，不以句号结尾。commitlint 当前允许的类型来自 `commitlint.config.mjs`：
+`scope` 可选，用于说明影响范围，例如 `content`、`albums`、`config`、`router`、`ui` 或 `deps`。`subject` 必须使用中文，采用简洁的动词短语，且不以句号结尾。commitlint 当前允许的类型来自 `commitlint.config.mjs`：
 
-| 类型       | 用途                   | 示例                                    |
-| ---------- | ---------------------- | --------------------------------------- |
-| `feat`     | 新增功能               | `feat(albums): add password unlock`     |
-| `fix`      | 修复缺陷               | `fix(content): preserve post aliases`   |
-| `docs`     | 修改文档               | `docs: clarify route map`               |
-| `style`    | 只调整格式且不改变逻辑 | `style: format markdown files`          |
-| `refactor` | 重构且不改变功能意图   | `refactor(lib): split feed helpers`     |
-| `perf`     | 性能优化               | `perf(images): optimize banner loading` |
-| `test`     | 增加或修改测试         | `test(routes): cover metadata handlers` |
-| `build`    | 修改构建系统或依赖     | `build: update Next.js config`          |
-| `ci`       | 修改 CI 或自动化配置   | `ci: check formatting in pipeline`      |
-| `chore`    | 日常维护               | `chore: update editor settings`         |
-| `revert`   | 撤销之前的提交         | `revert: revert route change`           |
-| `init`     | 初始化项目             | `init: scaffold Mizuki Next`            |
+| 类型       | 用途                   | 示例                                |
+| ---------- | ---------------------- | ----------------------------------- |
+| `feat`     | 新增功能               | `feat(albums): 添加密码解锁`        |
+| `fix`      | 修复缺陷               | `fix(content): 保留文章别名`        |
+| `docs`     | 修改文档               | `docs: 明确路由映射`                |
+| `style`    | 只调整格式且不改变逻辑 | `style: 格式化 Markdown 文件`       |
+| `refactor` | 重构且不改变功能意图   | `refactor(lib): 拆分 Feed 辅助函数` |
+| `perf`     | 性能优化               | `perf(images): 优化横幅图片加载`    |
+| `test`     | 增加或修改测试         | `test(routes): 覆盖元数据处理器`    |
+| `build`    | 修改构建系统或依赖     | `build: 更新 Next.js 配置`          |
+| `ci`       | 修改 CI 或自动化配置   | `ci: 在流水线中检查格式`            |
+| `chore`    | 日常维护               | `chore: 更新编辑器设置`             |
+| `revert`   | 撤销之前的提交         | `revert: 撤销路由改动`              |
+| `init`     | 初始化项目             | `init: 初始化 Mizuki Next`          |
 
 ## 分支
 
