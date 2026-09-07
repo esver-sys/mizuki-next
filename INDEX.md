@@ -91,23 +91,25 @@ app/layout.tsx
 
 相册由 `src/lib/albums.ts` 扫描 `public/images/albums/` 和 `content/albums/`：缺少 `info.json`、封面或必需外链字段的目录会被忽略，`hidden: true` 的目录不会进入相册集合。含 `passwordHash` 的相册只允许放在 `content/albums/`，服务端在校验密码后签发短期媒体 URL；必须在部署环境设置 `CONTENT_MEDIA_SIGNING_SECRET`。
 
+SQLite（`better-sqlite3`）已作为可选存储引入：服务端模块 `src/lib/sqlite.ts` 提供懒加载单例连接，默认文件为项目根目录 `data/mizuki.db`，可用 `SQLITE_DB_PATH` 覆盖；当前仅引入，暂无业务使用。
+
 ## 配置索引
 
 应用代码通过 `@/config` 或 `@/config/<file>` 导入配置。
 
-| 配置内容                                         | 文件                                                                     |
-| ------------------------------------------------ | ------------------------------------------------------------------------ |
-| 站点身份、语言、功能开关、横幅、壁纸、目录和 SEO | `src/config/siteConfig.ts`                                               |
-| 导航与预设链接                                   | `src/config/navBarConfig.ts`、`src/constants/link-presets.ts`            |
-| 个人资料和社交链接                               | `src/config/profileConfig.ts`                                            |
-| 侧边栏、Widget 顺序和断点                        | `src/config/sidebarConfig.ts`                                            |
-| Markdown 增强和 PlantUML                         | `src/config/markdownConfig.ts`                                           |
-| 许可协议、固定链接和分享                         | `licenseConfig.ts`、`permalinkConfig.ts`、`shareConfig.ts`               |
-| 评论、音乐、Live2D 和效果                        | `commentConfig.ts`、`musicConfig.ts`、`pioConfig.ts`、`effectsConfig.ts` |
-| 公告、页脚和代码块                               | `announcementConfig.ts`、`footerConfig.ts`、`expressiveCodeConfig.ts`    |
-| 相关文章和随机文章                               | `relatedPostsConfig.ts`、`randomPostsConfig.ts`                          |
-| 特色页面数据                                     | `src/data/*.ts`                                                          |
-| 翻译                                             | `src/i18n/i18nKey.ts`、`src/i18n/languages/*.ts`                         |
+| 配置内容                                         | 文件                                                                  |
+| ------------------------------------------------ | --------------------------------------------------------------------- |
+| 站点身份、语言、功能开关、横幅、壁纸、目录和 SEO | `src/config/siteConfig.ts`                                            |
+| 导航与预设链接                                   | `src/config/navBarConfig.ts`、`src/constants/link-presets.ts`         |
+| 个人资料和社交链接                               | `src/config/profileConfig.ts`                                         |
+| 侧边栏、Widget 顺序和断点                        | `src/config/sidebarConfig.ts`                                         |
+| Markdown 增强和 PlantUML                         | `src/config/markdownConfig.ts`                                        |
+| 许可协议、固定链接和分享                         | `licenseConfig.ts`、`permalinkConfig.ts`、`shareConfig.ts`            |
+| 评论、音乐和效果                                 | `commentConfig.ts`、`musicConfig.ts`、`effectsConfig.ts`              |
+| 公告、页脚和代码块                               | `announcementConfig.ts`、`footerConfig.ts`、`expressiveCodeConfig.ts` |
+| 相关文章和随机文章                               | `relatedPostsConfig.ts`、`randomPostsConfig.ts`                       |
+| 特色页面数据                                     | `src/data/*.ts`                                                       |
+| 翻译                                             | `src/i18n/i18nKey.ts`、`src/i18n/languages/*.ts`                      |
 
 ## 构建与质量门禁
 

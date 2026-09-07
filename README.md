@@ -25,7 +25,9 @@ pnpm build
 pnpm start
 ```
 
-`.env.example` 目前只提供可选的内容仓库同步变量模板。复制为 `.env.local` 后再填写实际值；不要把密钥提交到 `src/config/`、`public/` 或 Git。
+`.env.example` 目前提供可选的内容仓库同步变量与 SQLite 数据库路径模板。复制为 `.env.local` 后再填写实际值；不要把密钥提交到 `src/config/`、`public/` 或 Git。
+
+项目已引入 SQLite（`better-sqlite3`）作为可选存储，服务端通过 `src/lib/sqlite.ts` 获取连接（默认 `data/mizuki.db`，可用 `SQLITE_DB_PATH` 覆盖）；当前仅引入，暂无业务使用。
 
 ## 常用命令
 
@@ -50,7 +52,7 @@ pnpm start
 app/                 App Router 页面、布局、Metadata 路由和 Route Handler
 content/posts/       Markdown 文章与文章资源
 content/spec/        About、Friends 等页面规格内容
-public/              浏览器直接访问的图片、字体、相册和 Live2D 资源
+public/              浏览器直接访问的图片、字体和相册资源
 src/components/      页面壳层、功能组件和可复用 UI 组件
 src/config/          站点、导航、功能和 Widget 配置
 src/data/            特色页面的数据记录
@@ -124,7 +126,6 @@ Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、M
 | `permalinkConfig.ts`                            | 可选的文章 URL 生成格式。                                                     |
 | `commentConfig.ts`                              | Twikoo 或 Giscus 评论配置。                                                   |
 | `musicConfig.ts`                                | 本地音乐或 Meting 播放器配置。                                                |
-| `pioConfig.ts`                                  | Live2D 模型、位置、可见性和提示。                                             |
 | `relatedPostsConfig.ts`、`randomPostsConfig.ts` | 相关文章和随机文章数量与开关。                                                |
 | `src/data/*.ts`                                 | Anime、Diary、Friends、Projects、Skills、Timeline、Devices 和 AI Tools 数据。 |
 
@@ -152,7 +153,6 @@ Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、M
 - 文件系统访问、Markdown 解析、Feed 生成和 Node 加密逻辑保留在服务端模块；客户端组件不得导入这些辅助函数。
 - 使用 `tsconfig.json` 中声明的 `@/`、`@components/` 等路径别名；项目没有设置 `baseUrl`。
 - 路由元数据使用 App Router Metadata API、Metadata 路由或 Route Handler，不额外写入与框架冲突的文档级元数据。
-- Live2D 通过 iframe 与 `public/pio/live2d-host.html` 通信；不要删除 iframe 边界或 Observer 兼容回退。
 
 ## 验证与排障
 
@@ -163,5 +163,3 @@ pnpm check
 ```
 
 不要手动编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。如果 `pnpm format:check` 报告格式问题，先运行 `pnpm format`，再查看变更是否超出本次任务范围。迁移检查会扫描项目中的 Astro/Svelte 文件、导入/API 使用情况和依赖；生成目录会被忽略。
-
-如果浏览器工具报告跨 iframe 的 `MutationObserver` 信息，应区分应用错误、浏览器工具诊断和 Live2D iframe 内部日志；生产构建和页面行为仍以 `pnpm check` 结果为准。

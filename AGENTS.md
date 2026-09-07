@@ -62,7 +62,6 @@ pnpm check
 - 新增全局规则前，优先复用 `src/styles/` 中已有的 CSS 变量和样式。
 - 保持响应式断点、暗色模式、过渡动画、键盘焦点和 reduced-motion 行为。
 - 交互代码必须放在客户端组件中，并在卸载时清理事件监听器、定时器、Observer 和第三方绑定；同时保留键盘焦点、暗色模式、响应式断点和 reduced-motion 行为。
-- Live2D 必须保留 iframe 边界和 `public/pio/live2d-host.html` 中的 Observer 兼容回退；不要为了消除嵌入式浏览器日志而关闭该功能。
 
 ## 编辑与验证
 

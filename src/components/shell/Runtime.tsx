@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ListTree } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Fancybox } from "@fancyapps/ui";
-import { expressiveCodeConfig, pioConfig, sakuraConfig, siteConfig } from "@/config";
+import { expressiveCodeConfig, sakuraConfig, siteConfig } from "@/config";
 import type { MarkdownHeading } from "@/lib/content-types";
 import { filterTocHeadings, tocBadge } from "@/lib/toc";
 import { FloatingMusic } from "./MusicPlayer";
@@ -206,7 +206,6 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
       )}
       <FloatingMusic />
       <Sakura />
-      <Pio />
     </>
   );
 }
@@ -236,57 +235,6 @@ function Sakura() {
       ref={ref}
       className="pointer-events-none fixed inset-0 z-[60] overflow-hidden"
       aria-hidden="true"
-    />
-  );
-}
-
-function Pio() {
-  const ref = useRef<HTMLIFrameElement>(null);
-  useEffect(() => {
-    const frame = ref.current;
-    if (!frame || !pioConfig.enable) return;
-    const config = {
-      model: {
-        path: pioConfig.models?.[0] ?? "/pio/models/NOIR/noir.model3.json",
-        tips: {
-          welcomeMessage: Array.isArray(pioConfig.dialog?.welcome)
-            ? pioConfig.dialog?.welcome
-            : [pioConfig.dialog?.welcome ?? "Welcome!"],
-        },
-      },
-      position: pioConfig.position === "right" ? "bottom-right" : "bottom-left",
-      size: pioConfig.width ?? 280,
-      transitionDuration: 1500,
-      transitionType: "slide",
-      _hideAbout: pioConfig.hideAboutMenu ?? true,
-    };
-    const send = () => frame.contentWindow?.postMessage({ type: "l2d-init", config }, "*");
-    const message = (event: MessageEvent) => {
-      if (event.source !== frame.contentWindow) return;
-      if (event.data?.type === "l2d-loaded") {
-        frame.style.opacity = "1";
-        frame.style.pointerEvents = "auto";
-        frame.style.height = `${event.data.contentHeight || 500}px`;
-      }
-      if (event.data?.type === "l2d-action" && event.data.action === "home") location.href = "/";
-    };
-    frame.addEventListener("load", send);
-    addEventListener("message", message);
-    if (frame.contentDocument?.readyState === "complete") send();
-    return () => {
-      frame.removeEventListener("load", send);
-      removeEventListener("message", message);
-    };
-  }, []);
-  if (!pioConfig.enable) return null;
-  return (
-    <iframe
-      ref={ref}
-      id="l2d-iframe"
-      title="Live2D assistant"
-      src="/pio/live2d-host.html?v=4"
-      className={`${pioConfig.hiddenOnMobile ? "hidden md:block" : "block"} fixed bottom-0 ${pioConfig.position === "right" ? "right-0" : "left-0"} z-[45] h-[600px] w-[280px] border-0 opacity-0 transition-opacity`}
-      style={{ pointerEvents: "none" }}
     />
   );
 }
