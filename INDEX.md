@@ -56,6 +56,7 @@ app/layout.tsx
 | `/timeline/`    | [`app/timeline/page.tsx`](./app/timeline/page.tsx)           | `src/data/timeline.ts` 和时间顺序。                           |
 | `/devices/`     | [`app/devices/page.tsx`](./app/devices/page.tsx)             | `src/data/devices.ts` 和客户端交互。                          |
 | `/ai-tools/`    | [`app/ai-tools/page.tsx`](./app/ai-tools/page.tsx)           | `src/data/ai-tools.ts` 和工具目录。                           |
+| `/tools/`       | [`app/tools/page.tsx`](./app/tools/page.tsx)                 | `src/data/tools.ts` 和自制工具目录。                          |
 | `/albums/`      | [`app/albums/page.tsx`](./app/albums/page.tsx)               | 扫描公开与受保护相册目录，过滤隐藏相册。                      |
 | `/albums/{id}/` | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx) | 相册详情、Fancybox 画廊和服务端密码解锁。                     |
 

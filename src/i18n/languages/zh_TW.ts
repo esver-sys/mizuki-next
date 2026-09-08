@@ -68,6 +68,19 @@ export const zh_TW: Translation = {
   [Key.devicesSubtitle]: "這裡展示了我日常使用的各類設備",
   [Key.devicesViewDetails]: "查看詳情",
 
+  // 工具頁面
+  [Key.tools]: "工具",
+  [Key.toolsSubtitle]: "我自己寫的一些實用小工具",
+  [Key.toolsCategoryUtility]: "效率",
+  [Key.toolsCategoryConverter]: "轉換",
+  [Key.toolsCategoryText]: "文字",
+  [Key.toolsCategoryDev]: "開發",
+  [Key.toolsCategoryOther]: "其他",
+  [Key.toolsOpen]: "打開工具",
+  [Key.toolsNoResults]: "沒有匹配的工具",
+  [Key.toolsSelfMade]: "自製",
+  [Key.toolsSearchPlaceholder]: "搜尋工具名稱或描述...",
+
   // 番劇頁面
   [Key.animeTitle]: "我的追番記錄",
   [Key.animeSubtitle]: "記錄我的二次元之旅",

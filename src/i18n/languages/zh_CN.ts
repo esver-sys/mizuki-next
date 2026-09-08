@@ -137,6 +137,19 @@ export const zh_CN: Translation = {
   [Key.devicesSubtitle]: "这里展示了我日常使用的各类设备",
   [Key.devicesViewDetails]: "查看详情",
 
+  // 工具页面
+  [Key.tools]: "工具",
+  [Key.toolsSubtitle]: "我自己写的一些实用小工具",
+  [Key.toolsCategoryUtility]: "效率",
+  [Key.toolsCategoryConverter]: "转换",
+  [Key.toolsCategoryText]: "文本",
+  [Key.toolsCategoryDev]: "开发",
+  [Key.toolsCategoryOther]: "其他",
+  [Key.toolsOpen]: "打开工具",
+  [Key.toolsNoResults]: "没有匹配的工具",
+  [Key.toolsSelfMade]: "自制",
+  [Key.toolsSearchPlaceholder]: "搜索工具名称或描述...",
+
   // 项目展示页面
   [Key.projects]: "项目展示",
   [Key.projectsSubtitle]: "我的开发项目作品集",

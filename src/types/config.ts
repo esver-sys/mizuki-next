@@ -32,6 +32,7 @@ export interface SiteConfig {
     albums: boolean; // 相册页面开关
     devices: boolean; // 设备页面开关
     aiTools: boolean; // AI 工具页面开关
+    tools: boolean; // 工具页面开关
   };
 
   // 文章列表布局配置
@@ -192,6 +193,7 @@ export enum LinkPreset {
   Timeline = 9,
   AITools = 10,
   Devices = 11,
+  Tools = 12,
 }
 
 export interface NavBarLink {

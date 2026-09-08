@@ -27,6 +27,7 @@ import { LinkPreset } from "../types/config";
  *     LinkPreset.Timeline   → 时间线
  *     LinkPreset.AITools    → AI 工具
  *     LinkPreset.Devices    → 我的设备
+ *     LinkPreset.Tools      → 工具
  *
  *   示例：
  *     links: [LinkPreset.Home, LinkPreset.Archive]
@@ -164,7 +165,13 @@ export const navBarConfig: NavBarConfig = {
       name: i18n(I18nKey.navOthers),
       url: "#", // "#" 作为占位 URL，点击不会跳转
       icon: "material-symbols:more-horiz",
-      children: [LinkPreset.Projects, LinkPreset.Skills, LinkPreset.AITools, LinkPreset.Timeline],
+      children: [
+        LinkPreset.Projects,
+        LinkPreset.Skills,
+        LinkPreset.AITools,
+        LinkPreset.Tools,
+        LinkPreset.Timeline,
+      ],
     },
   ],
 };

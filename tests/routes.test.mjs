@@ -16,6 +16,7 @@ const routes = [
   "app/timeline/page.tsx",
   "app/devices/page.tsx",
   "app/ai-tools/page.tsx",
+  "app/tools/page.tsx",
   "app/albums/page.tsx",
   "app/albums/[id]/page.tsx",
   "app/rss/page.tsx",

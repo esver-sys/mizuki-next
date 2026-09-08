@@ -135,6 +135,19 @@ enum I18nKey {
   devicesSubtitle = "devicesSubtitle",
   devicesViewDetails = "devicesViewDetails",
 
+  // 工具页面
+  tools = "tools",
+  toolsSubtitle = "toolsSubtitle",
+  toolsCategoryUtility = "toolsCategoryUtility",
+  toolsCategoryConverter = "toolsCategoryConverter",
+  toolsCategoryText = "toolsCategoryText",
+  toolsCategoryDev = "toolsCategoryDev",
+  toolsCategoryOther = "toolsCategoryOther",
+  toolsOpen = "toolsOpen",
+  toolsNoResults = "toolsNoResults",
+  toolsSelfMade = "toolsSelfMade",
+  toolsSearchPlaceholder = "toolsSearchPlaceholder",
+
   // 项目展示页面
   projects = "projects",
   projectsSubtitle = "projectsSubtitle",

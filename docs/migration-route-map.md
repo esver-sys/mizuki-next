@@ -26,6 +26,7 @@
 | `/timeline/`    | `app/timeline/page.tsx`    | 服务端页面与时间线数据。                                         |
 | `/devices/`     | `app/devices/page.tsx`     | 服务端页面与客户端交互。                                         |
 | `/ai-tools/`    | `app/ai-tools/page.tsx`    | 服务端页面与工具卡片。                                           |
+| `/tools/`       | `app/tools/page.tsx`       | 服务端页面与自制工具卡片、分类筛选和搜索。                       |
 | `/albums/`      | `app/albums/page.tsx`      | 服务端扫描相册目录；隐藏相册不进入集合。                         |
 | `/albums/{id}/` | `app/albums/[id]/page.tsx` | 服务端生成相册内容；密码相册经服务端校验后返回短期签名媒体 URL。 |
 

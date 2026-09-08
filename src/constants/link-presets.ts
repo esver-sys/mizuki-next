@@ -59,6 +59,11 @@ export const LinkPresets: Record<LinkPreset, NavBarLink> = {
     url: "/ai-tools/",
     icon: "material-symbols:smart-toy",
   },
+  [LinkPreset.Tools]: {
+    name: i18n(I18nKey.tools),
+    url: "/tools/",
+    icon: "material-symbols:construction",
+  },
   [LinkPreset.Devices]: {
     name: i18n(I18nKey.devices),
     url: "/devices/",

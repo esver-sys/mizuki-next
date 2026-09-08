@@ -25,6 +25,7 @@ import type { FriendItem } from "@/data/friends";
 import type { Project } from "@/data/projects";
 import type { Skill } from "@/data/skills";
 import type { TimelineItem } from "@/data/timeline";
+import type { Tool } from "@/data/tools";
 import type { AlbumGroup } from "@/types/album";
 import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
@@ -434,6 +435,48 @@ export function AIToolCard({ tool }: { tool: AITool }) {
         </a>
       )}
     </article>
+  );
+}
+
+export function ToolCard({ tool, index }: { tool: Tool; index: number }) {
+  const color = tool.color || "var(--primary)";
+  return (
+    <a
+      href={tool.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="feature-card tool-card group block p-5"
+      style={{ animationDelay: `${index * 100}ms` }}
+    >
+      <div className="mb-3 flex items-start gap-4">
+        <span className="feature-icon" style={{ color, backgroundColor: `${color}20` }}>
+          <Icon icon={tool.icon} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <h2>{tool.name}</h2>
+            <ExternalLink
+              size={17}
+              className="shrink-0 text-[var(--primary)] opacity-0 transition-opacity group-hover:opacity-100"
+            />
+          </div>
+        </div>
+      </div>
+      <p className="feature-description line-clamp-2 min-h-10">{tool.description}</p>
+      {tool.tags?.length ? (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {tool.tags.map((tag) => (
+            <span className="feature-chip muted" key={tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      ) : null}
+      <div className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)] opacity-0 transition-opacity group-hover:opacity-100">
+        {i18n(I18nKey.toolsOpen)}
+        <ArrowRight size={14} />
+      </div>
+    </a>
   );
 }
 
