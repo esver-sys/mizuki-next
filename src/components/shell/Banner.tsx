@@ -49,7 +49,7 @@ export function Banner({
   return (
     <div
       id="banner-wrapper"
-      className={`absolute z-10 w-full overflow-hidden transition duration-700 ${home ? "" : "mobile-hide-banner"}`}
+      className={`absolute z-10 w-full transition duration-700 ${home ? "" : "mobile-hide-banner"}`}
       style={{ top: `-${BANNER_HEIGHT_EXTEND}vh` }}
     >
       <div id="banner-carousel" className="relative h-full w-full" aria-hidden="true">
