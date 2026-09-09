@@ -9,7 +9,8 @@
 | `/archive/`                                                                                        | `app/archive/page.tsx`                        |
 | `/about/`、`/friends/`                                                                             | 对应 `app/` 页面与 `content/spec/`            |
 | `/anime/`、`/diary/`、`/projects/`、`/skills/`、`/timeline/`、`/devices/`、`/ai-tools/`、`/tools/` | 对应特色页面                                  |
-| `/tools/video-converter/`                                                                          | `app/tools/video-converter/page.tsx`          | 浏览器本地视频转换 |
+| `/tools/video-converter/`                                                                          | `app/tools/video-converter/page.tsx`          | 浏览器本地视频转换                                                                        |
+| `/tools/image-converter/`                                                                          | `app/tools/image-converter/page.tsx`          | `ImageConverter` 使用浏览器 Canvas 本地转换 PNG/JPEG/WebP；由 `featurePages.tools` 控制。 |
 | `/albums/`、`/albums/{id}/`                                                                        | 相册列表与详情                                |
 
 ## Feed、Metadata 与 API

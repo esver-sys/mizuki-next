@@ -12,7 +12,6 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import styles from "./VideoConverter.module.css";
 
 type Format = "mp4" | "webm";
 type Phase = "idle" | "loading" | "converting" | "done";
@@ -203,16 +202,16 @@ export function VideoConverter() {
   }
 
   return (
-    <div className={styles.converter}>
-      <div className={styles.meta}>
+    <div className="min-w-0 [color-scheme:light] [--text-50:var(--content-meta)] dark:[color-scheme:dark] [&_:is(button,a,select,input):focus-visible]:outline [&_:is(button,a,select,input):focus-visible]:outline-2 [&_:is(button,a,select,input):focus-visible]:outline-offset-[3px] [&_:is(button,a,select,input):focus-visible]:outline-[var(--primary)] [&_button:disabled]:cursor-not-allowed [&_button:disabled]:opacity-50">
+      <div className="flex flex-wrap justify-between gap-2 pb-5 text-xs text-[var(--content-meta)] [&_span]:flex [&_span]:items-center [&_span]:gap-2 [&_svg]:text-[var(--primary)]">
         <span>
           <ShieldCheck size={16} /> 本地处理 · 文件不上传
         </span>
         <span>单文件 ≤ 200 MB</span>
       </div>
-      <div className={styles.workspace}>
-        <section className={styles.media} aria-label="源视频">
-          <div className={styles.sectionTitle}>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(200px,1fr)] md:gap-7">
+        <section className="min-w-0" aria-label="源视频">
+          <div className="mb-4 flex items-center gap-2 text-[var(--primary)] [&_h2]:text-base [&_h2]:font-bold">
             <Film size={18} />
             <h2>源视频</h2>
           </div>
@@ -229,7 +228,7 @@ export function VideoConverter() {
           />
           {file ? (
             <>
-              <div className={styles.preview}>
+              <div className="aspect-video overflow-hidden rounded-lg bg-[#151718] [&_video]:h-full [&_video]:w-full [&_video]:object-contain">
                 {source && (
                   <video
                     key={source}
@@ -240,15 +239,19 @@ export function VideoConverter() {
                   />
                 )}
               </div>
-              {previewError && <p className={styles.hint}>浏览器无法预览此编码，仍可尝试转换。</p>}
-              <div className={styles.fileRow}>
+              {previewError && (
+                <p className="mt-1.5 text-xs text-[var(--content-meta)]">
+                  浏览器无法预览此编码，仍可尝试转换。
+                </p>
+              )}
+              <div className="my-4 flex items-center justify-between gap-3 [&_span]:mt-1 [&_span]:block [&_span]:text-xs [&_span]:text-[var(--content-meta)] [&_strong]:block [&_strong]:text-sm [&_strong]:[overflow-wrap:anywhere] [&>div]:min-w-0">
                 <div>
                   <strong>{file.name}</strong>
                   <span>{sizes(file.size)}</span>
                 </div>
                 <button
                   type="button"
-                  className={styles.iconButton}
+                  className="inline-flex min-h-[42px] w-[42px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--btn-regular-bg)] !p-0 px-4 py-2 text-sm font-semibold text-[var(--primary)]"
                   title="移除视频"
                   aria-label="移除视频"
                   disabled={busy}
@@ -265,7 +268,7 @@ export function VideoConverter() {
               </div>
               <button
                 type="button"
-                className={styles.secondary}
+                className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[var(--btn-regular-bg)] px-4 py-2 text-sm font-semibold text-[var(--primary)]"
                 disabled={busy}
                 onClick={() => input.current?.click()}
               >
@@ -275,7 +278,7 @@ export function VideoConverter() {
           ) : (
             <button
               type="button"
-              className={`${styles.dropzone} ${dragging ? styles.dragging : ""}`}
+              className={`flex min-h-[200px] w-full flex-col items-center justify-center gap-3.5 rounded-lg border-2 border-dashed border-[var(--line-divider)] bg-[var(--btn-regular-bg)] p-5 text-[var(--primary)] hover:border-[var(--primary)] md:min-h-60 [&_span]:text-xs [&_span]:text-[var(--content-meta)] ${dragging ? "!border-[var(--primary)]" : ""}`}
               onClick={() => input.current?.click()}
               onDragOver={(event) => {
                 event.preventDefault();
@@ -294,13 +297,20 @@ export function VideoConverter() {
             </button>
           )}
         </section>
-        <fieldset className={styles.settings} disabled={busy}>
+        <fieldset
+          className="m-0 flex min-w-0 flex-col gap-[18px] border-0 p-0 disabled:opacity-50 [&_legend]:pb-4 [&_legend]:text-base [&_legend]:font-bold"
+          disabled={busy}
+        >
           <legend>输出设置</legend>
           <div>
-            <span className={styles.label} id="video-format">
+            <span className="flex flex-col gap-2 text-sm" id="video-format">
               输出格式
             </span>
-            <div className={styles.segmented} role="group" aria-labelledby="video-format">
+            <div
+              className="mt-2 grid grid-cols-2 gap-1 rounded-lg bg-[var(--btn-regular-bg)] p-1 [&_button]:min-h-[38px] [&_button]:rounded-md [&_button]:text-[13px] [&_button]:font-semibold [&_button[aria-pressed=true]]:bg-[var(--card-bg)] [&_button[aria-pressed=true]]:text-[var(--primary)] [&_button[aria-pressed=true]]:shadow-[0_1px_4px_#00000012]"
+              role="group"
+              aria-labelledby="video-format"
+            >
               {(["mp4", "webm"] as const).map((value) => (
                 <button
                   type="button"
@@ -312,9 +322,11 @@ export function VideoConverter() {
                 </button>
               ))}
             </div>
-            <p className={styles.hint}>{format === "mp4" ? "H.264 / AAC" : "VP8 / Opus"}</p>
+            <p className="mt-1.5 text-xs text-[var(--content-meta)]">
+              {format === "mp4" ? "H.264 / AAC" : "VP8 / Opus"}
+            </p>
           </div>
-          <label className={styles.field}>
+          <label className="flex flex-col gap-2 text-sm [&_select]:h-[42px] [&_select]:w-full [&_select]:min-w-0 [&_select]:rounded-lg [&_select]:border [&_select]:border-[var(--line-divider)] [&_select]:bg-[var(--card-bg)] [&_select]:px-3 [&_select]:text-inherit">
             画质
             <select value={quality} onChange={(event) => setQuality(event.target.value)}>
               <option value="high">高画质</option>
@@ -322,7 +334,7 @@ export function VideoConverter() {
               <option value="compact">较小体积</option>
             </select>
           </label>
-          <label className={styles.field}>
+          <label className="flex flex-col gap-2 text-sm [&_select]:h-[42px] [&_select]:w-full [&_select]:min-w-0 [&_select]:rounded-lg [&_select]:border [&_select]:border-[var(--line-divider)] [&_select]:bg-[var(--card-bg)] [&_select]:px-3 [&_select]:text-inherit">
             分辨率
             <select value={resolution} onChange={(event) => setResolution(event.target.value)}>
               <option value="original">原始分辨率</option>
@@ -331,7 +343,7 @@ export function VideoConverter() {
               <option value="480">最高 480p</option>
             </select>
           </label>
-          <label className={styles.checkbox}>
+          <label className="flex items-center gap-2 text-sm [&_input]:size-4 [&_input]:accent-[var(--primary)]">
             <input
               type="checkbox"
               checked={audio}
@@ -341,21 +353,36 @@ export function VideoConverter() {
           </label>
         </fieldset>
       </div>
-      <div className={styles.actions}>
-        <button type="button" className={styles.primary} disabled={!file || busy} onClick={convert}>
-          {busy ? <LoaderCircle size={18} className={styles.spinner} /> : <Play size={18} />}
+      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[var(--line-divider)] pt-5">
+        <button
+          type="button"
+          className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--card-bg)]"
+          disabled={!file || busy}
+          onClick={convert}
+        >
+          {busy ? (
+            <LoaderCircle size={18} className="animate-spin motion-reduce:animate-none" />
+          ) : (
+            <Play size={18} />
+          )}
           {phase === "loading" ? "加载转换引擎" : phase === "converting" ? "正在转换" : "开始转换"}
         </button>
         {busy && (
-          <button type="button" className={styles.secondary} onClick={cancel}>
+          <button
+            type="button"
+            className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[var(--btn-regular-bg)] px-4 py-2 text-sm font-semibold text-[var(--primary)]"
+            onClick={cancel}
+          >
             <X size={16} /> 取消
           </button>
         )}
-        <span className={styles.hint}>首次转换需加载约 32 MB 引擎</span>
+        <span className="mt-1.5 text-xs text-[var(--content-meta)]">
+          首次转换需加载约 32 MB 引擎
+        </span>
       </div>
       <div aria-live="polite" role="status">
         {busy && (
-          <div className={styles.progress}>
+          <div className="mt-5 grid gap-2 text-[13px] [&_progress]:h-2 [&_progress]:w-full [&_progress]:accent-[var(--primary)]">
             <span>{phase === "loading" ? "正在准备引擎…" : `转换进度 ${progress}%`}</span>
             <progress
               max={100}
@@ -364,29 +391,41 @@ export function VideoConverter() {
             />
           </div>
         )}
-        {notice && <p className={styles.hint}>{notice}</p>}
+        {notice && <p className="mt-1.5 text-xs text-[var(--content-meta)]">{notice}</p>}
       </div>
       {error && (
-        <pre className={styles.error} role="alert">
+        <pre
+          className="mt-5 rounded-lg border border-[#df6c6c] bg-[#fff1f1] p-3.5 font-[inherit] text-[13px] [overflow-wrap:anywhere] whitespace-pre-wrap text-[#a12525] dark:bg-[#391e23] dark:text-[#ffadad]"
+          role="alert"
+        >
           {error}
         </pre>
       )}
       {result && (
-        <section className={styles.result} aria-label="转换结果">
-          <div className={styles.sectionTitle}>
+        <section className="mt-6 border-t border-[var(--line-divider)] pt-6" aria-label="转换结果">
+          <div className="mb-4 flex items-center gap-2 text-[#21805b] dark:text-[#6dd2a6] [&_h2]:text-base [&_h2]:font-bold">
             <CheckCircle2 size={20} />
             <h2>转换完成</h2>
           </div>
-          <div className={styles.fileRow}>
+          <div className="my-4 flex flex-col items-start justify-between gap-3 md:flex-row md:items-center [&_span]:mt-1 [&_span]:block [&_span]:text-xs [&_span]:text-[var(--content-meta)] [&_strong]:block [&_strong]:text-sm [&_strong]:[overflow-wrap:anywhere] [&>div]:min-w-0">
             <div>
               <strong>{result.name}</strong>
               <span>{sizes(result.size)}</span>
             </div>
-            <a className={styles.primary} href={result.url} download={result.name}>
+            <a
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--card-bg)]"
+              href={result.url}
+              download={result.name}
+            >
               <Download size={18} /> 下载视频
             </a>
           </div>
-          <video className={styles.resultVideo} src={result.url} controls preload="metadata" />
+          <video
+            className="max-h-[380px] w-full rounded-lg bg-[#151718]"
+            src={result.url}
+            controls
+            preload="metadata"
+          />
         </section>
       )}
     </div>

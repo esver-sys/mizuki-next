@@ -19,6 +19,7 @@ const featureByUrl: Record<string, keyof typeof siteConfig.featurePages> = {
   "/ai-tools/": "aiTools",
   "/tools/": "tools",
   "/tools/video-converter/": "tools",
+  "/tools/image-converter/": "tools",
 };
 
 function resolve(items: (NavBarLink | LinkPreset)[]): ResolvedNavLink[] {

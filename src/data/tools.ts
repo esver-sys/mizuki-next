@@ -22,4 +22,13 @@ export const toolsData: Tool[] = [
     url: "/tools/video-converter/",
     tags: ["视频", "MP4 / WebM", "本地处理"],
   },
+  {
+    id: "image-converter",
+    name: "图片格式转换",
+    description: "本地转换 PNG、JPEG、WebP 图片，调整质量并下载。",
+    icon: "material-symbols:image",
+    category: "converter",
+    url: "/tools/image-converter/",
+    tags: ["图片", "PNG / JPEG / WebP", "本地处理"],
+  },
 ];

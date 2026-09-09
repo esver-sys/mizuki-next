@@ -18,6 +18,7 @@ const routes = [
   "app/ai-tools/page.tsx",
   "app/tools/page.tsx",
   "app/tools/video-converter/page.tsx",
+  "app/tools/image-converter/page.tsx",
   "app/albums/page.tsx",
   "app/albums/[id]/page.tsx",
   "app/rss/page.tsx",
@@ -56,5 +57,21 @@ test("video converter route and discovery respect the tools feature switch", asy
   );
   for (const document of ["INDEX.md", "docs/routes.md"]) {
     assert.match(await read(document), /\/tools\/video-converter\//);
+  }
+});
+
+test("image converter route and discovery respect the tools feature switch", async () => {
+  const read = (file) => readFile(path.join(root, file), "utf8");
+  const page = await read("app/tools/image-converter/page.tsx");
+  assert.match(page, /if \(!siteConfig.featurePages.tools\) notFound\(\)/);
+  assert.match(page, /canonical: "\/tools\/image-converter\/"/);
+  assert.match(await read("src/data/tools.ts"), /url: "\/tools\/image-converter\/"/);
+  assert.match(await read("src/lib/navigation.ts"), /"\/tools\/image-converter\/": "tools"/);
+  assert.match(
+    await read("app/sitemap.ts"),
+    /siteConfig.featurePages.tools\s*\?\s*\["tools\/image-converter"\]/
+  );
+  for (const document of ["INDEX.md", "docs/routes.md", "README.md"]) {
+    assert.match(await read(document), /\/tools\/image-converter\//);
   }
 });
