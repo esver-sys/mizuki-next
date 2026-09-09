@@ -440,25 +440,30 @@ export function AIToolCard({ tool }: { tool: AITool }) {
 
 export function ToolCard({ tool, index }: { tool: Tool; index: number }) {
   const color = tool.color || "var(--primary)";
+  const external = !tool.url.startsWith("/");
   return (
     <a
       href={tool.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       className="feature-card tool-card group block p-5"
       style={{ animationDelay: `${index * 100}ms` }}
     >
       <div className="mb-3 flex items-start gap-4">
-        <span className="feature-icon" style={{ color, backgroundColor: `${color}20` }}>
+        <span
+          className="feature-icon"
+          style={{ color, backgroundColor: `color-mix(in srgb, ${color} 12%, transparent)` }}
+        >
           <Icon icon={tool.icon} />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <h2>{tool.name}</h2>
-            <ExternalLink
-              size={17}
-              className="shrink-0 text-[var(--primary)] opacity-0 transition-opacity group-hover:opacity-100"
-            />
+            {external ? (
+              <ExternalLink size={17} className="shrink-0 text-[var(--primary)]" />
+            ) : (
+              <ArrowRight size={17} className="shrink-0 text-[var(--primary)]" />
+            )}
           </div>
         </div>
       </div>

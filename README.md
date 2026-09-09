@@ -2,7 +2,7 @@
 
 Mizuki Next 是一个基于 Next.js App Router、React 18 和 TypeScript 的个人博客与内容站点。项目使用服务端 Markdown 管线和 Tailwind CSS；只有需要浏览器 API、状态或事件处理时才使用客户端组件。
 
-项目是 Mizuki 源项目的 Next.js 实现，公开 URL 与页面行为默认保持兼容，并明确不引入 Astro、Svelte 运行时或专属 API。
+项目保持稳定的公开 URL 与页面行为，使用 Next.js App Router 提供完整的内容站点能力。
 
 ## 环境要求
 
@@ -31,18 +31,17 @@ pnpm start
 
 ## 常用命令
 
-| 命令                   | 用途                                                         |
-| ---------------------- | ------------------------------------------------------------ |
-| `pnpm dev`             | 启动 Next.js 开发服务器。                                    |
-| `pnpm build`           | 创建生产构建。                                               |
-| `pnpm start`           | 启动已生成的生产构建。                                       |
-| `pnpm type-check`      | 执行 TypeScript 类型检查，不生成输出文件。                   |
-| `pnpm lint`            | 执行 Next.js ESLint 检查。                                   |
-| `pnpm format`          | 使用 Prettier 格式化项目文件，会修改文件。                   |
-| `pnpm format:check`    | 检查 Prettier 格式，不修改文件。                             |
-| `pnpm test`            | 执行 `tests/*.test.mjs` 中的 Node.js 测试。                  |
-| `pnpm check:migration` | 检查 Astro/Svelte 迁移边界。                                 |
-| `pnpm check`           | 依次执行迁移检查、类型检查、Lint、格式检查、测试和生产构建。 |
+| 命令                | 用途                                                         |
+| ------------------- | ------------------------------------------------------------ |
+| `pnpm dev`          | 启动 Next.js 开发服务器。                                    |
+| `pnpm build`        | 创建生产构建。                                               |
+| `pnpm start`        | 启动已生成的生产构建。                                       |
+| `pnpm type-check`   | 执行 TypeScript 类型检查，不生成输出文件。                   |
+| `pnpm lint`         | 执行 Next.js ESLint 检查。                                   |
+| `pnpm format`       | 使用 Prettier 格式化项目文件，会修改文件。                   |
+| `pnpm format:check` | 检查 Prettier 格式，不修改文件。                             |
+| `pnpm test`         | 执行 `tests/*.test.mjs` 中的 Node.js 测试。                  |
+| `pnpm check`        | 依次执行迁移检查、类型检查、Lint、格式检查、测试和生产构建。 |
 
 `pnpm check` 是交付前的完整验证命令。
 
@@ -65,7 +64,7 @@ tests/               内容、路由、加密和迁移契约测试
 docs/                维护说明与公开路由映射
 ```
 
-维护者入口见 [`INDEX.md`](./INDEX.md)；格式与编辑器规范见 [`FORMATTING.md`](./FORMATTING.md)；提交和分支规范见 [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)；迁移路由契约见 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
+维护者入口见 [`INDEX.md`](./INDEX.md)；格式与编辑器规范见 [`FORMATTING.md`](./FORMATTING.md)；提交和分支规范见 [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)；系统文档见 [`docs/`](./docs/)。
 
 ## 编写文章
 
@@ -145,9 +144,17 @@ Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、M
 | 图片      | `/og/{slug}.png`                                                          | 动态生成文章 Open Graph PNG。         |
 | API       | `/api/allPostMeta.json`、`/api/calendar-data.json`                        | 公开文章元数据和日历数据。            |
 
-完整的源码入口和迁移对照见 [`INDEX.md`](./INDEX.md) 与 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
+完整的源码入口和系统文档见 [`INDEX.md`](./INDEX.md) 与 [`docs/`](./docs/)。
 
 ## 架构约束
+
+### 视频编码转换
+
+`/tools/` 提供视频转换入口，`/tools/video-converter/` 支持输出 MP4（H.264/AAC）和 WebM（VP8/Opus），可选择画质、最高分辨率以及是否保留第一条音轨。分辨率保持比例，不放大视频，并对齐到偶数像素；字幕和额外音轨不保留。两个页面及 sitemap 入口均受 `siteConfig.featurePages.tools` 控制。
+
+视频只在浏览器内处理，不上传服务器。单文件上限为 200 MB，单次转换最长 30 分钟；实际内存消耗可能高于文件体积，移动设备宜使用短视频。输入格式是否可转换取决于 FFmpeg 内置解码器，浏览器不能预览的格式仍可尝试转换。转换失败会显示错误，取消会终止 Worker 并释放引擎内存。
+
+`pnpm dev` 和 `pnpm build` 会运行 `scripts/prepare-video-engine.mjs`，将锁定版本的 `@ffmpeg/core` 单线程引擎复制到被 Git 忽略的 `public/ffmpeg/`。首次转换按需从本站加载约 32 MB 资源，不依赖外部 CDN，也不需要跨源隔离响应头。部署时必须包含构建生成的 `public/ffmpeg/`；直接运行 `next dev` 或 `next build` 会跳过资源准备。FFmpeg core 使用 GPL-2.0-or-later，分发时应保留其许可证并遵守上游授权要求。
 
 - 页面和布局默认使用服务端组件；浏览器状态、事件处理器或浏览器专用依赖放在职责明确的客户端组件中。
 - 文件系统访问、Markdown 解析、Feed 生成和 Node 加密逻辑保留在服务端模块；客户端组件不得导入这些辅助函数。
@@ -162,4 +169,4 @@ Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、M
 pnpm check
 ```
 
-不要手动编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。如果 `pnpm format:check` 报告格式问题，先运行 `pnpm format`，再查看变更是否超出本次任务范围。迁移检查会扫描项目中的 Astro/Svelte 文件、导入/API 使用情况和依赖；生成目录会被忽略。
+不要手动编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。如果 `pnpm format:check` 报告格式问题，先运行 `pnpm format`，再查看变更是否超出本次任务范围。生成目录会被忽略，提交前应运行 `pnpm check` 完成完整验证。

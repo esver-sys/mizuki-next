@@ -17,6 +17,7 @@ const routes = [
   "app/devices/page.tsx",
   "app/ai-tools/page.tsx",
   "app/tools/page.tsx",
+  "app/tools/video-converter/page.tsx",
   "app/albums/page.tsx",
   "app/albums/[id]/page.tsx",
   "app/rss/page.tsx",
@@ -40,4 +41,20 @@ test("target source has no Astro or Svelte runtime dependency", async () => {
   assert.match(migrationScript, /\.astro/);
   assert.match(migrationScript, /\.svelte/);
   assert.doesNotMatch(packageJson, /@astrojs|"astro"/);
+});
+
+test("video converter route and discovery respect the tools feature switch", async () => {
+  const read = (file) => readFile(path.join(root, file), "utf8");
+  const page = await read("app/tools/video-converter/page.tsx");
+  assert.match(page, /if \(!siteConfig.featurePages.tools\) notFound\(\)/);
+  assert.match(page, /canonical: "\/tools\/video-converter\/"/);
+  assert.match(await read("src/data/tools.ts"), /url: "\/tools\/video-converter\/"/);
+  assert.match(await read("src/lib/navigation.ts"), /"\/tools\/video-converter\/": "tools"/);
+  assert.match(
+    await read("app/sitemap.ts"),
+    /siteConfig.featurePages.tools\s*\?\s*\["tools\/video-converter"\]/
+  );
+  for (const document of ["INDEX.md", "docs/routes.md"]) {
+    assert.match(await read(document), /\/tools\/video-converter\//);
+  }
 });

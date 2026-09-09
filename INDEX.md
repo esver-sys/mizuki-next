@@ -4,15 +4,15 @@
 
 ## 文档索引
 
-| 文档                                                                 | 读者                 | 用途                                             |
-| -------------------------------------------------------------------- | -------------------- | ------------------------------------------------ |
-| [`README.md`](./README.md)                                           | 所有开发者与内容作者 | 安装、命令、配置、文章编写、公共路由和排障。     |
-| [`AGENTS.md`](./AGENTS.md)                                           | 维护者与代理         | 项目边界、架构约束、内容规则和交付验证要求。     |
-| [`FORMATTING.md`](./FORMATTING.md)                                   | 所有贡献者           | Prettier、ESLint、EditorConfig 和 VS Code 规范。 |
-| [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)                           | 所有贡献者           | Conventional Commits、分支策略和 Git 工具说明。  |
-| [`docs/migration-route-map.md`](./docs/migration-route-map.md)       | 迁移维护者           | Astro 源项目到 Next.js 的公开路由对照和边界。    |
-| [`docs/fix/defects.md`](./docs/fix/defects.md)                       | 维护者               | 当前代码审查发现的缺陷清单与严重程度。           |
-| [`public/images/albums/README.md`](./public/images/albums/README.md) | 相册内容作者         | 本地相册、外链相册和密码保护相册的数据格式。     |
+| 文档                                                                    | 读者                 | 用途                                             |
+| ----------------------------------------------------------------------- | -------------------- | ------------------------------------------------ |
+| [`README.md`](./README.md)                                              | 所有开发者与内容作者 | 安装、命令、配置、文章编写、公共路由和排障。     |
+| [`AGENTS.md`](./AGENTS.md)                                              | 维护者与代理         | 项目边界、架构约束、内容规则和交付验证要求。     |
+| [`FORMATTING.md`](./FORMATTING.md)                                      | 所有贡献者           | Prettier、ESLint、EditorConfig 和 VS Code 规范。 |
+| [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)                              | 所有贡献者           | Conventional Commits、分支策略和 Git 工具说明。  |
+| 文档结构见 [`docs/`](./docs/)，按架构、路由、内容、安全和开发主题组织。 |
+| [`docs/fix/defects.md`](./docs/fix/defects.md)                          | 维护者               | 当前代码审查发现的缺陷清单与严重程度。           |
+| [`public/images/albums/README.md`](./public/images/albums/README.md)    | 相册内容作者         | 本地相册、外链相册和密码保护相册的数据格式。     |
 
 ## 运行时拓扑
 
@@ -46,21 +46,22 @@ app/layout.tsx
 
 ### 特色页面
 
-| 公共 URL        | 源码入口                                                     | 数据与交互                                                    |
-| --------------- | ------------------------------------------------------------ | ------------------------------------------------------------- |
-| `/anime/`       | [`app/anime/page.tsx`](./app/anime/page.tsx)                 | `src/data/anime.ts` 或站点配置指定的数据源。                  |
-| `/diary/`       | [`app/diary/page.tsx`](./app/diary/page.tsx)                 | 静态日记数据，可选由 `diaryApiUrl` 提供客户端数据。           |
-| `/friends/`     | [`app/friends/page.tsx`](./app/friends/page.tsx)             | `src/data/friends.ts`、标签筛选和 `content/spec/friends.md`。 |
-| `/projects/`    | [`app/projects/page.tsx`](./app/projects/page.tsx)           | `src/data/projects.ts` 和卡片列表。                           |
-| `/skills/`      | [`app/skills/page.tsx`](./app/skills/page.tsx)               | `src/data/skills.ts` 和筛选。                                 |
-| `/timeline/`    | [`app/timeline/page.tsx`](./app/timeline/page.tsx)           | `src/data/timeline.ts` 和时间顺序。                           |
-| `/devices/`     | [`app/devices/page.tsx`](./app/devices/page.tsx)             | `src/data/devices.ts` 和客户端交互。                          |
-| `/ai-tools/`    | [`app/ai-tools/page.tsx`](./app/ai-tools/page.tsx)           | `src/data/ai-tools.ts` 和工具目录。                           |
-| `/tools/`       | [`app/tools/page.tsx`](./app/tools/page.tsx)                 | `src/data/tools.ts` 和自制工具目录。                          |
-| `/albums/`      | [`app/albums/page.tsx`](./app/albums/page.tsx)               | 扫描公开与受保护相册目录，过滤隐藏相册。                      |
-| `/albums/{id}/` | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx) | 相册详情、Fancybox 画廊和服务端密码解锁。                     |
+| 公共 URL                  | 源码入口                                                                     | 数据与交互                                                                      |
+| ------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `/anime/`                 | [`app/anime/page.tsx`](./app/anime/page.tsx)                                 | `src/data/anime.ts` 或站点配置指定的数据源。                                    |
+| `/diary/`                 | [`app/diary/page.tsx`](./app/diary/page.tsx)                                 | 静态日记数据，可选由 `diaryApiUrl` 提供客户端数据。                             |
+| `/friends/`               | [`app/friends/page.tsx`](./app/friends/page.tsx)                             | `src/data/friends.ts`、标签筛选和 `content/spec/friends.md`。                   |
+| `/projects/`              | [`app/projects/page.tsx`](./app/projects/page.tsx)                           | `src/data/projects.ts` 和卡片列表。                                             |
+| `/skills/`                | [`app/skills/page.tsx`](./app/skills/page.tsx)                               | `src/data/skills.ts` 和筛选。                                                   |
+| `/timeline/`              | [`app/timeline/page.tsx`](./app/timeline/page.tsx)                           | `src/data/timeline.ts` 和时间顺序。                                             |
+| `/devices/`               | [`app/devices/page.tsx`](./app/devices/page.tsx)                             | `src/data/devices.ts` 和客户端交互。                                            |
+| `/ai-tools/`              | [`app/ai-tools/page.tsx`](./app/ai-tools/page.tsx)                           | `src/data/ai-tools.ts` 和工具目录。                                             |
+| `/tools/`                 | [`app/tools/page.tsx`](./app/tools/page.tsx)                                 | `src/data/tools.ts` 和自制工具目录。                                            |
+| `/tools/video-converter/` | [`app/tools/video-converter/page.tsx`](./app/tools/video-converter/page.tsx) | `VideoConverter` 客户端组件负责本地 FFmpeg 转换；由 `featurePages.tools` 控制。 |
+| `/albums/`                | [`app/albums/page.tsx`](./app/albums/page.tsx)                               | 扫描公开与受保护相册目录，过滤隐藏相册。                                        |
+| `/albums/{id}/`           | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx)                 | 相册详情、Fancybox 画廊和服务端密码解锁。                                       |
 
-特色页面在页面入口使用 `siteConfig.featurePages` 做访问控制；`src/lib/navigation.ts` 使用同一配置过滤导航；`app/sitemap.ts` 使用同一配置过滤 sitemap。新增、删除或重命名特色路由时，必须同步更新这三处行为及 [`docs/migration-route-map.md`](./docs/migration-route-map.md)。
+特色页面在页面入口使用 `siteConfig.featurePages` 做访问控制；`src/lib/navigation.ts` 使用同一配置过滤导航；`app/sitemap.ts` 使用同一配置过滤 sitemap。新增、删除或重命名特色路由时，必须同步更新这三处行为及 [`docs/routes.md`](./docs/routes.md)。
 
 ### Feed、Metadata 与 API
 
@@ -119,7 +120,5 @@ SQLite（`better-sqlite3`）已作为可选存储引入：服务端模块 `src/l
 ```text
 check:migration -> type-check -> lint -> format:check -> test -> build
 ```
-
-迁移检查由 `scripts/check-migration.mjs` 实现，会忽略 `.git/`、`.next/` 和 `node_modules/`，并检查 `.astro`、`.svelte`、Astro import/API 以及 Astro 依赖。
 
 不要以开发服务器能够打开页面替代生产构建；文章集合、动态参数、Metadata 路由和图片生成路径都可能在构建阶段暴露问题。

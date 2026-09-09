@@ -41,7 +41,7 @@ pnpm check
 ## 路由与内容规则
 
 - 页面必须按 App Router 约定放在 `app/` 下。
-- 新增、删除或映射公开路由时，同步更新 `docs/migration-route-map.md` 和 `INDEX.md`。
+- 新增、删除或映射公开路由时，同步更新 `docs/routes.md` 和 `INDEX.md`。
 - 保持 `src/lib/content.ts` 处理的 slug、alias 和固定链接行为不变。
 - Markdown 文章放在 `content/posts/` 下；加载器递归支持 `.md` 和 `.mdx`，front matter 必须包含非空的 `title` 和 `published`。
 - 草稿不得出现在生产页面、Feed、sitemap 或 OG 图片中。加密文章不得进入首页公开摘要、相关文章或 RSS/Atom Feed。
@@ -65,6 +65,8 @@ pnpm check
 
 ## 编辑与验证
 
+- 视频转换使用浏览器单线程 FFmpeg WebAssembly。`pnpm dev` 和 `pnpm build` 自动准备 `public/ffmpeg/`；该生成目录不纳入 Git，部署必须携带它。不要为此引入全站跨源隔离响应头。
+
 - 不要编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。
 - 修改范围应紧贴用户请求，避免无关的依赖升级和格式化噪音。文档规范以 `README.md`、`INDEX.md`、`FORMATTING.md` 和本文件的职责划分为准。
 - 修改路由契约、内容解析、加密逻辑或迁移边界时，在 `tests/` 下补充或更新针对性测试。
@@ -77,7 +79,7 @@ pnpm check
 - [`INDEX.md`](./INDEX.md) 必须与路由、代码归属、数据流和重要配置文件保持同步。
 - [`FORMATTING.md`](./FORMATTING.md) 规定 Prettier、ESLint、EditorConfig 及 VSCode 的格式化标准。
 - [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md) 规定 Conventional Commits 提交格式、分支策略与 Git Hooks 检核策略。
-- [`docs/migration-route-map.md`](./docs/migration-route-map.md) 必须与 Astro 到 Next.js 的公开路由契约保持同步。
+- [`docs/routes.md`](./docs/routes.md) 必须与当前公开路由契约保持同步。
 - [`public/images/albums/README.md`](./public/images/albums/README.md) 面向相册内容作者，必须与 `src/lib/albums.ts` 支持的字段和过滤行为保持同步。
 - 修改公开路由、内容解析、Feed、Metadata、加密或相册数据格式时，应同步更新对应文档和 `tests/` 下的契约测试。
 - 架构、命令或非显然约束发生变化时，更新本文件。

@@ -23,7 +23,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })[key]
     )
     .filter((path): path is string => Boolean(path));
-  const staticPaths = ["", "archive", "about", "rss", "atom", ...featurePaths];
+  const staticPaths = [
+    "",
+    "archive",
+    "about",
+    "rss",
+    "atom",
+    ...featurePaths,
+    ...(siteConfig.featurePages.tools ? ["tools/video-converter"] : []),
+  ];
   const pages: MetadataRoute.Sitemap = staticPaths.map((route) => ({
     url: new URL(`/${route}${route ? "/" : ""}`, base).toString(),
     changeFrequency: route ? "monthly" : "daily",
