@@ -363,7 +363,7 @@ export function DeviceCard({ device, index }: { device: Device; index: number })
           />
         </div>
         <span className="text-70 mb-3 inline-flex items-center gap-2 rounded-full bg-[var(--btn-regular-bg)] px-3 py-1 text-sm">
-          <Settings2 size={15} />
+          <Settings2 size={15} className="shrink-0" />
           {device.specs}
         </span>
         <p className="feature-description line-clamp-2">{device.description}</p>
