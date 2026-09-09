@@ -189,7 +189,28 @@ a {
   }
 }
 .banner-kb {
-  animation: banner-ken-burns 5s ease-out forwards;
+  animation: banner-ken-burns var(--banner-kb-duration) ease-out forwards;
+  animation-play-state: inherit;
+}
+.banner-kb.banner-crossfade {
+  animation:
+    banner-ken-burns var(--banner-kb-duration) ease-out forwards,
+    banner-crossfade var(--banner-fade-duration) ease-in-out both;
+  animation-play-state: inherit;
+}
+@keyframes banner-crossfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-kb,
+  .banner-kb.banner-crossfade {
+    animation: none;
+  }
 }
 @keyframes loading {
   0% {
