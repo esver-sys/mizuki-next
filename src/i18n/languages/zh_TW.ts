@@ -3,7 +3,6 @@ import type { Translation } from "../translation";
 
 export const zh_TW: Translation = {
   [Key.home]: "首頁",
-  [Key.about]: "關於我們",
   [Key.archive]: "歸檔",
   [Key.search]: "搜尋",
   [Key.searchPlaceholder]: "搜尋文章...",
@@ -13,7 +12,6 @@ export const zh_TW: Translation = {
   // 導航欄標題
   [Key.navLinks]: "連結",
   [Key.navMy]: "我的",
-  [Key.navAbout]: "關於",
   [Key.navOthers]: "其他",
   [Key.displaySettings]: "顯示設定",
 
@@ -29,11 +27,11 @@ export const zh_TW: Translation = {
   [Key.announcementClose]: "關閉",
 
   [Key.comments]: "評論",
-  [Key.friends]: "友鏈",
+  [Key.friends]: "收藏的網站",
   [Key.friendsSubtitle]: "發現更多優秀網站",
-  [Key.friendsSearchPlaceholder]: "搜索友鏈名稱或描述...",
+  [Key.friendsSearchPlaceholder]: "搜索網站名稱或描述...",
   [Key.friendsFilterAll]: "全部",
-  [Key.friendsNoResults]: "未找到匹配的友鏈",
+  [Key.friendsNoResults]: "未找到匹配的網站",
   [Key.friendsVisit]: "訪問",
   [Key.friendsCopyLink]: "複製鏈接",
   [Key.friendsCopySuccess]: "已複製",

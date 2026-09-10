@@ -3,7 +3,6 @@ import type { Translation } from "../translation";
 
 export const en: Translation = {
   [Key.home]: "Home",
-  [Key.about]: "About",
   [Key.archive]: "Archive",
   [Key.search]: "Search",
   [Key.searchPlaceholder]: "Search posts...",
@@ -13,7 +12,6 @@ export const en: Translation = {
   // Navigation bar titles
   [Key.navLinks]: "Links",
   [Key.navMy]: "My",
-  [Key.navAbout]: "About",
   [Key.navOthers]: "Others",
   [Key.displaySettings]: "Display Settings",
 
@@ -29,11 +27,11 @@ export const en: Translation = {
   [Key.announcementClose]: "Close",
 
   [Key.comments]: "Comments",
-  [Key.friends]: "Friends",
+  [Key.friends]: "Bookmarks",
   [Key.friendsSubtitle]: "Discover more great websites",
-  [Key.friendsSearchPlaceholder]: "Search friend's name or description...",
+  [Key.friendsSearchPlaceholder]: "Search site name or description...",
   [Key.friendsFilterAll]: "All",
-  [Key.friendsNoResults]: "No matching friends found",
+  [Key.friendsNoResults]: "No matching sites found",
   [Key.friendsVisit]: "Visit",
   [Key.friendsCopyLink]: "Copy Link",
   [Key.friendsCopySuccess]: "Copied",

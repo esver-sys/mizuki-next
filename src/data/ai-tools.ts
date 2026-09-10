@@ -25,8 +25,8 @@ export interface AITool {
 // Replace the examples below with your own AI tools
 export const aiToolsData: AITool[] = [
   {
-    id: "example-chat",
-    name: "Example Chat AI",
+    id: "codex",
+    name: "Codex",
     description: {
       en: "A conversational AI assistant for writing and reasoning.",
       zh_CN: "用于写作与推理的对话式 AI 助手。",
@@ -43,8 +43,8 @@ export const aiToolsData: AITool[] = [
     color: "#C97758",
   },
   {
-    id: "example-coding",
-    name: "Example Coding AI",
+    id: "claude-code",
+    name: "Claude Code",
     description: {
       en: "An AI-powered code completion and review tool.",
       zh_CN: "AI 驱动的代码补全与 review 工具。",
@@ -61,8 +61,8 @@ export const aiToolsData: AITool[] = [
     color: "#10A37F",
   },
   {
-    id: "example-image",
-    name: "Example Image AI",
+    id: "cursor",
+    name: "Cursor",
     description: {
       en: "An AI image generation tool for creating illustrations.",
       zh_CN: "用于生成插图的 AI 图像工具。",

@@ -80,8 +80,8 @@ function Profile() {
   return (
     <div className="card-base onload-animation p-3">
       <Link
-        aria-label="Go to About Page"
-        href="/about/"
+        aria-label="Back to Home"
+        href="/"
         className="group relative mx-auto mt-1 mb-3 block max-w-48 overflow-hidden rounded-xl active:scale-95 lg:mx-0 lg:mt-0 lg:max-w-none"
       >
         <div className="absolute z-10 flex h-full w-full items-center justify-center transition group-hover:bg-black/30">

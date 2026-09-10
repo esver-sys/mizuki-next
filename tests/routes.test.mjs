@@ -6,7 +6,6 @@ import test from "node:test";
 const root = process.cwd();
 const routes = [
   "app/page.tsx",
-  "app/about/page.tsx",
   "app/archive/page.tsx",
   "app/anime/page.tsx",
   "app/diary/page.tsx",

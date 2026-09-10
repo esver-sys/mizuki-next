@@ -19,7 +19,7 @@ export const devicesData: DeviceCategory = {
       name: "OnePlus 13",
       image: "/images/device/oneplus13.png",
       specs: "黑曜秘境 / 12G + 256GB",
-      description: "旗舰性能，哈苏影像，80W 超级闪充。",
+      description: "旗舰性能，哈苏影像，100W 超级闪充。",
       link: "https://www.oneplus.com/cn/13",
     },
   ],
