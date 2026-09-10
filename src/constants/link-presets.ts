@@ -9,11 +9,6 @@ export const LinkPresets: Record<LinkPreset, NavBarLink> = {
     url: "/",
     icon: "material-symbols:home",
   },
-  [LinkPreset.About]: {
-    name: i18n(I18nKey.about),
-    url: "/about/",
-    icon: "material-symbols:person",
-  },
   [LinkPreset.Archive]: {
     name: i18n(I18nKey.archive),
     url: "/archive/",
@@ -22,7 +17,7 @@ export const LinkPresets: Record<LinkPreset, NavBarLink> = {
   [LinkPreset.Friends]: {
     name: i18n(I18nKey.friends),
     url: "/friends/",
-    icon: "material-symbols:group",
+    icon: "material-symbols:bookmarks",
   },
   [LinkPreset.Anime]: {
     name: i18n(I18nKey.anime),

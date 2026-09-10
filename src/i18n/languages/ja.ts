@@ -3,7 +3,6 @@ import type { Translation } from "../translation";
 
 export const ja: Translation = {
   [Key.home]: "ホーム",
-  [Key.about]: "このブログについて",
   [Key.archive]: "アーカイブ",
   [Key.search]: "検索",
   [Key.searchPlaceholder]: "投稿を検索...",
@@ -13,7 +12,6 @@ export const ja: Translation = {
   // ナビゲーションバータイトル
   [Key.navLinks]: "リンク",
   [Key.navMy]: "私の",
-  [Key.navAbout]: "情報",
   [Key.navOthers]: "その他",
   [Key.displaySettings]: "表示設定",
 
@@ -29,11 +27,11 @@ export const ja: Translation = {
   [Key.announcementClose]: "閉じる",
 
   [Key.comments]: "コメント",
-  [Key.friends]: "友達",
+  [Key.friends]: "ブックマーク",
   [Key.friendsSubtitle]: "もっと素敵なウェブサイトを見つける",
-  [Key.friendsSearchPlaceholder]: "友達の名前または説明を検索...",
+  [Key.friendsSearchPlaceholder]: "サイト名または説明を検索...",
   [Key.friendsFilterAll]: "すべて",
-  [Key.friendsNoResults]: "一致する友達が見つかりません",
+  [Key.friendsNoResults]: "一致するサイトが見つかりません",
   [Key.friendsVisit]: "訪問",
   [Key.friendsCopyLink]: "リンク",
   [Key.friendsCopySuccess]: "コピーしました",

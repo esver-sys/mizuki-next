@@ -118,7 +118,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
         <Link
           href={post.url}
           aria-label={post.data.title}
-          className="btn-regular absolute top-3 right-3 bottom-3 hidden w-13 items-center justify-center rounded-xl md:flex"
+          className="btn-regular absolute top-3 right-3 bottom-3 flex! w-13 items-center justify-center rounded-xl"
         >
           <ChevronRight className="text-[var(--primary)]" size={34} />
         </Link>
@@ -144,7 +144,7 @@ export function PostMeta({ post, compact = false }: { post: PostSummary; compact
           className="inline-flex items-center gap-1.5 hover:text-[var(--primary)]"
         >
           <Folder size={16} className="text-[var(--primary)]" />
-          {post.data.category}
+          <span className="text-sm">{post.data.category}</span>
         </Link>
       )}
       <span className="inline-flex items-center gap-1.5">

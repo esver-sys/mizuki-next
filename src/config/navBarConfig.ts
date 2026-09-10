@@ -17,8 +17,7 @@ import { LinkPreset } from "../types/config";
  *   可用的预设值：
  *     LinkPreset.Home       → 首页
  *     LinkPreset.Archive    → 归档
- *     LinkPreset.About      → 关于
- *     LinkPreset.Friends    → 友链
+ *     LinkPreset.Friends    → 收藏的网站
  *     LinkPreset.Anime      → 番剧
  *     LinkPreset.Diary      → 日记
  *     LinkPreset.Albums     → 相册
@@ -49,7 +48,7 @@ import { LinkPreset } from "../types/config";
  * LinkPreset 枚举或自定义链接对象，可以自由混合使用。
  *
  * 【单级菜单】（无 children，直接作为导航项显示）
- *   LinkPreset.About
+ *   LinkPreset.Archive
  *
  * 【一级下拉菜单】（一个父级 + 多个子项）
  *   {
@@ -137,15 +136,13 @@ export const navBarConfig: NavBarConfig = {
       name: i18n(I18nKey.navMy),
       url: "/content/",
       icon: "material-symbols:person",
-      children: [LinkPreset.Anime, LinkPreset.Diary, LinkPreset.Albums, LinkPreset.Devices],
-    },
-
-    // 一级下拉菜单：关于相关
-    {
-      name: i18n(I18nKey.navAbout),
-      url: "/content/",
-      icon: "material-symbols:info",
-      children: [LinkPreset.About, LinkPreset.Friends],
+      children: [
+        LinkPreset.Anime,
+        LinkPreset.Diary,
+        LinkPreset.Albums,
+        LinkPreset.Devices,
+        LinkPreset.Friends,
+      ],
     },
 
     // 一级下拉菜单：其他页面

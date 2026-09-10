@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Grid2X2, List, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
 import I18nKey from "@/i18n/i18nKey";
@@ -19,6 +19,8 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
   const root = useRef<HTMLDivElement>(null);
   const searchBtnRef = useRef<HTMLButtonElement>(null);
   const searchPanelRef = useRef<HTMLDivElement>(null);
+  const settingsBtnRef = useRef<HTMLButtonElement>(null);
+  const settingsPanelRef = useRef<HTMLDivElement>(null);
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   const [expandedMobileMenus, setExpandedMobileMenus] = useState<Record<string, boolean>>({});
@@ -68,6 +70,36 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [search]);
+
+  useEffect(() => {
+    if (!settings) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (
+        settingsPanelRef.current &&
+        !settingsPanelRef.current.contains(target) &&
+        settingsBtnRef.current &&
+        !settingsBtnRef.current.contains(target)
+      ) {
+        setSettings(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSettings(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [settings]);
   useEffect(() => {
     const stored = localStorage.getItem("theme");
     const nextDark =
@@ -196,6 +228,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
             (fullscreenWallpaperConfig.enable && fullscreenWallpaperConfig.switchable !== false) ||
             (siteConfig.postListLayout.enable && siteConfig.postListLayout.allowSwitch)) && (
             <button
+              ref={settingsBtnRef}
               className="btn-plain scale-animation h-11 w-11 rounded-lg"
               aria-label={i18n(I18nKey.displaySettings)}
               onClick={() => {
@@ -263,7 +296,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
             </div>
           </div>
         )}
-        {settings && <SettingsPanel onClose={() => setSettings(false)} />}
+        {settings && <SettingsPanel ref={settingsPanelRef} onClose={() => setSettings(false)} />}
         {menu && (
           <div
             id="nav-menu-panel"
@@ -347,7 +380,10 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
   );
 }
 
-function SettingsPanel({ onClose }: { onClose: () => void }) {
+const SettingsPanel = forwardRef<HTMLDivElement, { onClose: () => void }>(function SettingsPanel(
+  { onClose },
+  ref
+) {
   const [hue, setHue] = useState(siteConfig.themeColor.hue);
   const [mode, setMode] = useState(siteConfig.wallpaperMode.defaultMode);
   const [layout, setLayout] = useState(siteConfig.postListLayout.defaultMode);
@@ -396,6 +432,7 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
   }, [applyLayout, applyMode]);
   return (
     <div
+      ref={ref}
       id="display-setting"
       className="float-panel absolute top-[4.75rem] right-4 z-50 w-[min(22rem,calc(100vw-2rem))] p-5"
     >
@@ -474,4 +511,4 @@ function SettingsPanel({ onClose }: { onClose: () => void }) {
       )}
     </div>
   );
-}
+});
