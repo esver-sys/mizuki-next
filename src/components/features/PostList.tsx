@@ -70,7 +70,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
       >
         <Link
           href={post.url}
-          className="group text-90 mb-3 block w-full text-3xl font-bold transition before:absolute before:top-[2.2rem] before:left-[1.125rem] before:hidden before:h-5 before:w-1 before:rounded-md before:bg-[var(--primary)] hover:text-[var(--primary)] md:before:block"
+          className="group text-90 mb-3 block w-full text-3xl font-bold [overflow-wrap:anywhere] transition before:absolute before:top-[2.2rem] before:left-[1.125rem] before:hidden before:h-5 before:w-1 before:rounded-md before:bg-[var(--primary)] hover:text-[var(--primary)] md:before:block"
         >
           {post.data.pinned && (
             <Pin
@@ -84,7 +84,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
           <ChevronRight className="ml-1 inline text-[var(--primary)] opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100" />
         </Link>
         <PostMeta post={post} compact />
-        <p className="description text-75 mb-3.5 pr-4">
+        <p className="description text-75 mb-3.5 pr-4 [overflow-wrap:anywhere]">
           {hidden ? "This content is password protected." : post.data.description || excerpt(post)}
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -103,7 +103,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
         <Link
           href={post.url}
           aria-label={post.data.title}
-          className="group relative mx-4 mt-4 -mb-2 max-h-[20vh] overflow-hidden rounded-xl active:scale-95 md:absolute md:top-3 md:right-3 md:bottom-3 md:mx-0 md:mt-0 md:mb-0 md:max-h-none md:w-[28%]"
+          className="group relative mx-4 mt-4 -mb-2 h-[20vh] max-h-[20vh] overflow-hidden rounded-xl active:scale-95 md:absolute md:top-3 md:right-3 md:bottom-3 md:mx-0 md:mt-0 md:mb-0 md:h-auto md:max-h-none md:w-[28%]"
         >
           <span className="pointer-events-none absolute z-10 h-full w-full transition group-hover:bg-black/30" />
           <SiteImage
@@ -118,7 +118,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
         <Link
           href={post.url}
           aria-label={post.data.title}
-          className="btn-regular absolute top-3 right-3 bottom-3 flex! w-13 items-center justify-center rounded-xl"
+          className="btn-regular absolute top-3 right-3 bottom-3 hidden w-13 items-center justify-center rounded-xl md:flex!"
         >
           <ChevronRight className="text-[var(--primary)]" size={34} />
         </Link>
@@ -160,7 +160,10 @@ export function Pagination({ current, pages }: { current: number; pages: number 
   if (pages <= 1) return null;
   const href = (page: number) => (page === 1 ? "/" : `/${page}/`);
   return (
-    <nav className="mx-auto mt-6 flex items-center justify-center gap-2" aria-label="Pagination">
+    <nav
+      className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-2"
+      aria-label="Pagination"
+    >
       {current > 1 && (
         <Link
           href={href(current - 1)}

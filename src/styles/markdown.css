@@ -24,6 +24,7 @@
     @apply relative bg-none font-medium text-(--primary) underline decoration-(--link-underline) decoration-dashed decoration-1 underline-offset-4;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+    overflow-wrap: anywhere;
 
     &:hover,
     &:active {
@@ -70,6 +71,12 @@
         display: none;
       }
     }
+  }
+
+  /* 行内代码换行（排除代码块内） */
+  :not(pre) > code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   /* --- 标题间距 --- */
