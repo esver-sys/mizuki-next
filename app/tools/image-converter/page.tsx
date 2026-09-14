@@ -8,7 +8,7 @@ import { FeaturePageShell } from "@/components/features/FeatureCards";
 import { ImageConverter } from "@/components/features/ImageConverter";
 export const metadata: Metadata = {
   title: "图片格式转换",
-  description: "本地转换 PNG、JPEG、WebP 图片。",
+  description: "本地批量转换图片格式、调整尺寸、应用滤镜，支持 PNG、JPEG、WebP、AVIF、BMP、ICO。",
   alternates: { canonical: "/tools/image-converter/" },
 };
 export default function Page() {

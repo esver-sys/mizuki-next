@@ -173,6 +173,6 @@ pnpm check
 
 ### 图片转换
 
-`/tools/image-converter/` 支持单张 PNG、JPEG、WebP、GIF 输入，输出 PNG、JPEG 或 WebP。文件完全在浏览器本地处理，不上传，也不加载额外转换引擎。支持点击选择、拖放、质量调节和下载；保留原始尺寸。文件须非空且不超过 30 MB，最多 4000 万像素，单边不超过 16384 像素。浏览器仍可能因设备资源或格式支持限制而转换失败，页面会显示错误。
+`/tools/image-converter/` 支持单张 PNG、JPEG、WebP、GIF 输入，输出 PNG、JPEG、WebP 或 ICO；AVIF、BMP 输出根据浏览器 Canvas 支持情况启用。文件完全在浏览器本地处理，不上传，也不加载额外转换引擎。支持点击选择、拖放、质量调节和下载；保留原始尺寸。文件须非空且不超过 30 MB，最多 4000 万像素，单边不超过 16384 像素。浏览器仍可能因设备资源或格式支持限制而转换失败，页面会显示错误。
 
-PNG 无损输出，不使用质量参数；JPEG 将透明区域填充为白色；动画仅输出静态画面，原始 EXIF 等元数据不保留。输出文件不保证更小。页面、导航和 sitemap 入口均受 `siteConfig.featurePages.tools` 控制。图片与视频工具均使用 Tailwind 类名和站点颜色变量。
+PNG 和 ICO 无损输出，不使用质量参数；JPEG 将透明区域填充为白色；ICO 输出包含常用 favicon 尺寸；动画仅输出静态画面，原始 EXIF 等元数据不保留。输出文件不保证更小。页面、导航和 sitemap 入口均受 `siteConfig.featurePages.tools` 控制。图片与视频工具均使用 Tailwind 类名和站点颜色变量。

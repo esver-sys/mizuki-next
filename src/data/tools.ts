@@ -25,10 +25,10 @@ export const toolsData: Tool[] = [
   {
     id: "image-converter",
     name: "图片格式转换",
-    description: "本地转换 PNG、JPEG、WebP 图片，调整质量并下载。",
+    description: "本地批量转换图片格式、调整尺寸、应用滤镜，支持 PNG、JPEG、WebP、AVIF、BMP、ICO。",
     icon: "material-symbols:image",
     category: "converter",
     url: "/tools/image-converter/",
-    tags: ["图片", "PNG / JPEG / WebP", "本地处理"],
+    tags: ["图片", "批量转换", "尺寸调整", "滤镜", "本地处理"],
   },
 ];
