@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Clock3,
   ExternalLink,
-  Github,
   LockKeyhole,
   MapPin,
   Settings2,
@@ -109,7 +108,7 @@ export function ProjectCard({ project }: { project: Project }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Github size={16} />
+                <Icon icon="fa7-brands:github" className="size-4" />
                 {!project.visitUrl && i18n(I18nKey.projectsGitHub)}
               </a>
             )}

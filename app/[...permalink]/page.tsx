@@ -22,19 +22,25 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { permalink: string[] };
+  params: Promise<{ permalink: string[] }>;
 }): Promise<Metadata> {
-  if (params.permalink.length === 1 && /^\d+$/.test(params.permalink[0]))
+  const { permalink } = await params;
+  if (permalink.length === 1 && /^\d+$/.test(permalink[0]))
     return {
-      title: `Page ${params.permalink[0]}`,
-      alternates: { canonical: `/${params.permalink[0]}/` },
+      title: `Page ${permalink[0]}`,
+      alternates: { canonical: `/${permalink[0]}/` },
     };
-  const post = await getPostByRoute(params.permalink);
+  const post = await getPostByRoute(permalink);
   return post ? postMetadata(post) : {};
 }
 
-export default async function RootDynamicPage({ params }: { params: { permalink: string[] } }) {
-  const numeric = params.permalink.length === 1 ? Number(params.permalink[0]) : Number.NaN;
+export default async function RootDynamicPage({
+  params,
+}: {
+  params: Promise<{ permalink: string[] }>;
+}) {
+  const { permalink } = await params;
+  const numeric = permalink.length === 1 ? Number(permalink[0]) : Number.NaN;
   if (Number.isInteger(numeric) && numeric > 1) {
     const posts = await getAllPosts(),
       pages = Math.ceil(posts.length / PAGE_SIZE);
@@ -50,7 +56,7 @@ export default async function RootDynamicPage({ params }: { params: { permalink:
       </MainGrid>
     );
   }
-  const post = await getPostByRoute(params.permalink);
+  const post = await getPostByRoute(permalink);
   if (!post || (!post.data.permalink && post.url.startsWith("/posts/"))) notFound();
   const rendered = post.data.encrypted ? undefined : await renderMarkdown(post.body, post);
   return (

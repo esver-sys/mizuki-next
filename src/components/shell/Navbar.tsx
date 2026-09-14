@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Ref } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Grid2X2, List, Menu, Moon, Palette, Search, Sun, X } from "lucide-react";
 import I18nKey from "@/i18n/i18nKey";
@@ -380,10 +381,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
   );
 }
 
-const SettingsPanel = forwardRef<HTMLDivElement, { onClose: () => void }>(function SettingsPanel(
-  { onClose },
-  ref
-) {
+function SettingsPanel({ onClose, ref }: { onClose: () => void; ref: Ref<HTMLDivElement> }) {
   const [hue, setHue] = useState(siteConfig.themeColor.hue);
   const [mode, setMode] = useState(siteConfig.wallpaperMode.defaultMode);
   const [layout, setLayout] = useState(siteConfig.postListLayout.defaultMode);
@@ -511,4 +509,4 @@ const SettingsPanel = forwardRef<HTMLDivElement, { onClose: () => void }>(functi
       )}
     </div>
   );
-});
+}

@@ -5,9 +5,7 @@ const nextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
   poweredByHeader: false,
-  experimental: {
-    serverComponentsExternalPackages: ["better-sqlite3"],
-  },
+  serverExternalPackages: ["better-sqlite3"],
   images: {
     formats:
       imageOptimization.formats === "avif"
