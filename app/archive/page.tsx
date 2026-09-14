@@ -13,16 +13,21 @@ export const metadata: Metadata = {
 export default async function ArchivePage({
   searchParams,
 }: {
-  searchParams: { tag?: string | string[]; category?: string | string[]; uncategorized?: string };
+  searchParams: Promise<{
+    tag?: string | string[];
+    category?: string | string[];
+    uncategorized?: string;
+  }>;
 }) {
-  const selectedTags = array(searchParams.tag),
-    selectedCategories = array(searchParams.category);
+  const resolvedSearchParams = await searchParams;
+  const selectedTags = array(resolvedSearchParams.tag),
+    selectedCategories = array(resolvedSearchParams.category);
   const posts = (await getAllPosts())
     .filter(
       (post) =>
         (!selectedTags.length || post.data.tags.some((tag) => selectedTags.includes(tag))) &&
         (!selectedCategories.length || selectedCategories.includes(post.data.category)) &&
-        (!searchParams.uncategorized || !post.data.category)
+        (!resolvedSearchParams.uncategorized || !post.data.category)
     )
     .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
   const groups = posts.reduce<Record<string, typeof posts>>((result, post) => {

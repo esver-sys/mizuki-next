@@ -22,8 +22,9 @@ function wrapText(value: string, maxCharacters: number) {
   return lines.length ? lines : [""];
 }
 
-export async function GET(_: Request, { params }: { params: { slug: string[] } }) {
-  const segments = [...params.slug];
+export async function GET(_: Request, { params }: { params: Promise<{ slug: string[] }> }) {
+  const { slug } = await params;
+  const segments = [...slug];
   segments[segments.length - 1] = segments[segments.length - 1].replace(/\.png$/, "");
   const post = await getPostByRoute(segments);
   if (!post || post.data.draft) return new Response("Not found", { status: 404 });

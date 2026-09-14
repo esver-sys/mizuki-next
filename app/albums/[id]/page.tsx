@@ -10,8 +10,13 @@ import { getAlbum, getAlbums } from "@/lib/albums";
 export async function generateStaticParams() {
   return (await getAlbums()).map((album) => ({ id: album.id }));
 }
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const album = await getAlbum(params.id);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const album = await getAlbum(id);
   return album
     ? {
         title: album.title,
@@ -22,9 +27,10 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
     : {};
 }
 
-export default async function AlbumPage({ params }: { params: { id: string } }) {
+export default async function AlbumPage({ params }: { params: Promise<{ id: string }> }) {
   if (!siteConfig.featurePages.albums) notFound();
-  const album = await getAlbum(params.id);
+  const { id } = await params;
+  const album = await getAlbum(id);
   if (!album) notFound();
   const gallery = (
     <div className="gallery-masonry">

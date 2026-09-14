@@ -15,12 +15,16 @@ const contentTypes: Record<string, string> = {
   ".webp": "image/webp",
 };
 
-export async function GET(request: Request, { params }: { params: { id: string; index: string } }) {
-  const index = Number(params.index);
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ id: string; index: string }> }
+) {
+  const { id, index: indexParam } = await params;
+  const index = Number(indexParam);
   if (!Number.isSafeInteger(index) || index < 0) return new Response("Not found", { status: 404 });
-  if (!verifyAlbumMediaToken(new URL(request.url).searchParams.get("token"), params.id, index))
+  if (!verifyAlbumMediaToken(new URL(request.url).searchParams.get("token"), id, index))
     return new Response("Not found", { status: 404 });
-  const photo = await getProtectedAlbumPhoto(params.id, index);
+  const photo = await getProtectedAlbumPhoto(id, index);
   if (!photo) return new Response("Not found", { status: 404 });
   if (/^https?:\/\//.test(photo.src)) {
     const upstream = await fetch(photo.src, {
@@ -37,7 +41,7 @@ export async function GET(request: Request, { params }: { params: { id: string; 
   }
   const file = path.basename(photo.src);
   try {
-    const body = await readFile(privateAlbumPath(params.id, file));
+    const body = await readFile(privateAlbumPath(id, file));
     return new Response(body, {
       headers: {
         "Cache-Control": "private, no-store",

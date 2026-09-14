@@ -154,7 +154,7 @@ Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、M
 
 视频只在浏览器内处理，不上传服务器。单文件上限为 200 MB，单次转换最长 30 分钟；实际内存消耗可能高于文件体积，移动设备宜使用短视频。输入格式是否可转换取决于 FFmpeg 内置解码器，浏览器不能预览的格式仍可尝试转换。转换失败会显示错误，取消会终止 Worker 并释放引擎内存。
 
-`pnpm dev` 和 `pnpm build` 会运行 `scripts/prepare-video-engine.mjs`，将锁定版本的 `@ffmpeg/core` 单线程引擎复制到被 Git 忽略的 `public/ffmpeg/`。首次转换按需从本站加载约 32 MB 资源，不依赖外部 CDN，也不需要跨源隔离响应头。部署时必须包含构建生成的 `public/ffmpeg/`；直接运行 `next dev` 或 `next build` 会跳过资源准备。FFmpeg core 使用 GPL-2.0-or-later，分发时应保留其许可证并遵守上游授权要求。
+`pnpm dev`、`pnpm build` 和 `pnpm start` 统一通过 `scripts/next.mjs` 运行。脚本会准备锁定版本的 `@ffmpeg/core` 单线程引擎，将文件复制到被 Git 忽略的 `public/ffmpeg/`；开发模式默认启用 Turbopack，服务端口通过 `PORT` 环境变量设置（默认 `5321`）。首次转换按需从本站加载约 32 MB 资源，不依赖外部 CDN，也不需要跨源隔离响应头。部署时必须包含构建生成的 `public/ffmpeg/`；直接运行 `next dev` 或 `next build` 会跳过资源准备。FFmpeg core 使用 GPL-2.0-or-later，分发时应保留其许可证并遵守上游授权要求。
 
 - 页面和布局默认使用服务端组件；浏览器状态、事件处理器或浏览器专用依赖放在职责明确的客户端组件中。
 - 文件系统访问、Markdown 解析、Feed 生成和 Node 加密逻辑保留在服务端模块；客户端组件不得导入这些辅助函数。

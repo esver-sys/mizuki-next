@@ -15,14 +15,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string[] };
+  params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
-  const post = await getPostByRoute(params.slug);
+  const { slug } = await params;
+  const post = await getPostByRoute(slug);
   return post ? postMetadata(post) : {};
 }
 
-export default async function PostPage({ params }: { params: { slug: string[] } }) {
-  const post = await getPostByRoute(params.slug);
+export default async function PostPage({ params }: { params: Promise<{ slug: string[] }> }) {
+  const { slug } = await params;
+  const post = await getPostByRoute(slug);
   if (!post) notFound();
   const rendered = post.data.encrypted ? undefined : await renderMarkdown(post.body, post);
   return (

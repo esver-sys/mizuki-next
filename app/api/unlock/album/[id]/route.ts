@@ -4,7 +4,8 @@ import { signedAlbumMediaUrl } from "@/lib/protected-media";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(request: Request, { params }: { params: { id: string } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   let password = "";
   try {
     const body = (await request.json()) as { password?: unknown };
@@ -12,7 +13,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
   } catch {
     return new Response("Invalid request", { status: 400 });
   }
-  const album = await getProtectedAlbum(params.id);
+  const album = await getProtectedAlbum(id);
   if (!album?.passwordHash) return new Response("Not found", { status: 404 });
   if (!(await verifyPassword(password, album.passwordHash)))
     return new Response("Incorrect password", {

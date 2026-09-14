@@ -3,7 +3,8 @@ import { verifyPassword } from "@/lib/passwords";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(request: Request, { params }: { params: { slug: string[] } }) {
+export async function POST(request: Request, { params }: { params: Promise<{ slug: string[] }> }) {
+  const { slug } = await params;
   let password = "";
   try {
     const body = (await request.json()) as { password?: unknown };
@@ -11,7 +12,7 @@ export async function POST(request: Request, { params }: { params: { slug: strin
   } catch {
     return new Response("Invalid request", { status: 400 });
   }
-  const post = await getPostByRoute(params.slug);
+  const post = await getPostByRoute(slug);
   if (!post || !post.data.encrypted || !post.data.passwordHash)
     return new Response("Not found", { status: 404 });
   if (!(await verifyPassword(password, post.data.passwordHash)))
