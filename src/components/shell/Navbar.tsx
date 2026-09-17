@@ -22,6 +22,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
   const searchPanelRef = useRef<HTMLDivElement>(null);
   const settingsBtnRef = useRef<HTMLButtonElement>(null);
   const settingsPanelRef = useRef<HTMLDivElement>(null);
+  const themeTimer = useRef<number | undefined>(undefined);
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   const [expandedMobileMenus, setExpandedMobileMenus] = useState<Record<string, boolean>>({});
@@ -42,6 +43,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
       setExpandedMobileMenus({});
     }
   }, [menu]);
+  useEffect(() => () => window.clearTimeout(themeTimer.current), []);
   useEffect(() => {
     if (!search) return;
 
@@ -132,7 +134,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
       document.documentElement.classList.toggle("dark", value);
       localStorage.setItem("theme", value ? "dark" : "light");
       setDark(value);
-      window.setTimeout(
+      themeTimer.current = window.setTimeout(
         () => document.documentElement.classList.remove("is-theme-transitioning"),
         350
       );

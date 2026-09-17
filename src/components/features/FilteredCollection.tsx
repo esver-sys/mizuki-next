@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, type ReactNode, useMemo, useState } from "react";
+import { Children, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, Copy, Search } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
 import type { FilterTab } from "@/components/ui/FilterTabs";
@@ -91,6 +91,19 @@ export function FilteredCollection({
   );
 }
 
+function useCopiedFlag() {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = async (value: string) => {
+    await navigator.clipboard.writeText(value);
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1800);
+  };
+  return { copied, copy };
+}
+
 export function CopyLinkButton({
   url,
   label,
@@ -100,17 +113,12 @@ export function CopyLinkButton({
   label: string;
   successLabel: string;
 }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(url);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
+  const { copied, copy } = useCopiedFlag();
   return (
     <button
       type="button"
       className="btn-regular flex h-10 w-10 items-center justify-center rounded-lg"
-      onClick={copy}
+      onClick={() => void copy(url)}
       title={copied ? successLabel : label}
       aria-label={copied ? successLabel : label}
     >
@@ -128,17 +136,12 @@ export function CopyTextButton({
   label: string;
   successLabel: string;
 }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    await navigator.clipboard.writeText(url);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
+  const { copied, copy } = useCopiedFlag();
   return (
     <button
       type="button"
       className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-85"
-      onClick={copy}
+      onClick={() => void copy(url)}
     >
       {copied ? successLabel : label}
     </button>

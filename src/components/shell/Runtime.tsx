@@ -8,6 +8,7 @@ import { expressiveCodeConfig, sakuraConfig, siteConfig } from "@/config";
 import type { MarkdownHeading } from "@/lib/content-types";
 import { filterTocHeadings, tocBadge } from "@/lib/toc";
 import { FloatingMusic } from "./MusicPlayer";
+import { useUnlockedHeadings } from "./useUnlockedHeadings";
 
 export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
   const pathname = usePathname();
@@ -15,14 +16,7 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
     [toc, setToc] = useState(false),
     [activeHeadings, setActiveHeadings] = useState(headings);
   useEffect(() => setActiveHeadings(headings), [headings]);
-  useEffect(() => {
-    const update = (event: Event) => {
-      const next = (event as CustomEvent<unknown>).detail;
-      if (Array.isArray(next)) setActiveHeadings(next as MarkdownHeading[]);
-    };
-    addEventListener("post:unlocked", update);
-    return () => removeEventListener("post:unlocked", update);
-  }, []);
+  useUnlockedHeadings(setActiveHeadings);
   useEffect(() => {
     const listener = () => setTop(scrollY > 400);
     listener();
@@ -56,6 +50,12 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
       attributes: true,
       attributeFilter: ["class"],
     });
+    // 本 effect 注入的所有 DOM 增强都记录在 enhanced 中，cleanup 时统一移除
+    const enhanced: { parent: Element; node: Node }[] = [];
+    const inject = (parent: Element | null, node: Node) => {
+      parent?.append(node);
+      if (parent) enhanced.push({ parent, node });
+    };
     for (const block of document.querySelectorAll<HTMLElement>("pre code")) {
       if (block.parentElement?.querySelector(".code-copy")) continue;
       const button = document.createElement("button");
@@ -69,7 +69,7 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
           button.textContent = "Copy";
         }, 1200);
       });
-      block.parentElement?.append(button);
+      inject(block.parentElement, button);
     }
     if (expressiveCodeConfig.collapsible.enable) {
       for (const wrapper of document.querySelectorAll<HTMLElement>(
@@ -88,17 +88,17 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
             collapsed ? "Expand code block" : "Collapse code block"
           );
         });
-        wrapper.querySelector(".frame")?.append(button);
+        inject(wrapper.querySelector(".frame"), button);
       }
     }
     if (expressiveCodeConfig.codeGroup.enable) {
       for (const group of document.querySelectorAll<HTMLElement>(".code-group")) {
-        if (group.dataset.codeGroupReady) continue;
-        const blocks = [...group.children].filter((child): child is HTMLElement =>
-          child.classList.contains("expressive-code")
+        const blocks = [...group.children].filter(
+          (child): child is HTMLElement =>
+            child.classList.contains("expressive-code") &&
+            !child.classList.contains("rcg-tab-container")
         );
         if (blocks.length < 2) continue;
-        group.dataset.codeGroupReady = "true";
         group.classList.add("rehype-code-group");
         const tabs = document.createElement("div");
         tabs.className = "rcg-tab-container";
@@ -118,9 +118,12 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
           block.hidden = index !== 0;
         });
         group.prepend(tabs);
+        enhanced.push({ parent: group, node: tabs });
       }
     }
     return () => {
+      for (const { parent, node } of enhanced)
+        if (node.parentElement === parent) parent.removeChild(node);
       themeObserver.disconnect();
       Fancybox.unbind("[data-fancybox]");
     };

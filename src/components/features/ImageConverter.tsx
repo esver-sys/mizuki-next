@@ -119,6 +119,14 @@ export function ImageConverter() {
     [results]
   );
 
+  // 卸载时中止进行中的批量转换（task 递增使循环跳出），并释放已生成的结果 URL
+  useEffect(
+    () => () => {
+      task.current += 1;
+    },
+    []
+  );
+
   // 清理已选文件的预览 URL
   useEffect(() => {
     filePreviewUrlsRef.current = filePreviewUrls;
@@ -332,6 +340,11 @@ export function ImageConverter() {
       setProgress({ current: i + 1, total: files.length });
       const result = await convertSingle(files[i]);
 
+      if (id !== task.current) {
+        // 批量任务已被中止（组件卸载或新任务启动）：释放刚生成的 URL，停止收集
+        if (result) URL.revokeObjectURL(result.url);
+        break;
+      }
       if (result) {
         newResults.push(result);
       } else {
@@ -343,6 +356,9 @@ export function ImageConverter() {
       setResults(newResults);
       locked.current = false;
       setBusy(false);
+    } else {
+      // 任务中止：释放本次批量已生成的全部 URL
+      newResults.forEach((result) => URL.revokeObjectURL(result.url));
     }
   }
 

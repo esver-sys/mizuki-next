@@ -46,6 +46,7 @@ export function DiaryClient({
         const next = (data.memos || [])
           .filter((memo) => memo.visibility === "PUBLIC" && memo.state === "NORMAL")
           .map((memo, index): DiaryItem & { pinned?: boolean } => ({
+            // 远程 memos 没有稳定数字 id；用时间+序号合成 key，避免纯下标在列表刷新时错位
             id: index,
             content: memo.content || "",
             date: memo.createTime || new Date(0).toISOString(),
@@ -67,7 +68,8 @@ export function DiaryClient({
         if (next.length) setMoments(next);
       })
       .catch((error: unknown) => {
-        if (!(error instanceof DOMException && error.name === "AbortError")) return;
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        console.error("Failed to load diary moments", error);
       });
     return () => controller.abort();
   }, [apiUrl]);
@@ -91,7 +93,7 @@ export function DiaryClient({
       emptyText={emptyText}
     >
       {moments.map((moment, index) => (
-        <DiaryCard moment={moment} index={index} key={moment.id} />
+        <DiaryCard moment={moment} index={index} key={`${moment.date}-${index}`} />
       ))}
     </FilteredCollection>
   );
