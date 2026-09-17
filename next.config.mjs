@@ -13,10 +13,7 @@ const nextConfig = {
         : imageOptimization.formats === "webp"
           ? ["image/webp"]
           : ["image/avif", "image/webp"],
-    remotePatterns: [
-      { protocol: "https", hostname: "**" },
-      { protocol: "http", hostname: "**" },
-    ],
+    remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
   async headers() {
     return [
