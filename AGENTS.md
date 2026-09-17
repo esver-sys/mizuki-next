@@ -4,7 +4,7 @@
 
 ## 项目边界
 
-- 项目技术栈是 Next.js App Router、React 18 和 TypeScript。
+- 项目技术栈是 Next.js App Router、React 19 和 TypeScript。
 - 保持目标项目不包含 Astro、Svelte 运行时依赖、文件或专属 API。
 - 不要将 `.astro` 组件、Astro integration、`Astro.*` API 或 Svelte 组件复制到本项目。
 - 除非用户明确要求，公开 URL 和页面行为应保持与 Mizuki 源项目兼容。

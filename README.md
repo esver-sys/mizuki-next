@@ -1,6 +1,6 @@
 # Mizuki Next
 
-Mizuki Next 是一个基于 Next.js App Router、React 18 和 TypeScript 的个人博客与内容站点。项目使用服务端 Markdown 管线和 Tailwind CSS；只有需要浏览器 API、状态或事件处理时才使用客户端组件。
+Mizuki Next 是一个基于 Next.js App Router、React 19 和 TypeScript 的个人博客与内容站点。项目使用服务端 Markdown 管线和 Tailwind CSS；只有需要浏览器 API、状态或事件处理时才使用客户端组件。
 
 项目保持稳定的公开 URL 与页面行为，使用 Next.js App Router 提供完整的内容站点能力。
 
@@ -18,7 +18,7 @@ pnpm install
 pnpm dev
 ```
 
-开发服务器默认地址为 <http://localhost:3000>。验证生产构建：
+开发服务器默认地址为 <http://localhost:5321>。验证生产构建：
 
 ```bash
 pnpm build
