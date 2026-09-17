@@ -49,7 +49,8 @@ async function directoryIds(root: string) {
 }
 
 async function localPhotos(directory: string, id: string, root: AlbumEntry["root"]) {
-  const files = await readdir(directory);
+  // readdir 的返回顺序依文件系统而定；先排序保证签名 URL 中的 index 与照片的对应关系跨构建稳定
+  const files = (await readdir(directory)).sort((a, b) => a.localeCompare(b));
   return Promise.all(
     files
       .filter(
@@ -77,11 +78,18 @@ async function readAlbum(id: string, root: AlbumEntry["root"]): Promise<AlbumEnt
   let info: AlbumInfo;
   try {
     info = JSON.parse(await readFile(path.join(directory, "info.json"), "utf8")) as AlbumInfo;
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT")
+      console.error(`Failed to parse album info: ${directory}/info.json`, error);
     return null;
   }
   if (info.hidden) return null;
   const protectedAlbum = Boolean(info.passwordHash);
+  // public/ 下的文件由静态服务直接提供，密码保护形同虚设；必须放在 content/albums/
+  if (protectedAlbum && root === "public")
+    throw new Error(
+      `Protected album ${id} must live under content/albums/, not public/images/albums/`
+    );
   let privatePhotos: Photo[];
   let cover = info.cover || "";
   if (info.mode === "external") {
@@ -126,10 +134,11 @@ const getAlbumEntries = cache(async () => {
     ...privateIds.map((id) => readAlbum(id, "private")),
   ]);
   const albums = entries.filter((album): album is AlbumEntry => Boolean(album));
-  const duplicate = albums.find(
-    (album, index) => albums.findIndex((item) => item.id === album.id) !== index
-  );
-  if (duplicate) throw new Error(`Album ID collision: ${duplicate.id}`);
+  const seen = new Set<string>();
+  for (const album of albums) {
+    if (seen.has(album.id)) throw new Error(`Album ID collision: ${album.id}`);
+    seen.add(album.id);
+  }
   return albums.sort((a, b) => b.date.localeCompare(a.date));
 });
 
@@ -168,5 +177,8 @@ export async function getProtectedAlbumPhoto(id: string, index: number) {
 }
 
 export function privateAlbumPath(id: string, file: string) {
+  // 纵深防御：两个参数都进入文件系统拼接，拒绝任何路径片段
+  if (path.basename(id) !== id || path.basename(file) !== file)
+    throw new Error("Invalid album media path");
   return path.join(privateAlbumsRoot, id, file);
 }

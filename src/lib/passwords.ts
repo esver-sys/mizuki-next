@@ -52,6 +52,17 @@ export async function verifyPassword(password: string, encoded: string) {
     !key
   )
     return false;
+  // 存储字符串可能来自仓库/配置文件；成本参数一旦被篡改（如 N=2**30）会触发资源耗尽，
+  // 因此校验时把参数钳制在本站生成器使用的量级内
+  if (
+    parsedCost < 1 ||
+    parsedCost > cost ||
+    parsedBlockSize < 1 ||
+    parsedBlockSize > 1024 ||
+    parsedParallelization < 1 ||
+    parsedParallelization > 16
+  )
+    return false;
   try {
     const expected = Buffer.from(key, "base64url");
     const derived = await scrypt(password, Buffer.from(salt, "base64url"), expected.length, {

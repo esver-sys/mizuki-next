@@ -12,11 +12,18 @@ function xml(value: string) {
 }
 
 function absolute(value: string) {
+  // 锚点等相对 URL 交给 new URL 解析会静默变成站点首页，保持原样返回
+  if (!value || value.startsWith("#")) return value;
   try {
     return new URL(value, siteConfig.siteURL).toString();
   } catch {
     return value;
   }
+}
+
+/** CDATA 内容里的 `]]>` 必须拆分为 `]]]]><![CDATA[>`，直接替换成 `]]&gt;` 会把实体字面量显示给读者 */
+function cdata(content: string) {
+  return `<![CDATA[${content.replaceAll("]]>", "]]]]><![CDATA[>")}]]>`;
 }
 
 async function entries() {
@@ -64,7 +71,7 @@ ${items
       <guid isPermaLink="true">${xml(url)}</guid>
       <pubDate>${post.data.published.toUTCString()}</pubDate>
       <description>${xml(post.data.description || post.data.title)}</description>
-      <content:encoded><![CDATA[${content.replaceAll("]]>", "]]&gt;")}]]></content:encoded>
+      <content:encoded>${cdata(content)}</content:encoded>
     </item>`
   )
   .join("\n")}
@@ -85,7 +92,7 @@ export async function atomXml() {
   <link href="${xml(siteConfig.siteURL)}" rel="alternate" type="text/html" />
   <link href="${xml(absolute("/atom.xml"))}" rel="self" type="application/atom+xml" />
   <id>${xml(siteConfig.siteURL)}</id>
-  <updated>${new Date(updated || Date.now()).toISOString()}</updated>
+  <updated>${new Date(updated || 0).toISOString()}</updated>
   <author><name>${xml(profileConfig.name)}</name></author>
 ${items
   .map(
@@ -96,7 +103,7 @@ ${items
     <published>${post.data.published.toISOString()}</published>
     <updated>${(post.data.updated ?? post.data.published).toISOString()}</updated>
     <summary>${xml(post.data.description || post.data.title)}</summary>
-    <content type="html"><![CDATA[${content.replaceAll("]]>", "]]&gt;")}]]></content>
+    <content type="html">${cdata(content)}</content>
     ${post.data.category ? `<category term="${xml(post.data.category)}" />` : ""}
   </entry>`
   )
