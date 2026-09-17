@@ -11,7 +11,6 @@
 | [`FORMATTING.md`](./FORMATTING.md)                                      | 所有贡献者           | Prettier、ESLint、EditorConfig 和 VS Code 规范。 |
 | [`GIT_GUIDELINES.md`](./GIT_GUIDELINES.md)                              | 所有贡献者           | Conventional Commits、分支策略和 Git 工具说明。  |
 | 文档结构见 [`docs/`](./docs/)，按架构、路由、内容、安全和开发主题组织。 |
-| [`docs/fix/defects.md`](./docs/fix/defects.md)                          | 维护者               | 当前代码审查发现的缺陷清单与严重程度。           |
 | [`public/images/albums/README.md`](./public/images/albums/README.md)    | 相册内容作者         | 本地相册、外链相册和密码保护相册的数据格式。     |
 
 ## 运行时拓扑

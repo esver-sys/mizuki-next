@@ -1,5 +1,5 @@
 import { siteConfig } from "../config/siteConfig";
-import type I18nKey from "./i18nKey";
+import { type I18nKey } from "./i18nKey";
 import { en } from "./languages/en";
 import { ja } from "./languages/ja";
 import { zh_CN } from "./languages/zh_CN";

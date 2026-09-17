@@ -60,7 +60,9 @@ function normalizeSlug(file: string, root = postsRoot) {
 function parseDate(value: unknown, fallback?: Date) {
   if (value instanceof Date && !Number.isNaN(value.getTime())) return value;
   const date = value ? new Date(String(value)) : fallback;
-  return date && !Number.isNaN(date.getTime()) ? date : new Date(0);
+  if (date && !Number.isNaN(date.getTime())) return date;
+  if (fallback) return fallback;
+  throw new Error(`Invalid date value: ${String(value)}`);
 }
 
 function frontmatter(data: Record<string, unknown>): PostFrontmatter {
@@ -164,7 +166,7 @@ export const getAllPosts = cache(async (): Promise<PostEntry[]> => {
       const slug = normalizeSlug(file);
       const stats = readingTime(parsed.content);
       return {
-        id: `${slug}.md`,
+        id: path.basename(file),
         slug,
         filePath: file,
         body: parsed.content,
@@ -243,9 +245,14 @@ export const getPostByRoute = cache(async (segments: string[]) => {
 });
 
 export const getSpec = cache(async (name: string) => {
-  const file = path.join(contentRoot, "spec", `${name}.md`);
-  const parsed = matter(await readFile(file, "utf8"));
-  return { body: parsed.content, data: parsed.data };
+  const file = path.join(contentRoot, "spec", `${path.basename(name)}.md`);
+  try {
+    const parsed = matter(await readFile(file, "utf8"));
+    return { body: parsed.content, data: parsed.data };
+  } catch (error) {
+    console.error(`Failed to load spec page content: ${file}`, error);
+    return { body: "", data: {} as Record<string, unknown> };
+  }
 });
 
 export async function renderMarkdown(

@@ -2,7 +2,7 @@
 
 ## 技术栈
 
-项目使用 Next.js App Router、React 18、TypeScript、Tailwind CSS 和服务端 Markdown 管线。默认优先使用服务端组件；只有需要浏览器 API、状态或事件处理时才使用客户端组件。
+项目使用 Next.js App Router、React 19、TypeScript、Tailwind CSS 和服务端 Markdown 管线。默认优先使用服务端组件；只有需要浏览器 API、状态或事件处理时才使用客户端组件。
 
 ## 请求与渲染拓扑
 

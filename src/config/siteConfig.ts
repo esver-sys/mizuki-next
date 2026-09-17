@@ -1,5 +1,5 @@
 import type { SiteConfig } from "../types/config";
-import imageOptimization from "./imageOptimization.json";
+import imageOptimization from "./imageOptimization.json" with { type: "json" };
 
 // 定义站点语言
 const SITE_LANG = "zh-CN"; // 默认语言；使用标准 BCP-47 locale，可选值例如：'en', 'zh-CN', 'ja' 等。

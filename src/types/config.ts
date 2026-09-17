@@ -180,20 +180,22 @@ export interface Favicon {
   sizes?: string;
 }
 
-export enum LinkPreset {
-  Home = 0,
-  Archive = 1,
-  Friends = 3,
-  Anime = 4,
-  Diary = 5,
-  Albums = 6,
-  Projects = 7,
-  Skills = 8,
-  Timeline = 9,
-  AITools = 10,
-  Devices = 11,
-  Tools = 12,
-}
+export const LinkPreset = {
+  Home: 0,
+  Archive: 1,
+  Friends: 3,
+  Anime: 4,
+  Diary: 5,
+  Albums: 6,
+  Projects: 7,
+  Skills: 8,
+  Timeline: 9,
+  AITools: 10,
+  Devices: 11,
+  Tools: 12,
+} as const;
+
+export type LinkPreset = (typeof LinkPreset)[keyof typeof LinkPreset];
 
 export interface NavBarLink {
   name: string;

@@ -27,7 +27,7 @@ import type { TimelineItem } from "@/data/timeline";
 import type { Tool } from "@/data/tools";
 import type { AlbumGroup } from "@/types/album";
 import { siteConfig } from "@/config";
-import I18nKey from "@/i18n/i18nKey";
+import I18nKey, { type I18nKey as I18nKeyType } from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import { CopyLinkButton } from "./FilteredCollection";
 
@@ -125,7 +125,7 @@ const levelWidth: Record<Skill["level"], string> = {
   advanced: "80%",
   expert: "100%",
 };
-const levelLabel: Record<Skill["level"], I18nKey> = {
+const levelLabel: Record<Skill["level"], I18nKeyType> = {
   beginner: I18nKey.skillsBeginner,
   intermediate: I18nKey.skillsIntermediate,
   advanced: I18nKey.skillsAdvanced,
@@ -381,7 +381,7 @@ const frequencyWidth: Record<AITool["frequency"], string> = {
   occasional: "40%",
   experimental: "20%",
 };
-const frequencyLabel: Record<AITool["frequency"], I18nKey> = {
+const frequencyLabel: Record<AITool["frequency"], I18nKeyType> = {
   daily: I18nKey.aiToolsFrequencyDaily,
   weekly: I18nKey.aiToolsFrequencyWeekly,
   occasional: I18nKey.aiToolsFrequencyOccasional,

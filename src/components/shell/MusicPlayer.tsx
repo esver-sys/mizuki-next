@@ -90,7 +90,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const [repeat, setRepeat] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
-    const stored = Number(localStorage.getItem("music-player-volume"));
+    const raw = localStorage.getItem("music-player-volume");
+    const stored = raw == null ? Number.NaN : Number(raw);
     if (Number.isFinite(stored) && stored >= 0 && stored <= 1) updateVolume(stored);
   }, []);
   useEffect(() => {

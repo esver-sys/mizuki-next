@@ -6,6 +6,7 @@ import test from "node:test";
 const root = process.cwd();
 const routes = [
   "app/page.tsx",
+  "app/about/page.tsx",
   "app/archive/page.tsx",
   "app/anime/page.tsx",
   "app/diary/page.tsx",
@@ -20,6 +21,10 @@ const routes = [
   "app/tools/image-converter/page.tsx",
   "app/albums/page.tsx",
   "app/albums/[id]/page.tsx",
+  "app/posts/[...slug]/page.tsx",
+  "app/[...permalink]/page.tsx",
+  "app/error.tsx",
+  "app/global-error.tsx",
   "app/rss/page.tsx",
   "app/rss.xml/route.ts",
   "app/atom/page.tsx",
@@ -29,6 +34,11 @@ const routes = [
   "app/og/[...slug]/route.tsx",
   "app/api/allPostMeta.json/route.ts",
   "app/api/calendar-data.json/route.ts",
+  "app/api/unlock/post/[...slug]/route.ts",
+  "app/api/unlock/album/[id]/route.ts",
+  "app/api/media/album/[id]/[index]/route.ts",
+  "content/spec/about.md",
+  "content/spec/friends.md",
 ];
 
 test("migration route contract is present", async () => {
@@ -73,4 +83,14 @@ test("image converter route and discovery respect the tools feature switch", asy
   for (const document of ["INDEX.md", "docs/routes.md", "README.md"]) {
     assert.match(await read(document), /\/tools\/image-converter\//);
   }
+});
+
+test("about route is wired into sitemap and spec content", async () => {
+  const read = (file) => readFile(path.join(root, file), "utf8");
+  const page = await read("app/about/page.tsx");
+  assert.match(page, /getSpec\("about"\)/);
+  assert.match(page, /canonical: "\/about\/"/);
+  assert.match(await read("app/sitemap.ts"), /"about"/);
+  const spec = await read("content/spec/about.md");
+  assert.match(spec, /^title:/m);
 });

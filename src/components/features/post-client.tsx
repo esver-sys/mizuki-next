@@ -6,12 +6,15 @@ import type { CommentConfig } from "@/types/config";
 
 export function ShareButton({ title, url }: { title: string; url: string }) {
   const [done, setDone] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const share = async () => {
     try {
       if (navigator.share) await navigator.share({ title, url });
       else await navigator.clipboard.writeText(url);
       setDone(true);
-      window.setTimeout(() => setDone(false), 1600);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setDone(false), 1600);
     } catch {}
   };
   return (
@@ -29,6 +32,12 @@ export function Comments({ path, config }: { path: string; config: CommentConfig
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!config.enable || !root.current) return;
+    const mount = root.current;
+    const loaded = new Set<HTMLScriptElement>();
+    const addScript = (script: HTMLScriptElement) => {
+      loaded.add(script);
+      document.body.append(script);
+    };
     if (config.system === "giscus" && config.giscus) {
       const script = document.createElement("script");
       Object.assign(script, {
@@ -41,7 +50,9 @@ export function Comments({ path, config }: { path: string; config: CommentConfig
           `data-${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`,
           value
         );
-      root.current.append(script);
+      // giscus renders its iframe into the container; clear both on unmount or re-run.
+      mount.append(script);
+      loaded.add(script);
     }
     if (config.system === "twikoo" && config.twikoo) {
       const script = document.createElement("script");
@@ -49,13 +60,16 @@ export function Comments({ path, config }: { path: string; config: CommentConfig
       script.onload = () =>
         (window as Window & { twikoo?: { init: (options: unknown) => void } }).twikoo?.init({
           envId: config.twikoo?.envId,
-          el: root.current,
+          el: mount,
           path,
           lang: config.twikoo?.lang,
         });
-      document.body.append(script);
-      return () => script.remove();
+      addScript(script);
     }
+    return () => {
+      for (const script of loaded) script.remove();
+      mount.textContent = "";
+    };
   }, [config, path]);
   if (!config.enable) return null;
   return (

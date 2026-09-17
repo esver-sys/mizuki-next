@@ -25,11 +25,15 @@ export async function generateMetadata({
   params: Promise<{ permalink: string[] }>;
 }): Promise<Metadata> {
   const { permalink } = await params;
-  if (permalink.length === 1 && /^\d+$/.test(permalink[0]))
-    return {
-      title: `Page ${permalink[0]}`,
-      alternates: { canonical: `/${permalink[0]}/` },
-    };
+  if (permalink.length === 1 && /^\d+$/.test(permalink[0])) {
+    const numeric = Number(permalink[0]);
+    if (numeric > 1)
+      return {
+        title: `Page ${permalink[0]}`,
+        alternates: { canonical: `/${permalink[0]}/` },
+      };
+    return {};
+  }
   const post = await getPostByRoute(permalink);
   return post ? postMetadata(post) : {};
 }

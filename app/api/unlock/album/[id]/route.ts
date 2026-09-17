@@ -1,6 +1,7 @@
 import { getProtectedAlbum } from "@/lib/albums";
 import { verifyPassword } from "@/lib/passwords";
 import { signedAlbumMediaUrl } from "@/lib/protected-media";
+import { checkUnlockRateLimit, rateLimitHeaders, unlockRateLimitKey } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -15,11 +16,19 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
   const album = await getProtectedAlbum(id);
   if (!album?.passwordHash) return new Response("Not found", { status: 404 });
+  const key = unlockRateLimitKey(request, "album", album.id);
+  const retryAfterMs = checkUnlockRateLimit(key);
+  if (retryAfterMs != null)
+    return new Response("Too many attempts", {
+      status: 429,
+      headers: rateLimitHeaders(retryAfterMs),
+    });
   if (!(await verifyPassword(password, album.passwordHash)))
     return new Response("Incorrect password", {
       status: 401,
       headers: { "Cache-Control": "no-store" },
     });
+  checkUnlockRateLimit(key, true);
   try {
     return Response.json(
       {

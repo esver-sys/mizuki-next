@@ -7,20 +7,14 @@ import { i18n } from "@/i18n/translation";
 import type { MarkdownHeading } from "@/lib/content-types";
 import { filterTocHeadings, tocBadge } from "@/lib/toc";
 import { Icon } from "@/components/ui/Icon";
+import { useUnlockedHeadings } from "./useUnlockedHeadings";
 
 export function TableOfContents({ headings: initialHeadings }: { headings: MarkdownHeading[] }) {
   const [headings, setHeadings] = useState(initialHeadings);
   useEffect(() => {
     setHeadings(initialHeadings);
   }, [initialHeadings]);
-  useEffect(() => {
-    const update = (event: Event) => {
-      const next = (event as CustomEvent<unknown>).detail;
-      if (Array.isArray(next)) setHeadings(next as MarkdownHeading[]);
-    };
-    addEventListener("post:unlocked", update);
-    return () => removeEventListener("post:unlocked", update);
-  }, []);
+  useUnlockedHeadings(setHeadings);
 
   if (!siteConfig.toc.enable || !siteConfig.toc.desktopSidebar) return null;
   const visible = filterTocHeadings(headings, siteConfig.toc.depth);
