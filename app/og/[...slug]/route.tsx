@@ -27,7 +27,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
   const segments = [...slug];
   segments[segments.length - 1] = segments[segments.length - 1].replace(/\.png$/, "");
   const post = await getPostByRoute(segments);
-  if (!post || post.data.draft) return new Response("Not found", { status: 404 });
+  if (!post || post.data.draft || post.data.encrypted)
+    return new Response("Not found", { status: 404 });
   const primary = `hsl(${siteConfig.themeColor.hue} 90% 65%)`;
   const titleLines = wrapText(post.data.title, 25).map(escapeXml);
   const descriptionLines = wrapText(post.data.description, 48).map(escapeXml);
