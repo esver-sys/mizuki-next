@@ -10,6 +10,7 @@ const I18nKey = {
   navLinks: "navLinks",
   navMy: "navMy",
   navOthers: "navOthers",
+  imageCurve: "imageCurve",
   displaySettings: "displaySettings",
 
   tags: "tags",

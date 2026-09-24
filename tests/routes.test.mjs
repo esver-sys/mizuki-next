@@ -19,6 +19,7 @@ const routes = [
   "app/tools/page.tsx",
   "app/tools/video-converter/page.tsx",
   "app/tools/image-converter/page.tsx",
+  "app/other/image-curve/page.tsx",
   "app/albums/page.tsx",
   "app/albums/[id]/page.tsx",
   "app/posts/[...slug]/page.tsx",
@@ -93,4 +94,17 @@ test("about route is wired into sitemap and spec content", async () => {
   assert.match(await read("app/sitemap.ts"), /"about"/);
   const spec = await read("content/spec/about.md");
   assert.match(spec, /^title:/m);
+});
+
+test("image curve workbench route, menu, and sitemap share its feature switch", async () => {
+  const read = (file) => readFile(path.join(root, file), "utf8");
+  const page = await read("app/other/image-curve/page.tsx");
+  assert.match(page, /if \(!siteConfig.featurePages.imageCurve\) notFound\(\)/);
+  assert.match(page, /canonical: "\/other\/image-curve\/"/);
+  assert.match(await read("src/config/navBarConfig.ts"), /url: "\/other\/image-curve\/"/);
+  assert.match(await read("src/lib/navigation.ts"), /"\/other\/image-curve\/": "imageCurve"/);
+  assert.match(await read("app/sitemap.ts"), /imageCurve: "other\/image-curve"/);
+  for (const document of ["README.md", "INDEX.md", "docs/routes.md"]) {
+    assert.match(await read(document), /\/other\/image-curve\//);
+  }
 });

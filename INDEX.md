@@ -58,10 +58,13 @@ app/layout.tsx
 | `/tools/`                 | [`app/tools/page.tsx`](./app/tools/page.tsx)                                 | `src/data/tools.ts` 和自制工具目录。                                                      |
 | `/tools/video-converter/` | [`app/tools/video-converter/page.tsx`](./app/tools/video-converter/page.tsx) | `VideoConverter` 客户端组件负责本地 FFmpeg 转换；由 `featurePages.tools` 控制。           |
 | `/tools/image-converter/` | `app/tools/image-converter/page.tsx`                                         | `ImageConverter` 使用浏览器 Canvas 本地转换 PNG/JPEG/WebP；由 `featurePages.tools` 控制。 |
+| `/other/image-curve/`     | `app/other/image-curve/page.tsx`                                             | 图片轮廓与 Desmos 曲线工作台；由 `featurePages.imageCurve` 控制。                         |
 | `/albums/`                | [`app/albums/page.tsx`](./app/albums/page.tsx)                               | 扫描公开与受保护相册目录，过滤隐藏相册。                                                  |
 | `/albums/{id}/`           | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx)                 | 相册详情、Fancybox 画廊和服务端密码解锁。                                                 |
 
 特色页面在页面入口使用 `siteConfig.featurePages` 做访问控制；`src/lib/navigation.ts` 使用同一配置过滤导航；`app/sitemap.ts` 使用同一配置过滤 sitemap。新增、删除或重命名特色路由时，必须同步更新这三处行为及 [`docs/routes.md`](./docs/routes.md)。
+
+图片曲线工作台由客户端组件和 `src/lib/image-curve/worker.ts` 处理文件。原图仅留在浏览器，Worker 使用 OpenCV.js 提取轮廓，拟合与表达式模块以原图像素和居中数学坐标互相转换；项目 JSON 内嵌原图并可在页面重新导入。
 
 ### Feed、Metadata 与 API
 

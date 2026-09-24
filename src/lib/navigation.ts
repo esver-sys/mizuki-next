@@ -20,6 +20,7 @@ const featureByUrl: Record<string, keyof typeof siteConfig.featurePages> = {
   "/tools/": "tools",
   "/tools/video-converter/": "tools",
   "/tools/image-converter/": "tools",
+  "/other/image-curve/": "imageCurve",
 };
 
 function resolve(items: (NavBarLink | LinkPreset)[]): ResolvedNavLink[] {

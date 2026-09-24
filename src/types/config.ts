@@ -33,6 +33,7 @@ export interface SiteConfig {
     devices: boolean; // 设备页面开关
     aiTools: boolean; // AI 工具页面开关
     tools: boolean; // 工具页面开关
+    imageCurve: boolean; // 图片曲线工作台开关
   };
 
   // 文章列表布局配置

@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           devices: "devices",
           aiTools: "ai-tools",
           tools: "tools",
+          imageCurve: "other/image-curve",
         })[key]
     )
     .filter((path): path is string => Boolean(path));

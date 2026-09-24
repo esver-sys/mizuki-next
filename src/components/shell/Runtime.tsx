@@ -10,7 +10,13 @@ import { filterTocHeadings, tocBadge } from "@/lib/toc";
 import { FloatingMusic } from "./MusicPlayer";
 import { useUnlockedHeadings } from "./useUnlockedHeadings";
 
-export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
+export function Runtime({
+  headings = [],
+  workbench = false,
+}: {
+  headings?: MarkdownHeading[];
+  workbench?: boolean;
+}) {
   const pathname = usePathname();
   const [top, setTop] = useState(false),
     [toc, setToc] = useState(false),
@@ -207,7 +213,7 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
           ))}
         </div>
       )}
-      <FloatingMusic />
+      {!workbench && <FloatingMusic />}
       <Sakura />
     </>
   );

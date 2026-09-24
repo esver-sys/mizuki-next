@@ -155,6 +155,11 @@ export const navBarConfig: NavBarConfig = {
         LinkPreset.Skills,
         LinkPreset.AITools,
         LinkPreset.Tools,
+        {
+          name: i18n(I18nKey.imageCurve),
+          url: "/other/image-curve/",
+          icon: "material-symbols:function",
+        },
         LinkPreset.Timeline,
       ],
     },

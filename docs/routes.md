@@ -13,6 +13,7 @@
 | `/anime/`、`/diary/`、`/projects/`、`/skills/`、`/timeline/`、`/devices/`、`/ai-tools/`、`/tools/` | 对应特色页面                                      | 由 `siteConfig.featurePages` 控制访问     |
 | `/tools/video-converter/`                                                                          | `app/tools/video-converter/page.tsx`              | 浏览器本地视频转换                        |
 | `/tools/image-converter/`                                                                          | `app/tools/image-converter/page.tsx`              | 浏览器 Canvas 本地转换 PNG/JPEG/WebP      |
+| `/other/image-curve/`                                                                              | `app/other/image-curve/page.tsx`                  | 本地提取图片轮廓并生成 Desmos 数学曲线    |
 | `/albums/`、`/albums/{id}/`                                                                        | `app/albums/page.tsx`、`app/albums/[id]/page.tsx` | 相册列表与详情                            |
 | `/rss/`、`/atom/`                                                                                  | `app/rss/page.tsx`、`app/atom/page.tsx`           | 面向读者的 Feed 说明页和最近文章列表      |
 

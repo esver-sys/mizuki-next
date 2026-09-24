@@ -13,6 +13,7 @@ export const ja: Translation = {
   [Key.navLinks]: "リンク",
   [Key.navMy]: "私の",
   [Key.navOthers]: "その他",
+  [Key.imageCurve]: "画像曲線ワークベンチ",
   [Key.displaySettings]: "表示設定",
 
   [Key.tags]: "タグ",

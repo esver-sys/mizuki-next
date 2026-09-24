@@ -5,6 +5,7 @@
 /* 导入追番页面样式 */
 @import "./anime.css";
 @import "./feature-pages.css";
+@import "./image-curve.css";
 /* 导入动画样式 */
 @import "./transition.css";
 @import "./animation-enhancements.css";

@@ -66,6 +66,7 @@ pnpm check
 ## 编辑与验证
 
 - 视频转换使用浏览器单线程 FFmpeg WebAssembly。`pnpm dev` 和 `pnpm build` 自动准备 `public/ffmpeg/`；该生成目录不纳入 Git，部署必须携带它。不要为此引入全站跨源隔离响应头。
+- 图片曲线工作台在浏览器 Worker 内运行 OpenCV.js。`pnpm dev` 和 `pnpm build` 自动准备 `public/opencv/`；该生成目录不纳入 Git，部署必须携带它。原图和项目 JSON 不进入服务端，轮廓坐标须与 Desmos 表达式共用居中、y 向上的映射。
 
 - 不要编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。
 - 修改范围应紧贴用户请求，避免无关的依赖升级和格式化噪音。文档规范以 `README.md`、`INDEX.md`、`FORMATTING.md` 和本文件的职责划分为准。

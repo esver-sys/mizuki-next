@@ -9,3 +9,6 @@ coverage
 .DS_Store
 /data
 /public/ffmpeg
+/public/opencv
+/test-results/
+/playwright-report/
