@@ -13,6 +13,7 @@ export const zh_CN: Translation = {
   [Key.navLinks]: "链接",
   [Key.navMy]: "我的",
   [Key.navOthers]: "其他",
+  [Key.imageCurve]: "图片曲线工作台",
   [Key.displaySettings]: "显示设置",
 
   [Key.tags]: "标签",

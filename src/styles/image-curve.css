@@ -1,0 +1,432 @@
+.image-curve-workbench {
+  --curve-border: var(--line-divider);
+  min-width: 0;
+  color: var(--deep-text);
+}
+.dark .image-curve-workbench {
+  color: #f2f4f6;
+}
+.image-curve-workbench button,
+.image-curve-workbench select,
+.image-curve-workbench input,
+.image-curve-workbench textarea {
+  font: inherit;
+}
+.image-curve-workbench :is(button, select, input, textarea, svg):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.image-curve-header,
+.image-curve-toolbar,
+.image-curve-canvas-shell,
+.image-curve-inspector,
+.image-curve-status {
+  background: var(--card-bg);
+  border: 1px solid var(--curve-border);
+}
+.image-curve-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px 8px 0 0;
+}
+.image-curve-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.image-curve-header p {
+  max-width: 36rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--content-meta);
+  font-size: 0.8rem;
+}
+.image-curve-header-actions,
+.image-curve-export > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.image-curve-button,
+.image-curve-small-button,
+.image-curve-toolbar button,
+.image-curve-navigation button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  border: 1px solid var(--curve-border);
+  border-radius: 6px;
+  background: var(--btn-regular-bg);
+  color: var(--btn-content);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+.image-curve-button {
+  padding: 0.45rem 0.75rem;
+}
+.image-curve-button.primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+.image-curve-button:hover,
+.image-curve-small-button:hover,
+.image-curve-toolbar button:hover,
+.image-curve-navigation button:hover {
+  background: var(--btn-regular-bg-hover);
+}
+.image-curve-button.primary:hover {
+  filter: brightness(1.05);
+  background: var(--primary);
+}
+.image-curve-workbench button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.image-curve-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  border-top: 0;
+  padding: 0.55rem 0.9rem;
+}
+.image-curve-toolbar button {
+  border-color: transparent;
+  background: transparent;
+  padding: 0.4rem 0.7rem;
+}
+.image-curve-toolbar button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+.image-curve-toolbar-divider {
+  width: 1px;
+  height: 1.5rem;
+  margin: 0 0.3rem;
+  background: var(--curve-border);
+}
+.image-curve-toolbar-zoom {
+  margin-left: auto;
+  color: var(--content-meta);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.image-curve-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(310px, 0.75fr);
+  min-width: 0;
+}
+.image-curve-canvas-shell {
+  position: relative;
+  min-width: 0;
+  border-top: 0;
+  border-right: 0;
+}
+.image-curve-canvas-shell.is-dragging {
+  outline: 2px dashed var(--primary);
+  outline-offset: -6px;
+}
+.image-curve-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+.image-curve-section-heading h2 {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.image-curve-section-heading > span {
+  color: var(--content-meta);
+  font-size: 0.75rem;
+}
+.image-curve-canvas-shell > .image-curve-section-heading {
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--curve-border);
+}
+.image-curve-plot-wrap {
+  position: relative;
+}
+.image-curve-plot {
+  height: min(69vh, 720px);
+  min-height: 420px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.image-curve-plot[data-redraw="true"] {
+  cursor: crosshair;
+}
+.image-curve-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.image-curve-plot-bg {
+  fill: var(--card-bg);
+}
+.image-curve-grid {
+  stroke: color-mix(in srgb, var(--content-meta) 16%, transparent);
+  stroke-width: 1;
+}
+.image-curve-axis {
+  stroke: color-mix(in srgb, var(--content-meta) 55%, transparent);
+  stroke-width: 1.3;
+}
+.image-curve-source-path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--content-meta) 50%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+.image-curve-empty,
+.image-curve-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  min-width: 220px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.image-curve-empty {
+  border: 2px dashed var(--primary);
+  border-radius: 8px;
+  padding: 1.6rem 2rem;
+  background: var(--card-bg);
+  color: var(--primary);
+  cursor: pointer;
+}
+.image-curve-empty span {
+  color: var(--content-meta);
+  font-size: 0.75rem;
+}
+.image-curve-loading {
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+.image-curve-inspector {
+  min-width: 0;
+  max-height: calc(min(69vh, 720px) + 2.75rem);
+  overflow-y: auto;
+  border-top: 0;
+}
+.image-curve-inspector section {
+  padding: 0.7rem 1rem 1rem;
+  border-bottom: 1px solid var(--curve-border);
+}
+.image-curve-inspector section:last-child {
+  border-bottom: 0;
+}
+.image-curve-small-button {
+  min-height: 30px;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.72rem;
+}
+.image-curve-field {
+  display: block;
+  margin: 0.65rem 0;
+}
+.image-curve-field span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--content-meta);
+  font-size: 0.75rem;
+}
+.image-curve-field strong {
+  color: var(--deep-text);
+  font-variant-numeric: tabular-nums;
+}
+.dark .image-curve-field strong {
+  color: white;
+}
+.image-curve-field input {
+  width: 100%;
+  accent-color: var(--primary);
+}
+.image-curve-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+.image-curve-checkbox input {
+  accent-color: var(--primary);
+}
+.image-curve-scale-row,
+.image-curve-model-row,
+.image-curve-navigation {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+.image-curve-scale-row label {
+  flex: 1;
+  font-size: 0.75rem;
+}
+.image-curve-scale-row input {
+  width: 4.8rem;
+}
+.image-curve-scale-row input,
+.image-curve-navigation select,
+.image-curve-model-row select,
+.image-curve-inspector textarea {
+  min-height: 34px;
+  border: 1px solid var(--curve-border);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  background: var(--card-bg);
+  color: inherit;
+}
+.image-curve-navigation select,
+.image-curve-model-row select {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.8rem;
+}
+.image-curve-navigation button {
+  width: 35px;
+  height: 35px;
+  min-height: 35px;
+  flex-shrink: 0;
+}
+.image-curve-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.76rem;
+}
+.image-curve-metrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.image-curve-metrics dt {
+  color: var(--content-meta);
+}
+.image-curve-metrics dd {
+  font-variant-numeric: tabular-nums;
+}
+.image-curve-inspector textarea {
+  width: 100%;
+  min-height: 118px;
+  resize: vertical;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.image-curve-parameters {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--content-meta);
+}
+.image-curve-parameters code {
+  display: block;
+  max-height: 78px;
+  overflow: auto;
+  border-radius: 4px;
+  padding: 0.45rem;
+  background: var(--codeblock-bg);
+  color: inherit;
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.image-curve-export .image-curve-button {
+  flex: 1 0 auto;
+}
+.image-curve-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  padding: 0.55rem 1rem;
+  color: var(--content-meta);
+  font-size: 0.75rem;
+}
+.image-curve-error {
+  border: 1px solid #cf6565;
+  background: #fff1f1;
+  color: #8b2222;
+  padding: 0.7rem 1rem;
+  font-size: 0.82rem;
+}
+.dark .image-curve-error {
+  background: #402426;
+  color: #ffd1d1;
+}
+@media (max-width: 1023px) {
+  .image-curve-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .image-curve-canvas-shell {
+    border-right: 1px solid var(--curve-border);
+  }
+  .image-curve-inspector {
+    max-height: none;
+    border-top: 0;
+  }
+  .image-curve-plot {
+    height: min(56vh, 600px);
+    min-height: 350px;
+  }
+}
+@media (max-width: 639px) {
+  .image-curve-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0.8rem;
+  }
+  .image-curve-header h1 {
+    font-size: 1.25rem;
+  }
+  .image-curve-header-actions {
+    width: 100%;
+  }
+  .image-curve-header-actions .image-curve-button {
+    flex: 1;
+  }
+  .image-curve-toolbar {
+    gap: 0.15rem;
+    padding: 0.4rem;
+  }
+  .image-curve-toolbar button {
+    min-width: 38px;
+    padding: 0.35rem;
+  }
+  .image-curve-toolbar button span {
+    display: none;
+  }
+  .image-curve-toolbar-divider {
+    margin: 0 0.1rem;
+  }
+  .image-curve-plot {
+    height: 48vh;
+    min-height: 320px;
+  }
+  .image-curve-status {
+    flex-wrap: wrap;
+  }
+}

@@ -13,6 +13,7 @@ export const en: Translation = {
   [Key.navLinks]: "Links",
   [Key.navMy]: "My",
   [Key.navOthers]: "Others",
+  [Key.imageCurve]: "Image Curve Workbench",
   [Key.displaySettings]: "Display Settings",
 
   [Key.tags]: "Tags",

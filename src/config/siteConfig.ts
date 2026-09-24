@@ -29,6 +29,7 @@ export const siteConfig: SiteConfig = {
     devices: true, // 设备页面开关
     aiTools: true, // AI 工具页面开关
     tools: true, // 工具页面开关
+    imageCurve: true, // 图片曲线工作台开关
   },
 
   // 顶栏标题配置

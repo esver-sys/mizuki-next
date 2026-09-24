@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const command = process.argv[2] || "dev";
 const port = process.env.PORT || "5321";
 
-async function prepareVideoEngine() {
+async function prepareBrowserEngines() {
   const destination = new URL("../public/ffmpeg/", import.meta.url);
   await mkdir(destination, { recursive: true });
   for (const [specifier, filename] of [
@@ -19,6 +19,13 @@ async function prepareVideoEngine() {
   for (const filename of ["worker.js", "const.js", "errors.js"]) {
     await copyFile(new URL(filename, worker), new URL(filename, destination));
   }
+
+  const opencvDestination = new URL("../public/opencv/", import.meta.url);
+  await mkdir(opencvDestination, { recursive: true });
+  await copyFile(
+    fileURLToPath(import.meta.resolve("@techstark/opencv-js")),
+    new URL("opencv.js", opencvDestination)
+  );
 }
 
 const commandArgs = {
@@ -32,7 +39,7 @@ if (!commandArgs) {
   process.exit(1);
 }
 
-await prepareVideoEngine();
+await prepareBrowserEngines();
 const nextBin = fileURLToPath(import.meta.resolve("next/dist/bin/next"));
 const child = spawn(process.execPath, [nextBin, ...commandArgs], {
   stdio: "inherit",

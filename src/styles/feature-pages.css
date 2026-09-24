@@ -1,6 +1,14 @@
 .feature-page {
   min-height: 8rem;
 }
+
+body.enable-banner #top-row.workbench-top-row {
+  height: auto;
+}
+
+body.enable-banner #main-grid.image-curve-site-grid {
+  transform: none;
+}
 .feature-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

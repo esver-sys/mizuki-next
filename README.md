@@ -176,3 +176,9 @@ pnpm check
 `/tools/image-converter/` 支持单张 PNG、JPEG、WebP、GIF 输入，输出 PNG、JPEG、WebP 或 ICO；AVIF、BMP 输出根据浏览器 Canvas 支持情况启用。文件完全在浏览器本地处理，不上传，也不加载额外转换引擎。支持点击选择、拖放、质量调节和下载；保留原始尺寸。文件须非空且不超过 30 MB，最多 4000 万像素，单边不超过 16384 像素。浏览器仍可能因设备资源或格式支持限制而转换失败，页面会显示错误。
 
 PNG 和 ICO 无损输出，不使用质量参数；JPEG 将透明区域填充为白色；ICO 输出包含常用 favicon 尺寸；动画仅输出静态画面，原始 EXIF 等元数据不保留。输出文件不保证更小。页面、导航和 sitemap 入口均受 `siteConfig.featurePages.tools` 控制。图片与视频工具均使用 Tailwind 类名和站点颜色变量。
+
+### 图片曲线工作台
+
+`/other/image-curve/` 从“其他”菜单进入，由 `siteConfig.featurePages.imageCurve` 独立控制。选择或拖入一张 PNG、JPEG 或 WebP 图片后，页面在浏览器本地提取轮廓并拟合线段、多项式、Bézier、B-spline 或闭合轮廓的 Fourier 曲线。图片不发送到服务端。文件上限为 30 MB、4000 万像素，分析会把最长边缩至 1600 像素；复杂背景可能需要调整阈值、反相和平滑度。
+
+画布默认以图片中心为 `(0,0)`、y 轴向上，100 个原图像素对应一个数学单位，可在右侧修改单位比例。可逐段选择、重描、重新拟合并复制 Desmos 表达式；全部表达式可导出为文本。项目 JSON 内嵌原图、曲线和编辑状态，文件可能比原图大，重新导入后可继续编辑。首次分析会按需加载浏览器内的 OpenCV.js Worker；`pnpm dev` / `pnpm build` 会准备不纳入 Git 的 `public/opencv/`，部署时必须带上该目录。
