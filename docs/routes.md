@@ -16,6 +16,8 @@
 | `/albums/`、`/albums/{id}/`                                                                        | `app/albums/page.tsx`、`app/albums/[id]/page.tsx` | 相册列表与详情                            |
 | `/rss/`、`/atom/`                                                                                  | `app/rss/page.tsx`、`app/atom/page.tsx`           | 面向读者的 Feed 说明页和最近文章列表      |
 
+文章 `/posts/ai_learn/` 对应 `content/posts/ai_learn.md`，内容为前端转 AI 全栈软件开发工程师的 16 周学习路线与 GitHub 资源手册。
+
 ## Feed、Metadata 与 API
 
 | URL                             | 实现                                            | 说明                                      |
