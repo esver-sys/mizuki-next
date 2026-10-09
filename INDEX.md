@@ -43,6 +43,8 @@ app/layout.tsx
 | `/posts/{alias}/` | [`app/posts/[...slug]/page.tsx`](./app/posts/%5B...slug%5D/page.tsx) | 文章 `alias` 的兼容路径。                  |
 | `/{permalink}/`   | [`app/[...permalink]/page.tsx`](./app/%5B...permalink%5D/page.tsx)   | 配置生成的根路径固定链接和规格页回退匹配。 |
 
+文章 [`content/posts/ai_learn.md`](./content/posts/ai_learn.md) 通过 `/posts/ai_learn/` 提供前端转 AI 全栈软件开发工程师的 16 周学习路线与 GitHub 资源手册。
+
 ### 特色页面
 
 | 公共 URL                  | 源码入口                                                                     | 数据与交互                                                                                |
