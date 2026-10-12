@@ -124,3 +124,12 @@ check:migration -> type-check -> lint -> format:check -> test -> build
 ```
 
 不要以开发服务器能够打开页面替代生产构建；文章集合、动态参数、Metadata 路由和图片生成路径都可能在构建阶段暴露问题。
+
+## Redis 内容与文章阅读布局
+
+- `content/posts/redis/beginner/`：6 篇入门课程；`content/posts/redis/advanced/`：8 篇进阶课程。统一分类 Redis，使用阶段标签与编号标题；完整学习目录在 `/posts/redis/beginner/01-getting-started/`，课间链接写在正文中，不依赖博客发布时间排序。
+- `content/posts/ai_learn.md` 与 `/posts/ai_learn/` 保留原有 AI 学习路线内容及分类。
+- `MainGrid` 保持服务端组件，内容外层使用 `.reading-layout`。`ReadingWidthButton` 在当前文章内切换 `data-reader-wide`，离开路由时清理，不写入 localStorage；`src/styles/reading.css` 负责全宽、侧栏隐藏、缩放恢复和正文防溢出。
+- `renderMarkdown()` 仅为文章覆盖默认代码折叠状态，规格页保留原配置；Markdown 管线为表格生成可聚焦的滚动容器。`Runtime` 复用浮动目录、复制和折叠交互，复制按钮位于代码滚动区外。
+- 旧示例正文中仍被测试引用的内容移至 `tests/fixtures/posts/`；`tests/fixtures/reading-formats.md` 覆盖复杂阅读格式，`tests/redis-learning.test.mjs` 验证课程、导航、保留文章和公开输出契约。旧示例地址不再解析，也不进入 Feed、sitemap 或文章元数据 API。
+- 移除根级 `app/loading.tsx`，避免在文章存在性检查前发送流式 HTTP 200；保留根布局现有 `PageProgress` 导航进度。文章参数、别名与固定链接规则不变；`tests/verify-reading-production.mjs` 面向生产服务验证真实状态码。

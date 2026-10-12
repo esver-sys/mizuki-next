@@ -176,3 +176,17 @@ pnpm check
 `/tools/image-converter/` 支持单张 PNG、JPEG、WebP、GIF 输入，输出 PNG、JPEG、WebP 或 ICO；AVIF、BMP 输出根据浏览器 Canvas 支持情况启用。文件完全在浏览器本地处理，不上传，也不加载额外转换引擎。支持点击选择、拖放、质量调节和下载；保留原始尺寸。文件须非空且不超过 30 MB，最多 4000 万像素，单边不超过 16384 像素。浏览器仍可能因设备资源或格式支持限制而转换失败，页面会显示错误。
 
 PNG 和 ICO 无损输出，不使用质量参数；JPEG 将透明区域填充为白色；ICO 输出包含常用 favicon 尺寸；动画仅输出静态画面，原始 EXIF 等元数据不保留。输出文件不保证更小。页面、导航和 sitemap 入口均受 `siteConfig.featurePages.tools` 控制。图片与视频工具均使用 Tailwind 类名和站点颜色变量。
+
+## Redis 学习系列与阅读模式
+
+当前公开内容包含 Redis 分类的 14 篇课程（入门 6 篇、进阶 8 篇），以及保留的 [AI 全栈 16 周学习路线](/posts/ai_learn/)。从 [Redis 学习目录](/posts/redis/beginner/01-getting-started/) 开始，按正文的上一课、下一课导航学习；分类入口是 [Redis 归档](/archive/?category=Redis)。
+
+课程位于 `content/posts/redis/beginner/` 和 `content/posts/redis/advanced/`，统一使用分类 `Redis`，以标签“入门”“进阶”和编号标题区分阶段，不扩展 front matter。第一课使用现有 `pinned` 字段置顶，方便直接找到学习目录。实验固定使用 `redis:7.4.11`，宿主机命令与 redis-cli 命令分别标注，键均采用 `learn:` 前缀。命令中的占位符必须先替换，资源清理只针对课程创建的实验资源。
+
+文章标题区域的“展开全宽”按钮会隐藏两侧栏、解除内容区域总宽度限制，并以原字号阅读；“恢复布局”恢复站点缩放与侧栏。该设置不持久化，离开文章或刷新后恢复普通布局。浮动目录继续可用。
+
+正文长表格、代码和公式在各自容器内横向滚动，代码默认完整展开，仍可手动折叠。桌面与移动端均保留键盘操作、焦点提示和 reduced-motion 支持。
+
+原来的 8 篇演示文章（含草稿和加密示例）已移除，旧文章及别名地址返回 404；原有内容加载、加密和 Markdown 能力由测试专用 fixtures 继续验证，不再通过公开演示文章承载。
+
+部署新增或删除文章后需重新运行 `pnpm build`，更新预渲染页面与 Feed。生产服务启动后，可运行 `pnpm exec node tests/verify-reading-production.mjs http://localhost:5321` 验证新文章、旧路径真实 404 和公开输出；自定义端口时替换 URL。根级不使用提前输出的流式 loading，导航进度保留现有 `PageProgress`。

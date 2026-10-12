@@ -8,6 +8,7 @@
 @import "./toc.css";
 @import "./scrollbar.css";
 @import "./widget-responsive.css";
+@import "./reading.css";
 
 @font-face {
   font-family: "Zen Maru Gothic";

@@ -4,7 +4,7 @@ import test from "node:test";
 
 test("protected content uses server-side password hashes instead of client encryption", async () => {
   const [post, unlockRoute] = await Promise.all([
-    readFile(new URL("../content/posts/encrypted-post.md", import.meta.url), "utf8"),
+    readFile(new URL("./fixtures/posts/encrypted-post.md", import.meta.url), "utf8"),
     readFile(new URL("../app/api/unlock/post/[...slug]/route.ts", import.meta.url), "utf8"),
   ]);
   assert.match(post, /passwordHash:\s*["']scrypt\$v1\$/);

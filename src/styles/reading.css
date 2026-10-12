@@ -1,0 +1,119 @@
+/* Runtime 的文章列表布局会写入内联列宽；阅读模式需优先覆盖并在退出后自动恢复。 */
+.reading-layout[data-reader-wide="true"] {
+  max-width: none;
+}
+.reading-layout[data-reader-wide="true"] #main-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.reading-layout[data-reader-wide="true"] #main-grid :is(#sidebar, #right-sidebar) {
+  display: none !important;
+}
+.reading-layout[data-reader-wide="true"] #main-grid #swup-container {
+  grid-column: 1 / -1;
+}
+
+/* 普通布局仍遵循站点缩放；全宽阅读以原字号占满窗口，退出即恢复，无需改配置。 */
+html[data-page-scaling="true"] body:has(.reading-layout[data-reader-wide="true"]) {
+  zoom: 1;
+}
+
+.post-article {
+  min-width: 0;
+}
+.post-article :is(h1, h2, h3, h4, h5, h6, p, li, blockquote) {
+  overflow-wrap: anywhere;
+}
+.post-article :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 6rem;
+}
+.post-article .custom-md {
+  line-height: 1.8;
+}
+.post-article .custom-md :is(h2, h3, h4, h5, h6) {
+  margin-block: 1.5em 0.65em;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.post-article .custom-md h2 {
+  font-size: 1.5rem;
+}
+.post-article .custom-md h3 {
+  font-size: 1.25rem;
+}
+.post-article .custom-md h4 {
+  font-size: 1.125rem;
+}
+.post-article .custom-md :is(p, ul, ol, blockquote) {
+  margin-block: 1rem;
+}
+.post-article .custom-md :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+.post-article .custom-md ul {
+  list-style: disc;
+}
+.post-article .custom-md ol {
+  list-style: decimal;
+}
+.post-article .custom-md blockquote {
+  padding-inline-start: 1rem;
+}
+.post-article .custom-md :is(.expressive-code, .frame, pre, .table-wrapper, .mermaid, .plantuml) {
+  min-width: 0;
+  max-width: 100%;
+}
+.post-article .custom-md pre {
+  overflow-x: auto;
+  white-space: pre;
+  padding: 3rem 1rem 1rem;
+  margin-block: 1rem;
+  border-radius: var(--radius-large);
+  background: var(--codeblock-bg);
+}
+.post-article .custom-md pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+  white-space: pre;
+  line-height: 1.5;
+}
+/* 工具条放在滚动区外，长代码横向滚动时按钮不会盖住第一行或离开视口。 */
+.post-article .expressive-code .frame {
+  position: relative;
+}
+.post-article .code-copy {
+  top: 0.55rem;
+  right: 0.75rem;
+}
+.post-article .collapse-toggle-btn {
+  right: 5rem;
+}
+.post-article .custom-md :is(img, video, iframe) {
+  max-width: 100%;
+}
+.post-article .custom-md :is(img, video) {
+  height: auto;
+}
+.post-article .custom-md iframe {
+  width: 100%;
+}
+.post-article .custom-md .mermaid svg {
+  height: auto;
+}
+.post-article nav a {
+  overflow-wrap: anywhere;
+}
+.post-article nav .line-clamp-2 {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-layout #main-grid {
+    transition: none;
+  }
+}

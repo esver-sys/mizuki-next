@@ -55,7 +55,7 @@ export async function MainGrid({
         className={`pointer-events-none absolute z-30 w-full ${home ? "" : "mobile-main-no-banner"}`}
         style={{ top: `${BANNER_HEIGHT}vh` }}
       >
-        <div className="pointer-events-auto relative mx-auto max-w-[var(--page-width)]">
+        <div className="reading-layout pointer-events-auto relative mx-auto max-w-[var(--page-width)]">
           <div
             id="main-grid"
             data-layout-mode="list"

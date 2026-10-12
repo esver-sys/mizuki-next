@@ -327,7 +327,25 @@ export function rehypeExpressiveCode(options: ExpressiveCodeConfig) {
 
 export function rehypeMizukiComponents() {
   return (tree: HastRoot) => {
-    visit(tree, "element", (node: Element) => {
+    visit(tree, "element", (node: Element, index, parent) => {
+      // 表格必须在自己的容器滚动，不能依靠文章卡片裁剪隐藏超宽列。
+      if (
+        node.tagName === "table" &&
+        index != null &&
+        parent &&
+        !(parent.type === "element" && hasClass(parent, "table-wrapper"))
+      ) {
+        parent.children[index] = h(
+          "div",
+          {
+            className: ["table-wrapper"],
+            tabIndex: 0,
+            role: "region",
+            ariaLabel: "表格，可横向滚动",
+          },
+          [node]
+        );
+      }
       if (node.tagName === "blockquote" && node.properties?.dataAdmonitionTitle) {
         node.children.unshift(
           h("div", { class: "bdm-title" }, String(node.properties.dataAdmonitionTitle))

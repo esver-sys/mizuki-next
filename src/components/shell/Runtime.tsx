@@ -52,24 +52,37 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
     });
     // 本 effect 注入的所有 DOM 增强都记录在 enhanced 中，cleanup 时统一移除
     const enhanced: { parent: Element; node: Node }[] = [];
+    const copyTimers = new Set<number>();
+    let disposed = false;
     const inject = (parent: Element | null, node: Node) => {
       parent?.append(node);
       if (parent) enhanced.push({ parent, node });
     };
     for (const block of document.querySelectorAll<HTMLElement>("pre code")) {
-      if (block.parentElement?.querySelector(".code-copy")) continue;
+      const toolbar = block.closest(".frame") ?? block.parentElement;
+      if (toolbar?.querySelector(".code-copy")) continue;
       const button = document.createElement("button");
       button.className = "code-copy";
       button.type = "button";
       button.textContent = "Copy";
       button.addEventListener("click", () => {
-        void navigator.clipboard.writeText(block.textContent ?? "");
-        button.textContent = "Copied";
-        window.setTimeout(() => {
-          button.textContent = "Copy";
-        }, 1200);
+        void navigator.clipboard.writeText(block.textContent ?? "").then(
+          () => {
+            if (disposed) return;
+            button.textContent = "Copied";
+            const timer = window.setTimeout(() => {
+              button.textContent = "Copy";
+              copyTimers.delete(timer);
+            }, 1200);
+            copyTimers.add(timer);
+          },
+          () => {
+            if (disposed) return;
+            button.textContent = "Copy failed";
+          }
+        );
       });
-      inject(block.parentElement, button);
+      inject(toolbar, button);
     }
     if (expressiveCodeConfig.collapsible.enable) {
       for (const wrapper of document.querySelectorAll<HTMLElement>(
@@ -79,10 +92,15 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "collapse-toggle-btn";
-        button.setAttribute("aria-label", "Expand code block");
+        button.setAttribute(
+          "aria-label",
+          wrapper.classList.contains("collapsed") ? "Expand code block" : "Collapse code block"
+        );
+        button.setAttribute("aria-expanded", String(!wrapper.classList.contains("collapsed")));
         button.textContent = "⌄";
         button.addEventListener("click", () => {
           const collapsed = wrapper.classList.toggle("collapsed");
+          button.setAttribute("aria-expanded", String(!collapsed));
           button.setAttribute(
             "aria-label",
             collapsed ? "Expand code block" : "Collapse code block"
@@ -122,6 +140,8 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
       }
     }
     return () => {
+      disposed = true;
+      for (const timer of copyTimers) window.clearTimeout(timer);
       for (const { parent, node } of enhanced)
         if (node.parentElement === parent) parent.removeChild(node);
       themeObserver.disconnect();

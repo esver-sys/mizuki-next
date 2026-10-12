@@ -32,3 +32,17 @@
 | `/api/media/album/{id}/{index}` | 对应 Route Handler                              | 校验签名后提供媒体                        |
 
 新增、删除或修改公开路由时，同步更新本文件、`INDEX.md` 和相关测试。
+
+## Redis 学习系列与旧文章移除
+
+Redis 课程沿用默认文章路由，不新增 App Router 页面类型：
+
+- `/posts/redis/beginner/{lesson}/`：6 篇入门文档，编号英文文件名映射为 lesson。
+- `/posts/redis/advanced/{lesson}/`：8 篇进阶文档。
+- `/posts/redis/beginner/01-getting-started/`：课程起点，正文列出全部 14 篇课程地址。
+- `/archive/?category=Redis`：Redis 分类；可结合现有 tag 参数筛选入门或进阶。
+- `/posts/ai_learn/`：保留原 AI 全栈 16 周路线，不改变 slug、分类或正文。
+
+原 `/posts/guide/`、`/posts/video/`、`/posts/markdown-tutorial/`、`/posts/markdown-mermaid/`、`/posts/markdown-extended/`、`/posts/image-grid-demo/`、`/posts/encrypted-post/`、`/posts/encrypted-example/` 和 `/posts/draft/` 不再对应文章，访问返回 404，不设置重定向。公开集合现有 15 篇文章，其中 14 篇属于 Redis；Feed、sitemap、首页、归档及元数据 API 复用该集合。
+
+根级不设置 `loading.tsx` 流式加载边界，避免在文章存在性检查前发送 HTTP 200，造成软 404。导航进度继续由根布局中的 `PageProgress` 提供；文章参数、别名和固定链接规则保持原有行为。状态码使用生产服务验证。

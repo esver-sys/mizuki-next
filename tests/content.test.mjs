@@ -5,9 +5,9 @@ import test from "node:test";
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 
 test("content fixtures preserve aliases, drafts, and extended Markdown examples", async () => {
-  const encrypted = await read("content/posts/encrypted-post.md");
-  const extended = await read("content/posts/markdown-extended.md");
-  const mermaid = await read("content/posts/markdown-mermaid.md");
+  const encrypted = await read("tests/fixtures/posts/encrypted-post.md");
+  const extended = await read("tests/fixtures/posts/markdown-extended.md");
+  const mermaid = await read("tests/fixtures/posts/markdown-mermaid.md");
   assert.match(encrypted, /alias:\s*["']encrypted-example/);
   assert.match(encrypted, /encrypted:\s*true/);
   assert.match(extended, /::github\{repo=/);
