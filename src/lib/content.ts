@@ -294,7 +294,16 @@ export async function renderMarkdown(
     })
     .use(rehypeKatex)
     .use(rehypeHighlight)
-    .use(rehypeExpressiveCode, expressiveCodeConfig)
+    // 教程正文应完整展示；保留手动折叠能力和规格页原有默认设置。
+    .use(
+      rehypeExpressiveCode,
+      post
+        ? {
+            ...expressiveCodeConfig,
+            collapsible: { ...expressiveCodeConfig.collapsible, defaultCollapsed: false },
+          }
+        : expressiveCodeConfig
+    )
     .use(rehypeMizukiComponents)
     .use(rehypeImageLinks)
     .use(rehypeStringify, { allowDangerousHtml: true });

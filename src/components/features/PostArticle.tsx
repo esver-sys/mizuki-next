@@ -15,6 +15,7 @@ import { EncryptedContent } from "./EncryptedContent";
 import { PostMeta, PostList } from "./PostList";
 import { ShareButton, Comments } from "./post-client";
 import { SiteImage } from "@/components/ui/SiteImage";
+import { ReadingWidthButton } from "./ReadingWidthButton";
 
 export async function PostArticle({
   post,
@@ -78,12 +79,13 @@ export async function PostArticle({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <article className="card-base overflow-hidden">
+      <article className="post-article card-base">
         <header className="px-6 pt-7 pb-5 sm:px-9">
           <h1 className="text-90 mb-4 text-3xl leading-tight font-bold sm:text-4xl">
             {post.data.title}
           </h1>
           <PostMeta post={post} />
+          <ReadingWidthButton />
           {post.data.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {post.data.tags.map((tag) => (

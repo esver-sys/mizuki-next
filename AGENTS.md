@@ -41,6 +41,7 @@ pnpm check
 ## 路由与内容规则
 
 - 页面必须按 App Router 约定放在 `app/` 下。
+- 不在根级添加会提前输出响应的 `loading.tsx`，否则未知文章可能返回 HTTP 200 的软 404；导航进度复用 `PageProgress`，状态码需通过生产服务验证。
 - 新增、删除或映射公开路由时，同步更新 `docs/routes.md` 和 `INDEX.md`。
 - 保持 `src/lib/content.ts` 处理的 slug、alias 和固定链接行为不变。
 - Markdown 文章放在 `content/posts/` 下；加载器递归支持 `.md` 和 `.mdx`，front matter 必须包含非空的 `title` 和 `published`。
