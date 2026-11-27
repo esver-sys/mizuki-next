@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowRight, Megaphone, X } from "lucide-react";
 import type { AnnouncementConfig } from "@/types/config";
 
 export function Announcement({ config }: { config: AnnouncementConfig }) {
@@ -9,26 +9,18 @@ export function Announcement({ config }: { config: AnnouncementConfig }) {
   useEffect(() => setVisible(localStorage.getItem("announcementClosed") !== "true"), []);
   if (!visible) return null;
   return (
-    <section className="card-base onload-animation p-4">
-      <header className="mb-3 font-bold">Announcement</header>
-      <p className="mb-3 leading-relaxed text-neutral-600 dark:text-neutral-300">
-        {config.content}
-      </p>
-      <div className="flex items-center justify-between">
-        {config.link?.enable ? (
-          <a
-            className="btn-regular rounded-lg px-3 py-1.5 text-sm font-medium"
-            href={config.link.url}
-            target={config.link.external ? "_blank" : undefined}
-          >
-            {config.link.text}
-          </a>
-        ) : (
-          <span />
-        )}
+    <section className="card-base onload-animation w-full p-4">
+      <header className="mb-2.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--btn-regular-bg)] text-[var(--primary)]">
+            <Megaphone size={15} />
+          </span>
+          <span className="text-sm font-bold">{config.title || "公告"}</span>
+        </div>
         {config.closable && (
           <button
-            className="btn-regular h-8 w-8 rounded-lg"
+            type="button"
+            className="btn-plain h-7 w-7 rounded-lg"
             aria-label="Close announcement"
             onClick={() => {
               localStorage.setItem("announcementClosed", "true");
@@ -38,7 +30,19 @@ export function Announcement({ config }: { config: AnnouncementConfig }) {
             <X size={14} />
           </button>
         )}
-      </div>
+      </header>
+      <p className="mb-3 text-xs leading-relaxed text-[var(--content-meta)]">{config.content}</p>
+      {config.link?.enable && (
+        <a
+          className="btn-regular inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all hover:text-[var(--primary)]"
+          href={config.link.url}
+          target={config.link.external ? "_blank" : undefined}
+          rel={config.link.external ? "noopener noreferrer" : undefined}
+        >
+          <span>{config.link.text}</span>
+          <ArrowRight size={13} />
+        </a>
+      )}
     </section>
   );
 }

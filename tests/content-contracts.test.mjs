@@ -82,6 +82,32 @@ test("content and feed contracts (sandboxed)", { timeout: 60_000 }, async () => 
     const spec = await getSpec("missing");
     assert.equal(spec.body, "", "missing spec files degrade to empty content");
 
+    // 本地加密相册无需 cover.webp 即可扫描目录中的本地图片，且公开视图不暴露照片列表
+    await mkdir(path.join(sandbox, "content/albums/local-vault"), { recursive: true });
+    await writeFile(
+      path.join(sandbox, "content/albums/local-vault/info.json"),
+      JSON.stringify({
+        title: "Local Vault",
+        date: "2026-11-27",
+        passwordHash: "scrypt$v1$16384$8$1$abc$def",
+      })
+    );
+    await writeFile(path.join(sandbox, "content/albums/local-vault/01.webp"), "fake-webp");
+    await writeFile(path.join(sandbox, "content/albums/local-vault/02.png"), "fake-png");
+    const { getAlbums, getProtectedAlbum } = await import("../src/lib/albums.ts");
+    const albums = await getAlbums();
+    const vaultPublic = albums.find((item) => item.id === "local-vault");
+    assert.ok(vaultPublic, "local protected album loads without requiring cover.webp");
+    assert.equal(vaultPublic.protected, true);
+    assert.equal(vaultPublic.photoCount, 2);
+    assert.deepEqual(vaultPublic.photos, []);
+    const vaultPrivate = await getProtectedAlbum("local-vault");
+    assert.equal(vaultPrivate?.privatePhotos.length, 2);
+    assert.deepEqual(
+      vaultPrivate?.privatePhotos.map((photo) => photo.src),
+      ["01.webp", "02.png"]
+    );
+
     // 无效日期必须快速失败，而不是静默回退到 1970
     await writeFile(
       path.join(sandbox, "content/posts/bad-date.md"),

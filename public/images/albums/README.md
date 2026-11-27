@@ -88,7 +88,7 @@ public/images/albums/
 ## 隐藏与密码保护
 
 - `hidden: true` 的相册会被 `getAlbums()` 完全过滤，不会生成 `/albums/{id}/` 的静态参数。
-- 需要保护的相册必须移到 `content/albums/<id>/`，并在 `info.json` 中设置 `passwordHash`。浏览器将密码发给服务端校验，成功后才取得五分钟有效的签名媒体 URL；原图、密码哈希和密码提示不会传给页面。
+- 需要保护的相册必须移到 `content/albums/<id>/`，并在 `info.json` 中设置 `passwordHash`（本地加密相册无需额外准备 `cover.webp`/`cover.jpg`，可直接放入任意数量的图片文件，仓库中已提供 `content/albums/PrivateVault/` 模板目录且图片文件默认加入 `.gitignore`）。浏览器将密码发给服务端校验，成功后才取得五分钟有效的签名媒体 URL；原图、密码哈希和密码提示不会传给页面。
 - 密码保护的是画廊页面中的 HTML，不是访问控制系统。外链图片仍由外部服务直接提供；本地图片位于 `public/` 下，知道 URL 的访问者仍可能直接请求原图。不要把真正的私密照片放在 `public/`。
 - 示例密码和真实隐私数据不要提交到仓库。
 

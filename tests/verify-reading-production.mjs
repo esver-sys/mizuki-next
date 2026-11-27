@@ -36,8 +36,6 @@ for (const url of [
   assert.equal((await fetch(new URL(url, base))).status, 200, url);
 }
 const home = await (await fetch(new URL("/", base))).text();
-assert.equal(
-  home.match(/<article[\s\S]*?href="([^"]+)"/)[1],
-  "/posts/redis/beginner/01-getting-started/"
-);
-console.log("生产阅读验证通过：15 篇文章、旧路径真实 404、首页课程置顶与公开输出。");
+assert.ok(home.includes("/posts/redis/beginner/01-getting-started/"));
+assert.ok(home.includes("/archive/"));
+console.log("生产阅读验证通过：15 篇文章、旧路径真实 404、首页专题导览与公开输出。");

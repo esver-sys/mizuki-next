@@ -1,10 +1,13 @@
 {
-	"title": "精选美图",
-	"hidden": false,
-	"description": "世界很大，你需要去探索。",
-	"date": "2025-08-01",
-	"location": "Bilibili",
-	"tags": ["二次元", "精选", "画册"],
-	"layout": "masonry",
-	"columns": 3
+  "title": "幻想世界与概念插画",
+  "hidden": false,
+  "description": "精选高质感原创场景、赛博都市、奇幻建筑与概念艺术插画，呈现多元想象力。",
+  "date": "2026-11-20",
+  "location": "Pixiv / 数字画廊",
+  "tags": [
+    "插画",
+    "科幻",
+    "幻想",
+    "概念艺术"
+  ]
 }

@@ -9,3 +9,6 @@ coverage
 .DS_Store
 /data
 /public/ffmpeg
+/content/albums/PrivateVault/*
+!/content/albums/PrivateVault/info.example.json
+!/content/albums/PrivateVault/README.md

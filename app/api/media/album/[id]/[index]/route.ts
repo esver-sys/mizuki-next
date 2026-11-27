@@ -7,11 +7,14 @@ export const dynamic = "force-dynamic";
 
 const contentTypes: Record<string, string> = {
   ".avif": "image/avif",
+  ".bmp": "image/bmp",
   ".gif": "image/gif",
   ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".tif": "image/tiff",
+  ".tiff": "image/tiff",
   ".webp": "image/webp",
 };
 

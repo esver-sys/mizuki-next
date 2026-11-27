@@ -33,15 +33,15 @@ app/layout.tsx
 
 ### 页面与文章
 
-| 公共 URL          | 源码入口                                                             | 主要职责                                   |
-| ----------------- | -------------------------------------------------------------------- | ------------------------------------------ |
-| `/`               | [`app/page.tsx`](./app/page.tsx)                                     | 首页文章 Feed、分类栏和分页。              |
-| `/{page}/`        | [`app/[...permalink]/page.tsx`](./app/%5B...permalink%5D/page.tsx)   | 首页分页；数字段由同一动态路由处理。       |
-| `/archive/`       | [`app/archive/page.tsx`](./app/archive/page.tsx)                     | 按年份、分类和标签浏览文章。               |
-| `/about/`         | [`app/about/page.tsx`](./app/about/page.tsx)                         | 读取并渲染 `content/spec/about.md`。       |
-| `/posts/{slug}/`  | [`app/posts/[...slug]/page.tsx`](./app/posts/%5B...slug%5D/page.tsx) | 默认文章路径，也处理文章目录 slug。        |
-| `/posts/{alias}/` | [`app/posts/[...slug]/page.tsx`](./app/posts/%5B...slug%5D/page.tsx) | 文章 `alias` 的兼容路径。                  |
-| `/{permalink}/`   | [`app/[...permalink]/page.tsx`](./app/%5B...permalink%5D/page.tsx)   | 配置生成的根路径固定链接和规格页回退匹配。 |
+| 公共 URL          | 源码入口                                                             | 主要职责                                                                                       |
+| ----------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `/`               | [`app/page.tsx`](./app/page.tsx)                                     | 首页个人空间 Bento 导览（专题、工具、项目、相册与快捷导航）；文章浏览统一由 `/archive/` 承接。 |
+| `/{page}/`        | [`app/[...permalink]/page.tsx`](./app/%5B...permalink%5D/page.tsx)   | 首页分页；数字段由同一动态路由处理。                                                           |
+| `/archive/`       | [`app/archive/page.tsx`](./app/archive/page.tsx)                     | 按年份、分类和标签浏览文章。                                                                   |
+| `/about/`         | [`app/about/page.tsx`](./app/about/page.tsx)                         | 读取并渲染 `content/spec/about.md`。                                                           |
+| `/posts/{slug}/`  | [`app/posts/[...slug]/page.tsx`](./app/posts/%5B...slug%5D/page.tsx) | 默认文章路径，也处理文章目录 slug。                                                            |
+| `/posts/{alias}/` | [`app/posts/[...slug]/page.tsx`](./app/posts/%5B...slug%5D/page.tsx) | 文章 `alias` 的兼容路径。                                                                      |
+| `/{permalink}/`   | [`app/[...permalink]/page.tsx`](./app/%5B...permalink%5D/page.tsx)   | 配置生成的根路径固定链接和规格页回退匹配。                                                     |
 
 文章 [`content/posts/ai_learn.md`](./content/posts/ai_learn.md) 通过 `/posts/ai_learn/` 提供前端转 AI 全栈软件开发工程师的 16 周学习路线与 GitHub 资源手册。
 

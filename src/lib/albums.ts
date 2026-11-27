@@ -24,7 +24,7 @@ interface AlbumEntry extends AlbumGroup {
 
 const publicAlbumsRoot = path.join(process.cwd(), "public", "images", "albums");
 const privateAlbumsRoot = path.join(process.cwd(), "content", "albums");
-const protectedCover = "/assets/home/default-logo.webp";
+const protectedCover = "/assets/images/protected-album-cover.webp";
 const imageExtensions = new Set([
   ".jpg",
   ".jpeg",
@@ -93,7 +93,7 @@ async function readAlbum(id: string, root: AlbumEntry["root"]): Promise<AlbumEnt
   let privatePhotos: Photo[];
   let cover = info.cover || "";
   if (info.mode === "external") {
-    if (!cover) return null;
+    if (!cover && !protectedAlbum) return null;
     privatePhotos = (info.photos || []).filter((photo) => Boolean(photo.src));
   } else {
     const files = await readdir(directory);
@@ -102,8 +102,8 @@ async function readAlbum(id: string, root: AlbumEntry["root"]): Promise<AlbumEnt
       : files.includes("cover.jpg")
         ? "cover.jpg"
         : "";
-    if (!coverFile) return null;
-    cover = root === "public" ? `/images/albums/${id}/${coverFile}` : coverFile;
+    if (!coverFile && !protectedAlbum) return null;
+    cover = coverFile ? (root === "public" ? `/images/albums/${id}/${coverFile}` : coverFile) : "";
     privatePhotos = await localPhotos(directory, id, root);
   }
   const publicPhotos = protectedAlbum ? [] : privatePhotos;
