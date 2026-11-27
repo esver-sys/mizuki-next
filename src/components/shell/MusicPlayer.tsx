@@ -281,7 +281,7 @@ function FloatingMusicContent() {
   return (
     <>
       <button
-        className="btn-card fixed right-4 bottom-16 z-50 flex h-11 w-11 items-center justify-center rounded-xl shadow-lg lg:right-5 lg:bottom-5"
+        className="btn-card fixed right-3 bottom-4 z-50 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line-divider)] shadow-lg md:right-4 md:bottom-5 lg:right-5"
         data-entry-mode={musicPlayerConfig.floatingEntryMode ?? "default"}
         aria-label="Music player"
         onClick={() => setOpen(!open)}
@@ -289,7 +289,7 @@ function FloatingMusicContent() {
         {player.playing ? <Pause size={18} /> : <Music size={18} />}
       </button>
       {open && (
-        <div className="card-base fixed right-4 bottom-28 z-50 w-[min(23rem,calc(100vw-2rem))] p-4 shadow-2xl lg:right-5 lg:bottom-20">
+        <div className="card-base fixed right-3 bottom-[4.25rem] z-50 w-[min(23rem,calc(100vw-1.5rem))] p-4 shadow-2xl md:right-4 md:bottom-[4.5rem] lg:right-5">
           <div className="flex items-center gap-3">
             <SiteImage
               src={track.cover}

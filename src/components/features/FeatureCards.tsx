@@ -44,7 +44,7 @@ export function FeaturePageShell({
 }) {
   return (
     <section
-      className={`card-base feature-page relative w-full overflow-hidden px-6 py-6 sm:px-9 ${className}`}
+      className={`card-base feature-page relative w-full overflow-hidden px-5 py-6 sm:px-7 lg:px-9 ${className}`}
     >
       <PageHeader title={title} subtitle={subtitle} />
       {children}
@@ -315,12 +315,12 @@ export function FriendCard({ friend }: { friend: FriendItem }) {
       </div>
       <div className="flex gap-2">
         <a
-          className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-white"
+          className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium whitespace-nowrap text-white"
           href={friend.siteurl}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <ExternalLink size={16} />
+          <ExternalLink size={16} className="shrink-0" />
           {i18n(I18nKey.friendsVisit)}
         </a>
         <CopyLinkButton
@@ -620,7 +620,7 @@ export function DiaryCard({ moment, index }: { moment: DiaryItem; index: number 
 export function AlbumCard({ album }: { album: AlbumGroup }) {
   return (
     <Link href={`/albums/${album.id}/`} className="album-card group">
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[4/3] min-h-48 overflow-hidden">
         <SiteImage
           fill
           src={album.cover}

@@ -66,11 +66,11 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
       style={{ animationDelay: `calc(var(--content-delay) + ${index * 50}ms)` }}
     >
       <div
-        className={`relative pt-6 pr-6 pb-6 pl-6 md:pt-7 md:pr-2 md:pl-9 ${post.cover ? "w-full md:w-[calc(72%-0.75rem)]" : "w-full md:w-[calc(100%-4rem)]"}`}
+        className={`post-card-content relative pt-6 pr-6 pb-6 pl-6 md:pt-7 md:pr-2 md:pl-9 ${post.cover ? "w-full md:w-[calc(72%-0.75rem)]" : "w-full md:w-[calc(100%-4rem)]"}`}
       >
         <Link
           href={post.url}
-          className="group text-90 mb-3 block w-full text-3xl font-bold [overflow-wrap:anywhere] transition before:absolute before:top-[2.2rem] before:left-[1.125rem] before:hidden before:h-5 before:w-1 before:rounded-md before:bg-[var(--primary)] hover:text-[var(--primary)] md:before:block"
+          className="post-card-title group text-90 mb-3 block w-full text-2xl font-bold [overflow-wrap:anywhere] transition before:absolute before:top-[2.1rem] before:left-[1.125rem] before:hidden before:h-5 before:w-1 before:rounded-md before:bg-[var(--primary)] hover:text-[var(--primary)] min-[1024px]:text-3xl min-[1024px]:before:top-[2.2rem] md:before:block"
         >
           {post.data.pinned && (
             <Pin
@@ -103,7 +103,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
         <Link
           href={post.url}
           aria-label={post.data.title}
-          className="group relative mx-4 mt-4 -mb-2 h-[20vh] max-h-[20vh] overflow-hidden rounded-xl active:scale-95 md:absolute md:top-3 md:right-3 md:bottom-3 md:mx-0 md:mt-0 md:mb-0 md:h-auto md:max-h-none md:w-[28%]"
+          className="post-card-cover group relative mx-4 mt-4 -mb-2 h-[20vh] max-h-[20vh] overflow-hidden rounded-xl active:scale-95 md:absolute md:top-3 md:right-3 md:bottom-3 md:mx-0 md:mt-0 md:mb-0 md:h-auto md:max-h-none md:w-[28%]"
         >
           <span className="pointer-events-none absolute z-10 h-full w-full transition group-hover:bg-black/30" />
           <SiteImage
@@ -118,7 +118,7 @@ export function PostCard({ post, index }: { post: PostSummary; index: number }) 
         <Link
           href={post.url}
           aria-label={post.data.title}
-          className="btn-regular absolute top-3 right-3 bottom-3 hidden w-13 items-center justify-center rounded-xl md:flex!"
+          className="post-card-enter btn-regular absolute top-3 right-3 bottom-3 hidden w-13 items-center justify-center rounded-xl md:flex"
         >
           <ChevronRight className="text-[var(--primary)]" size={34} />
         </Link>

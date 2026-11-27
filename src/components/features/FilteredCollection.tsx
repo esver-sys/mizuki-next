@@ -140,7 +140,7 @@ export function CopyTextButton({
   return (
     <button
       type="button"
-      className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-85"
+      className="shrink-0 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition-opacity hover:opacity-85"
       onClick={() => void copy(url)}
     >
       {copied ? successLabel : label}

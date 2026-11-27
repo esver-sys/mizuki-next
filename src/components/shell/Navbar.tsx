@@ -153,42 +153,51 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
       data-transparent-mode={siteConfig.banner.navbar?.transparentMode ?? "semi"}
       data-is-home={home}
     >
-      <div className="mx-auto flex h-[4.5rem] max-w-[var(--page-width)] items-center justify-between !overflow-visible px-4">
+      <div className="mx-auto flex h-[4.5rem] max-w-[var(--page-width)] items-center justify-between gap-1 !overflow-visible px-2.5 min-[1024px]:gap-2 min-[1024px]:px-4 md:px-3">
         <Link
           href="/"
-          className="btn-plain scale-animation flex h-10 shrink-0 items-center rounded-lg px-5 font-bold active:scale-95"
+          className="btn-plain scale-animation flex h-10 shrink-0 items-center rounded-lg px-2.5 font-bold whitespace-nowrap active:scale-95 min-[1024px]:px-5"
         >
           <SiteImage
             src={`/${siteConfig.navbarTitle?.icon ?? "assets/home/home.webp"}`}
             alt=""
             width={28}
             height={28}
-            className="mr-2 h-7 w-7 object-contain"
+            className="mr-1.5 h-6 w-6 shrink-0 object-contain min-[1024px]:mr-2 min-[1024px]:h-7 min-[1024px]:w-7"
           />
           <span>{siteConfig.navbarTitle?.text ?? siteConfig.title}</span>
         </Link>
-        <nav className="hidden items-center space-x-1 md:flex" aria-label="Primary navigation">
+        <nav
+          className="hidden min-w-0 items-center gap-0.5 min-[1024px]:gap-1 md:flex"
+          aria-label="Primary navigation"
+        >
           {navigationLinks.map((link) => (
             <div className="dropdown-container group relative" key={`${link.name}-${link.url}`}>
               {link.children?.length ? (
                 <button
                   type="button"
-                  className="btn-plain scale-animation flex h-11 items-center rounded-lg px-4 font-bold"
+                  className="btn-plain scale-animation flex h-10 shrink-0 items-center rounded-lg px-2.5 text-sm font-bold whitespace-nowrap min-[1024px]:h-11 min-[1024px]:px-4 min-[1024px]:text-base"
                 >
-                  <Icon icon={link.icon ?? "material-symbols:link"} className="mr-2" />
-                  {link.name}
+                  <Icon
+                    icon={link.icon ?? "material-symbols:link"}
+                    className="mr-1.5 shrink-0 min-[1024px]:mr-2"
+                  />
+                  <span>{link.name}</span>
                   <Icon
                     icon="material-symbols:keyboard-arrow-down-rounded"
-                    className="dropdown-arrow ml-1 text-xl"
+                    className="dropdown-arrow ml-0.5 shrink-0 text-lg min-[1024px]:ml-1 min-[1024px]:text-xl"
                   />
                 </button>
               ) : (
                 <Link
                   href={link.url}
-                  className="btn-plain scale-animation flex h-11 items-center rounded-lg px-4 font-bold"
+                  className="btn-plain scale-animation flex h-10 shrink-0 items-center rounded-lg px-2.5 text-sm font-bold whitespace-nowrap min-[1024px]:h-11 min-[1024px]:px-4 min-[1024px]:text-base"
                 >
-                  <Icon icon={link.icon ?? "material-symbols:link"} className="mr-2" />
-                  {link.name}
+                  <Icon
+                    icon={link.icon ?? "material-symbols:link"}
+                    className="mr-1.5 shrink-0 min-[1024px]:mr-2"
+                  />
+                  <span>{link.name}</span>
                 </Link>
               )}
               {link.children?.length ? (
@@ -200,10 +209,13 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
                         href={child.url}
                         target={child.external ? "_blank" : undefined}
                         rel={child.external ? "noopener noreferrer" : undefined}
-                        className="dropdown-item"
+                        className="dropdown-item whitespace-nowrap"
                       >
                         <span className="flex items-center">
-                          <Icon icon={child.icon ?? "material-symbols:link"} className="mr-2" />
+                          <Icon
+                            icon={child.icon ?? "material-symbols:link"}
+                            className="mr-2 shrink-0"
+                          />
                           {child.name}
                         </span>
                       </Link>
@@ -214,10 +226,10 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
             </div>
           ))}
         </nav>
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5 min-[1024px]:gap-1">
           <button
             ref={searchBtnRef}
-            className="btn-plain scale-animation h-11 w-11 rounded-lg"
+            className="btn-plain scale-animation h-10 w-10 rounded-lg min-[1024px]:h-11 min-[1024px]:w-11"
             aria-label={i18n(I18nKey.search)}
             onClick={() => {
               setSearch(!search);
@@ -232,7 +244,7 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
             (siteConfig.postListLayout.enable && siteConfig.postListLayout.allowSwitch)) && (
             <button
               ref={settingsBtnRef}
-              className="btn-plain scale-animation h-11 w-11 rounded-lg"
+              className="btn-plain scale-animation h-10 w-10 rounded-lg min-[1024px]:h-11 min-[1024px]:w-11"
               aria-label={i18n(I18nKey.displaySettings)}
               onClick={() => {
                 setSettings(!settings);
@@ -244,14 +256,14 @@ export function Navbar({ posts }: { posts: PostSummary[] }) {
             </button>
           )}
           <button
-            className="btn-plain scale-animation h-11 w-11 rounded-lg"
+            className="btn-plain scale-animation h-10 w-10 rounded-lg min-[1024px]:h-11 min-[1024px]:w-11"
             aria-label={dark ? "Use light theme" : "Use dark theme"}
             onClick={toggleTheme}
           >
             {dark ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <button
-            className="btn-plain scale-animation h-11 w-11 rounded-lg md:hidden"
+            className="btn-plain scale-animation h-10 w-10 rounded-lg md:hidden"
             aria-label={i18n(I18nKey.more)}
             onClick={() => {
               setMenu(!menu);

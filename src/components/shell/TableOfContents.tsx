@@ -20,7 +20,7 @@ export function TableOfContents({ headings: initialHeadings }: { headings: Markd
   const visible = filterTocHeadings(headings, siteConfig.toc.depth);
   if (!visible.length) return null;
   return (
-    <section className="card-base onload-animation p-4">
+    <section className="card-base onload-animation hidden p-4 min-[1024px]:block">
       <header className="mb-3 flex items-center gap-2 font-bold">
         <Icon icon="material-symbols:toc" className="text-xl text-[var(--primary)]" />
         <span>{i18n(I18nKey.tableOfContents)}</span>

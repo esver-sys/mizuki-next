@@ -59,14 +59,14 @@ export async function MainGrid({
           <div
             id="main-grid"
             data-layout-mode="list"
-            className={`mobile-both-sidebar mx-auto grid w-full grid-cols-1 gap-4 px-2 transition duration-700 md:grid-cols-[17.5rem_1fr] md:px-4 lg:grid-cols-[17.5rem_1fr_17.5rem] ${wide ? "main-wide" : ""}`}
+            className={`mobile-both-sidebar mx-auto grid w-full grid-cols-1 gap-4 px-2 transition duration-700 min-[1024px]:grid-cols-[15.5rem_minmax(0,1fr)] md:px-4 lg:grid-cols-[17.5rem_minmax(0,1fr)_17.5rem] ${wide ? "main-wide" : ""}`}
           >
             <LeftSidebar headings={headings} />
             <main
               id="swup-container"
-              className="transition-main col-start-1 row-start-1 min-w-0 md:col-start-2 lg:col-start-2"
+              className="transition-main col-start-1 row-start-1 min-w-0 min-[1024px]:col-start-2 lg:col-start-2"
             >
-              <div id="content-wrapper" className="page-enter transition-leaving">
+              <div id="content-wrapper" className="page-enter transition-leaving min-w-0">
                 {children}
                 <div className="footer hidden lg:block">
                   <Footer />

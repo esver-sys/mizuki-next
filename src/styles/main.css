@@ -5,6 +5,8 @@
 /* 导入追番页面样式 */
 @import "./anime.css";
 @import "./feature-pages.css";
+/* 导入媒体转换工作台样式 */
+@import "./media-converter.css";
 /* 导入动画样式 */
 @import "./transition.css";
 @import "./animation-enhancements.css";
@@ -460,6 +462,11 @@ html {
     @apply pointer-events-none invisible absolute top-full left-0 z-50 translate-y-[-8px] transform pt-2 opacity-0 transition-all duration-200 ease-out;
   }
 
+  .dropdown-container:last-child .dropdown-menu {
+    left: auto;
+    right: 0;
+  }
+
   .dropdown-container:hover .dropdown-menu,
   .dropdown-container:focus-within .dropdown-menu {
     @apply pointer-events-auto visible translate-y-0 opacity-100;
@@ -654,6 +661,34 @@ html {
   width: 100%;
   height: 100%;
   margin-bottom: 0;
+  flex-direction: column-reverse;
+}
+
+.post-list-container.grid-mode .post-card-item .post-card-content {
+  width: 100% !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+.post-list-container.grid-mode .post-card-item .post-card-title {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.post-list-container.grid-mode .post-card-item .post-card-title::before {
+  display: none !important;
+}
+
+.post-list-container.grid-mode .post-card-item .post-card-cover {
+  position: relative !important;
+  inset: auto !important;
+  width: calc(100% - 2rem) !important;
+  height: 11rem !important;
+  max-height: 11rem !important;
+  margin: 1rem 1rem 0 !important;
+}
+
+.post-list-container.grid-mode .post-card-item .post-card-enter {
+  display: none !important;
 }
 
 .post-list-container.grid-mode .post-card-item .stats {

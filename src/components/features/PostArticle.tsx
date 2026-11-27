@@ -214,12 +214,15 @@ function PostNavigation({ post }: { post: PostEntry }) {
   return (
     <nav className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Post navigation">
       {post.prev ? (
-        <Link href={post.prev.url} className="btn-card group rounded-xl p-4 text-left">
+        <Link
+          href={post.prev.url}
+          className="btn-card group min-w-0 flex-col items-start justify-center rounded-xl p-4 text-left"
+        >
           <span className="text-50 mb-1 flex items-center gap-1 text-xs">
             <ChevronLeft size={14} />
             上一篇
           </span>
-          <span className="line-clamp-2 font-bold group-hover:text-[var(--primary)]">
+          <span className="line-clamp-2 w-full font-bold group-hover:text-[var(--primary)]">
             {post.prev.data.title}
           </span>
         </Link>
@@ -227,12 +230,15 @@ function PostNavigation({ post }: { post: PostEntry }) {
         <span />
       )}
       {post.next && (
-        <Link href={post.next.url} className="btn-card group rounded-xl p-4 text-right">
+        <Link
+          href={post.next.url}
+          className="btn-card group min-w-0 flex-col items-end justify-center rounded-xl p-4 text-right"
+        >
           <span className="text-50 mb-1 flex items-center justify-end gap-1 text-xs">
             下一篇
             <ChevronRight size={14} />
           </span>
-          <span className="line-clamp-2 font-bold group-hover:text-[var(--primary)]">
+          <span className="line-clamp-2 w-full font-bold group-hover:text-[var(--primary)]">
             {post.next.data.title}
           </span>
         </Link>

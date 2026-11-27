@@ -18,6 +18,7 @@ const featureByUrl: Record<string, keyof typeof siteConfig.featurePages> = {
   "/devices/": "devices",
   "/ai-tools/": "aiTools",
   "/tools/": "tools",
+  "/tools/media-converter/": "tools",
   "/tools/video-converter/": "tools",
   "/tools/image-converter/": "tools",
 };

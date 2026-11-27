@@ -30,8 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "rss",
     "atom",
     ...featurePaths,
-    ...(siteConfig.featurePages.tools ? ["tools/video-converter"] : []),
-    ...(siteConfig.featurePages.tools ? ["tools/image-converter"] : []),
+    ...(siteConfig.featurePages.tools ? ["tools/media-converter"] : []),
   ];
   const pages: MetadataRoute.Sitemap = staticPaths.map((route) => ({
     url: new URL(`/${route}${route ? "/" : ""}`, base).toString(),

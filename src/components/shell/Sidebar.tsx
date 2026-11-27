@@ -17,23 +17,25 @@ export async function LeftSidebar({ headings = [] }: { headings?: MarkdownHeadin
   return (
     <aside
       id="sidebar"
-      className="row-start-1 row-end-2 hidden w-full flex-col gap-4 self-start md:col-start-1 md:flex lg:row-end-auto"
+      className="hidden w-full gap-4 self-start min-[1024px]:row-start-1 min-[1024px]:flex min-[1024px]:flex-col md:col-start-1 md:row-start-2 md:grid md:grid-cols-2 md:items-start"
     >
       <Profile />
-      <Announcement config={announcementConfig} />
-      <Widget title={i18n(I18nKey.tags)} icon="material-symbols:label-outline">
-        <div className="flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <Link
-              key={tag.name}
-              href={`/archive/?tag=${encodeURIComponent(tag.name)}`}
-              className="btn-regular rounded-lg px-2.5 py-1.5 text-xs"
-            >
-              {tag.name}
-            </Link>
-          ))}
-        </div>
-      </Widget>
+      <div className="flex flex-col gap-4 min-[1024px]:contents">
+        <Announcement config={announcementConfig} />
+        <Widget title={i18n(I18nKey.tags)} icon="material-symbols:label-outline">
+          <div className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <Link
+                key={tag.name}
+                href={`/archive/?tag=${encodeURIComponent(tag.name)}`}
+                className="btn-regular rounded-lg px-2.5 py-1.5 text-xs"
+              >
+                {tag.name}
+              </Link>
+            ))}
+          </div>
+        </Widget>
+      </div>
       <TableOfContents headings={headings} />
     </aside>
   );
@@ -82,7 +84,7 @@ function Profile() {
       <Link
         aria-label="Back to Home"
         href="/"
-        className="group relative mx-auto mt-1 mb-3 block max-w-48 overflow-hidden rounded-xl active:scale-95 lg:mx-0 lg:mt-0 lg:max-w-none"
+        className="group relative mx-auto mt-1 mb-3 block aspect-square w-full max-w-48 overflow-hidden rounded-xl active:scale-95 lg:mx-0 lg:mt-0 lg:max-w-none"
       >
         <div className="absolute z-10 flex h-full w-full items-center justify-center transition group-hover:bg-black/30">
           <Icon

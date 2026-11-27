@@ -148,13 +148,14 @@ Markdown 管线支持 GFM、数学公式、代码高亮、Mermaid、PlantUML、M
 
 ## 架构约束
 
-### 视频编码转换
+### 媒体格式转换（图片 + 视频）
 
-`/tools/` 提供视频转换入口，`/tools/video-converter/` 支持输出 MP4（H.264/AAC）和 WebM（VP8/Opus），可选择画质、最高分辨率以及是否保留第一条音轨。分辨率保持比例，不放大视频，并对齐到偶数像素；字幕和额外音轨不保留。两个页面及 sitemap 入口均受 `siteConfig.featurePages.tools` 控制。
+`/tools/` 提供统一的媒体转换入口 `/tools/media-converter/`，将图片格式转换与视频编码转换整合为同一工作台（旧入口 `/tools/image-converter/` 与 `/tools/video-converter/` 自动重定向到对应模式）。拖入文件时可自动识别图片或视频并切换模式。页面、导航和 sitemap 入口均受 `siteConfig.featurePages.tools` 控制。
 
-视频只在浏览器内处理，不上传服务器。单文件上限为 200 MB，单次转换最长 30 分钟；实际内存消耗可能高于文件体积，移动设备宜使用短视频。输入格式是否可转换取决于 FFmpeg 内置解码器，浏览器不能预览的格式仍可尝试转换。转换失败会显示错误，取消会终止 Worker 并释放引擎内存。
+- **视频模式**：支持输出 MP4（H.264/AAC）和 WebM（VP8/Opus），可选择画质、最高分辨率以及是否保留第一条音轨。分辨率保持比例，不放大视频，并对齐到偶数像素；字幕和额外音轨不保留。单文件上限为 200 MB，单次转换最长 30 分钟；实际内存消耗可能高于文件体积，移动设备宜使用短视频。输入格式是否可转换取决于 FFmpeg 内置解码器，浏览器不能预览的格式仍可尝试转换。转换失败会显示错误，取消会终止 Worker 并释放引擎内存。
+- **图片模式**：支持最多 20 张 PNG、JPEG、WebP、GIF 批量输入（支持拖放与 `Ctrl+V` 粘贴），输出 PNG、JPEG、WebP、ICO（支持 Favicon / 完整应用图标预设），AVIF 与 BMP 按浏览器 Canvas 支持情况启用。支持实时滤镜与旋转预览、自定义尺寸缩放、前后对比滑块预览与批量 ZIP 打包下载。单文件须非空且不超过 30 MB，最多 4000 万像素，单边不超过 16384 像素；PNG 与 BMP 无损输出，JPEG 将透明区域填充为白色，动图仅导出首帧，不保留原始 EXIF 元数据。
 
-`pnpm dev`、`pnpm build` 和 `pnpm start` 统一通过 `scripts/next.mjs` 运行。脚本会准备锁定版本的 `@ffmpeg/core` 单线程引擎，将文件复制到被 Git 忽略的 `public/ffmpeg/`；开发模式默认启用 Turbopack，服务端口通过 `PORT` 环境变量设置（默认 `5321`）。首次转换按需从本站加载约 32 MB 资源，不依赖外部 CDN，也不需要跨源隔离响应头。部署时必须包含构建生成的 `public/ffmpeg/`；直接运行 `next dev` 或 `next build` 会跳过资源准备。FFmpeg core 使用 GPL-2.0-or-later，分发时应保留其许可证并遵守上游授权要求。
+`pnpm dev`、`pnpm build` 和 `pnpm start` 统一通过 `scripts/next.mjs` 运行。脚本会准备锁定版本的 `@ffmpeg/core` 单线程引擎，将文件复制到被 Git 忽略的 `public/ffmpeg/`；开发模式默认启用 Turbopack，服务端口通过 `PORT` 环境变量设置（默认 `5321`）。首次视频转换按需从本站加载约 32 MB 资源，不依赖外部 CDN，也不需要跨源隔离响应头。部署时必须包含构建生成的 `public/ffmpeg/`；直接运行 `next dev` 或 `next build` 会跳过资源准备。FFmpeg core 使用 GPL-2.0-or-later，分发时应保留其许可证并遵守上游授权要求。
 
 - 页面和布局默认使用服务端组件；浏览器状态、事件处理器或浏览器专用依赖放在职责明确的客户端组件中。
 - 文件系统访问、Markdown 解析、Feed 生成和 Node 加密逻辑保留在服务端模块；客户端组件不得导入这些辅助函数。
@@ -170,12 +171,6 @@ pnpm check
 ```
 
 不要手动编辑 `.next/`、`node_modules/` 或 `tsconfig.tsbuildinfo`。如果 `pnpm format:check` 报告格式问题，先运行 `pnpm format`，再查看变更是否超出本次任务范围。生成目录会被忽略，提交前应运行 `pnpm check` 完成完整验证。
-
-### 图片转换
-
-`/tools/image-converter/` 支持单张 PNG、JPEG、WebP、GIF 输入，输出 PNG、JPEG、WebP 或 ICO；AVIF、BMP 输出根据浏览器 Canvas 支持情况启用。文件完全在浏览器本地处理，不上传，也不加载额外转换引擎。支持点击选择、拖放、质量调节和下载；保留原始尺寸。文件须非空且不超过 30 MB，最多 4000 万像素，单边不超过 16384 像素。浏览器仍可能因设备资源或格式支持限制而转换失败，页面会显示错误。
-
-PNG 和 ICO 无损输出，不使用质量参数；JPEG 将透明区域填充为白色；ICO 输出包含常用 favicon 尺寸；动画仅输出静态画面，原始 EXIF 等元数据不保留。输出文件不保证更小。页面、导航和 sitemap 入口均受 `siteConfig.featurePages.tools` 控制。图片与视频工具均使用 Tailwind 类名和站点颜色变量。
 
 ## Redis 学习系列与阅读模式
 

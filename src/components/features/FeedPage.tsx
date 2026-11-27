@@ -68,8 +68,8 @@ export async function FeedPage({ type }: { type: keyof typeof keys }) {
                 <p className="text-70 text-sm">{i18n(text.copyToReader)}</p>
               </div>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <code className="text-70 rounded-lg border border-[var(--line-divider)] bg-[var(--card-bg)] px-3 py-2 text-sm break-all">
+            <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
+              <code className="text-70 min-w-0 flex-1 overflow-x-auto rounded-lg border border-[var(--line-divider)] bg-[var(--card-bg)] px-3 py-2 text-sm break-all sm:break-normal sm:whitespace-nowrap">
                 {feedUrl}
               </code>
               <CopyTextButton
