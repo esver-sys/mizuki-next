@@ -2,19 +2,20 @@
 
 ## 页面
 
-| URL                                                                                                | 实现                                              | 说明                                      |
-| -------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------- |
-| `/`、`/{page}/`                                                                                    | `app/page.tsx`、`app/[...permalink]/page.tsx`     | 首页与数字分页                            |
-| `/{permalink}/`                                                                                    | `app/[...permalink]/page.tsx`                     | 配置生成的根路径固定链接与规格页回退匹配  |
-| `/posts/{slug}/`、`/posts/{alias}/`                                                                | `app/posts/[...slug]/page.tsx`                    | 默认文章路径与 `alias` 兼容路径           |
-| `/archive/`                                                                                        | `app/archive/page.tsx`                            | 按年份、分类和标签浏览                    |
-| `/about/`                                                                                          | `app/about/page.tsx`                              | 渲染 `content/spec/about.md`              |
-| `/friends/`                                                                                        | `app/friends/page.tsx`                            | 渲染 `content/spec/friends.md` 与友链数据 |
-| `/anime/`、`/diary/`、`/projects/`、`/skills/`、`/timeline/`、`/devices/`、`/ai-tools/`、`/tools/` | 对应特色页面                                      | 由 `siteConfig.featurePages` 控制访问     |
-| `/tools/video-converter/`                                                                          | `app/tools/video-converter/page.tsx`              | 浏览器本地视频转换                        |
-| `/tools/image-converter/`                                                                          | `app/tools/image-converter/page.tsx`              | 浏览器 Canvas 本地转换 PNG/JPEG/WebP      |
-| `/albums/`、`/albums/{id}/`                                                                        | `app/albums/page.tsx`、`app/albums/[id]/page.tsx` | 相册列表与详情                            |
-| `/rss/`、`/atom/`                                                                                  | `app/rss/page.tsx`、`app/atom/page.tsx`           | 面向读者的 Feed 说明页和最近文章列表      |
+| URL                                                                                                | 实现                                              | 说明                                              |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| `/`、`/{page}/`                                                                                    | `app/page.tsx`、`app/[...permalink]/page.tsx`     | 首页与数字分页                                    |
+| `/{permalink}/`                                                                                    | `app/[...permalink]/page.tsx`                     | 配置生成的根路径固定链接与规格页回退匹配          |
+| `/posts/{slug}/`、`/posts/{alias}/`                                                                | `app/posts/[...slug]/page.tsx`                    | 默认文章路径与 `alias` 兼容路径                   |
+| `/archive/`                                                                                        | `app/archive/page.tsx`                            | 按年份、分类和标签浏览                            |
+| `/about/`                                                                                          | `app/about/page.tsx`                              | 渲染 `content/spec/about.md`                      |
+| `/friends/`                                                                                        | `app/friends/page.tsx`                            | 渲染 `content/spec/friends.md` 与友链数据         |
+| `/anime/`、`/diary/`、`/projects/`、`/skills/`、`/timeline/`、`/devices/`、`/ai-tools/`、`/tools/` | 对应特色页面                                      | 由 `siteConfig.featurePages` 控制访问             |
+| `/tools/media-converter/`                                                                          | `app/tools/media-converter/page.tsx`              | 统一的本地图片与视频格式转换工作台                |
+| `/tools/video-converter/`                                                                          | `app/tools/video-converter/page.tsx`              | 兼容重定向至 `/tools/media-converter/?mode=video` |
+| `/tools/image-converter/`                                                                          | `app/tools/image-converter/page.tsx`              | 兼容重定向至 `/tools/media-converter/?mode=image` |
+| `/albums/`、`/albums/{id}/`                                                                        | `app/albums/page.tsx`、`app/albums/[id]/page.tsx` | 相册列表与详情                                    |
+| `/rss/`、`/atom/`                                                                                  | `app/rss/page.tsx`、`app/atom/page.tsx`           | 面向读者的 Feed 说明页和最近文章列表              |
 
 文章 `/posts/ai_learn/` 对应 `content/posts/ai_learn.md`，内容为前端转 AI 全栈软件开发工程师的 16 周学习路线与 GitHub 资源手册。
 

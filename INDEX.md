@@ -47,21 +47,22 @@ app/layout.tsx
 
 ### 特色页面
 
-| 公共 URL                  | 源码入口                                                                     | 数据与交互                                                                                |
-| ------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `/anime/`                 | [`app/anime/page.tsx`](./app/anime/page.tsx)                                 | `src/data/anime.ts` 或站点配置指定的数据源。                                              |
-| `/diary/`                 | [`app/diary/page.tsx`](./app/diary/page.tsx)                                 | 静态日记数据，可选由 `diaryApiUrl` 提供客户端数据。                                       |
-| `/friends/`               | [`app/friends/page.tsx`](./app/friends/page.tsx)                             | `src/data/friends.ts`、标签筛选和 `content/spec/friends.md`。                             |
-| `/projects/`              | [`app/projects/page.tsx`](./app/projects/page.tsx)                           | `src/data/projects.ts` 和卡片列表。                                                       |
-| `/skills/`                | [`app/skills/page.tsx`](./app/skills/page.tsx)                               | `src/data/skills.ts` 和筛选。                                                             |
-| `/timeline/`              | [`app/timeline/page.tsx`](./app/timeline/page.tsx)                           | `src/data/timeline.ts` 和时间顺序。                                                       |
-| `/devices/`               | [`app/devices/page.tsx`](./app/devices/page.tsx)                             | `src/data/devices.ts` 和客户端交互。                                                      |
-| `/ai-tools/`              | [`app/ai-tools/page.tsx`](./app/ai-tools/page.tsx)                           | `src/data/ai-tools.ts` 和工具目录。                                                       |
-| `/tools/`                 | [`app/tools/page.tsx`](./app/tools/page.tsx)                                 | `src/data/tools.ts` 和自制工具目录。                                                      |
-| `/tools/video-converter/` | [`app/tools/video-converter/page.tsx`](./app/tools/video-converter/page.tsx) | `VideoConverter` 客户端组件负责本地 FFmpeg 转换；由 `featurePages.tools` 控制。           |
-| `/tools/image-converter/` | `app/tools/image-converter/page.tsx`                                         | `ImageConverter` 使用浏览器 Canvas 本地转换 PNG/JPEG/WebP；由 `featurePages.tools` 控制。 |
-| `/albums/`                | [`app/albums/page.tsx`](./app/albums/page.tsx)                               | 扫描公开与受保护相册目录，过滤隐藏相册。                                                  |
-| `/albums/{id}/`           | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx)                 | 相册详情、Fancybox 画廊和服务端密码解锁。                                                 |
+| 公共 URL                  | 源码入口                                                                     | 数据与交互                                                                                                    |
+| ------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `/anime/`                 | [`app/anime/page.tsx`](./app/anime/page.tsx)                                 | `src/data/anime.ts` 或站点配置指定的数据源。                                                                  |
+| `/diary/`                 | [`app/diary/page.tsx`](./app/diary/page.tsx)                                 | 静态日记数据，可选由 `diaryApiUrl` 提供客户端数据。                                                           |
+| `/friends/`               | [`app/friends/page.tsx`](./app/friends/page.tsx)                             | `src/data/friends.ts`、标签筛选和 `content/spec/friends.md`。                                                 |
+| `/projects/`              | [`app/projects/page.tsx`](./app/projects/page.tsx)                           | `src/data/projects.ts` 和卡片列表。                                                                           |
+| `/skills/`                | [`app/skills/page.tsx`](./app/skills/page.tsx)                               | `src/data/skills.ts` 和筛选。                                                                                 |
+| `/timeline/`              | [`app/timeline/page.tsx`](./app/timeline/page.tsx)                           | `src/data/timeline.ts` 和时间顺序。                                                                           |
+| `/devices/`               | [`app/devices/page.tsx`](./app/devices/page.tsx)                             | `src/data/devices.ts` 和客户端交互。                                                                          |
+| `/ai-tools/`              | [`app/ai-tools/page.tsx`](./app/ai-tools/page.tsx)                           | `src/data/ai-tools.ts` 和工具目录。                                                                           |
+| `/tools/`                 | [`app/tools/page.tsx`](./app/tools/page.tsx)                                 | `src/data/tools.ts` 和自制工具目录。                                                                          |
+| `/tools/media-converter/` | [`app/tools/media-converter/page.tsx`](./app/tools/media-converter/page.tsx) | `MediaConverter` 整合本地图片（Canvas）与视频（FFmpeg WebAssembly）转换工作台；由 `featurePages.tools` 控制。 |
+| `/tools/video-converter/` | [`app/tools/video-converter/page.tsx`](./app/tools/video-converter/page.tsx) | 兼容入口，重定向至 `/tools/media-converter/?mode=video`；由 `featurePages.tools` 控制。                       |
+| `/tools/image-converter/` | [`app/tools/image-converter/page.tsx`](./app/tools/image-converter/page.tsx) | 兼容入口，重定向至 `/tools/media-converter/?mode=image`；由 `featurePages.tools` 控制。                       |
+| `/albums/`                | [`app/albums/page.tsx`](./app/albums/page.tsx)                               | 扫描公开与受保护相册目录，过滤隐藏相册。                                                                      |
+| `/albums/{id}/`           | [`app/albums/[id]/page.tsx`](./app/albums/%5Bid%5D/page.tsx)                 | 相册详情、Fancybox 画廊和服务端密码解锁。                                                                     |
 
 特色页面在页面入口使用 `siteConfig.featurePages` 做访问控制；`src/lib/navigation.ts` 使用同一配置过滤导航；`app/sitemap.ts` 使用同一配置过滤 sitemap。新增、删除或重命名特色路由时，必须同步更新这三处行为及 [`docs/routes.md`](./docs/routes.md)。
 

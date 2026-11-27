@@ -45,13 +45,13 @@ export default async function ArchivePage({
           .map(([year, entries]) => (
             <section key={year}>
               <header className="flex h-15 w-full flex-row items-center">
-                <div className="text-75 w-[15%] text-right text-2xl font-bold md:w-[10%]">
+                <div className="text-75 w-16 shrink-0 text-right text-2xl font-bold whitespace-nowrap md:w-20">
                   {year}
                 </div>
-                <div className="w-[15%] md:w-[10%]">
+                <div className="w-10 shrink-0 md:w-12">
                   <div className="mx-auto h-3 w-3 rounded-full outline outline-2 outline-[var(--primary)]" />
                 </div>
-                <div className="text-50 w-[70%] md:w-[80%]">
+                <div className="text-50 min-w-0 flex-1">
                   {entries.length} {entries.length === 1 ? "post" : "posts"}
                 </div>
               </header>
@@ -62,16 +62,16 @@ export default async function ArchivePage({
                   className="group btn-plain block h-10 w-full rounded-lg hover:text-[initial]"
                 >
                   <span className="flex h-full items-center">
-                    <time className="text-50 w-[15%] text-right text-sm md:w-[10%]">
+                    <time className="text-50 w-16 shrink-0 text-right text-sm whitespace-nowrap md:w-20">
                       {post.data.published.toISOString().slice(5, 10)}
                     </time>
-                    <span className="dash-line relative flex h-full w-[15%] items-center md:w-[10%]">
+                    <span className="dash-line relative flex h-full w-10 shrink-0 items-center md:w-12">
                       <span className="z-10 mx-auto h-1 w-1 rounded bg-[var(--primary)] outline-4 outline-[var(--card-bg)] transition-all group-hover:h-5" />
                     </span>
-                    <span className="text-75 w-[70%] truncate pr-8 text-left font-bold transition-all group-hover:translate-x-1 group-hover:text-[var(--primary)] md:w-[65%]">
+                    <span className="text-75 min-w-0 flex-1 truncate pr-4 text-left font-bold transition-all group-hover:translate-x-1 group-hover:text-[var(--primary)]">
                       {post.data.title}
                     </span>
-                    <span className="text-30 hidden w-[15%] truncate text-left text-sm md:block">
+                    <span className="text-30 hidden max-w-[28%] shrink-0 truncate text-right text-sm md:block">
                       {post.data.tags.map((tag) => `#${tag}`).join(" ")}
                     </span>
                   </span>

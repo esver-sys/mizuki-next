@@ -17,6 +17,7 @@ const routes = [
   "app/devices/page.tsx",
   "app/ai-tools/page.tsx",
   "app/tools/page.tsx",
+  "app/tools/media-converter/page.tsx",
   "app/tools/video-converter/page.tsx",
   "app/tools/image-converter/page.tsx",
   "app/albums/page.tsx",
@@ -53,35 +54,25 @@ test("target source has no Astro or Svelte runtime dependency", async () => {
   assert.doesNotMatch(packageJson, /@astrojs|"astro"/);
 });
 
-test("video converter route and discovery respect the tools feature switch", async () => {
+test("unified media converter route and legacy redirects respect the tools feature switch", async () => {
   const read = (file) => readFile(path.join(root, file), "utf8");
-  const page = await read("app/tools/video-converter/page.tsx");
-  assert.match(page, /if \(!siteConfig.featurePages.tools\) notFound\(\)/);
-  assert.match(page, /canonical: "\/tools\/video-converter\/"/);
-  assert.match(await read("src/data/tools.ts"), /url: "\/tools\/video-converter\/"/);
-  assert.match(await read("src/lib/navigation.ts"), /"\/tools\/video-converter\/": "tools"/);
+  const mediaPage = await read("app/tools/media-converter/page.tsx");
+  assert.match(mediaPage, /if \(!siteConfig.featurePages.tools\) notFound\(\)/);
+  assert.match(mediaPage, /canonical: "\/tools\/media-converter\/"/);
+  assert.match(await read("src/data/tools.ts"), /url: "\/tools\/media-converter\/"/);
+  assert.match(await read("src/lib/navigation.ts"), /"\/tools\/media-converter\/": "tools"/);
   assert.match(
     await read("app/sitemap.ts"),
-    /siteConfig.featurePages.tools\s*\?\s*\["tools\/video-converter"\]/
+    /siteConfig.featurePages.tools\s*\?\s*\["tools\/media-converter"\]/
   );
-  for (const document of ["INDEX.md", "docs/routes.md"]) {
-    assert.match(await read(document), /\/tools\/video-converter\//);
-  }
-});
-
-test("image converter route and discovery respect the tools feature switch", async () => {
-  const read = (file) => readFile(path.join(root, file), "utf8");
-  const page = await read("app/tools/image-converter/page.tsx");
-  assert.match(page, /if \(!siteConfig.featurePages.tools\) notFound\(\)/);
-  assert.match(page, /canonical: "\/tools\/image-converter\/"/);
-  assert.match(await read("src/data/tools.ts"), /url: "\/tools\/image-converter\/"/);
-  assert.match(await read("src/lib/navigation.ts"), /"\/tools\/image-converter\/": "tools"/);
-  assert.match(
-    await read("app/sitemap.ts"),
-    /siteConfig.featurePages.tools\s*\?\s*\["tools\/image-converter"\]/
-  );
+  const videoPage = await read("app/tools/video-converter/page.tsx");
+  assert.match(videoPage, /if \(!siteConfig.featurePages.tools\) notFound\(\)/);
+  assert.match(videoPage, /redirect\("\/tools\/media-converter\/\?mode=video"\)/);
+  const imagePage = await read("app/tools/image-converter/page.tsx");
+  assert.match(imagePage, /if \(!siteConfig.featurePages.tools\) notFound\(\)/);
+  assert.match(imagePage, /redirect\("\/tools\/media-converter\/\?mode=image"\)/);
   for (const document of ["INDEX.md", "docs/routes.md", "README.md"]) {
-    assert.match(await read(document), /\/tools\/image-converter\//);
+    assert.match(await read(document), /\/tools\/media-converter\//);
   }
 });
 

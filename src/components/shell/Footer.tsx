@@ -4,8 +4,8 @@ import { footerConfig, profileConfig, siteConfig } from "@/config";
 export function Footer() {
   return (
     <footer className="col-span-full">
-      <div className="mx-32 my-10 border-t border-dashed border-black/10 dark:border-white/15" />
-      <div className="text-50 mb-12 flex flex-col items-center justify-center px-6 text-center text-sm">
+      <div className="mx-8 my-8 border-t border-dashed border-black/10 md:mx-20 lg:mx-32 lg:my-10 dark:border-white/15" />
+      <div className="text-50 mb-20 flex flex-col items-center justify-center px-6 text-center text-sm lg:mb-12">
         <div className="mb-2">
           &copy; {new Date().getFullYear()} {profileConfig.name}. 保留所有权利。 /{" "}
           <Link className="link font-medium text-[var(--primary)]" href="/rss/">

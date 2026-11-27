@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, ListTree } from "lucide-react";
+import { ArrowUp, ListTree, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Fancybox } from "@fancyapps/ui";
 import { expressiveCodeConfig, sakuraConfig, siteConfig } from "@/config";
@@ -149,13 +149,21 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
     };
   }, [activeHeadings, pathname]);
   useEffect(() => {
+    if (!toc) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setToc(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [toc]);
+  useEffect(() => {
     const apply = (layout: string) => {
       const grid = document.getElementById("main-grid");
       const right = document.getElementById("right-sidebar");
       if (!grid) return;
       const gridMode = layout === "grid";
       grid.dataset.layoutMode = gridMode ? "grid" : "list";
-      grid.style.gridTemplateColumns = gridMode ? "17.5rem minmax(0, 1fr)" : "";
+      grid.style.gridTemplateColumns = "";
       if (right) right.style.display = gridMode ? "none" : "";
       for (const list of document.querySelectorAll<HTMLElement>(".post-list-container")) {
         list.classList.toggle("grid-mode", gridMode);
@@ -179,10 +187,10 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
   }, [pathname]);
   return (
     <>
-      <div className="fixed right-4 bottom-4 z-40 flex flex-col gap-2 lg:right-5 lg:bottom-16">
+      <div className="fixed right-3 bottom-[4.25rem] z-40 flex flex-col gap-2 md:right-4 md:bottom-[4.5rem] lg:right-5">
         {siteConfig.toc.enable && siteConfig.toc.mobileTop && activeHeadings.length > 0 && (
           <button
-            className="btn-card fixed top-16 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-xl shadow-lg md:hidden"
+            className="btn-card fixed top-20 right-3 z-40 flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line-divider)] shadow-lg md:hidden"
             aria-label="Table of contents"
             onClick={() => setToc(!toc)}
           >
@@ -191,7 +199,7 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
         )}
         {siteConfig.toc.enable && siteConfig.toc.floating && activeHeadings.length > 0 && (
           <button
-            className="btn-card hidden h-11 w-11 items-center justify-center rounded-xl shadow-lg md:flex"
+            className="btn-card hidden h-11 w-11 items-center justify-center rounded-xl border border-[var(--line-divider)] shadow-lg md:flex"
             aria-label="Table of contents"
             onClick={() => setToc(!toc)}
           >
@@ -200,7 +208,7 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
         )}
         {top && (
           <button
-            className="btn-card flex h-11 w-11 items-center justify-center rounded-xl shadow-lg"
+            className="btn-card flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line-divider)] shadow-lg"
             aria-label="Back to top"
             onClick={() => scrollTo({ top: 0, behavior: "smooth" })}
           >
@@ -209,8 +217,21 @@ export function Runtime({ headings = [] }: { headings?: MarkdownHeading[] }) {
         )}
       </div>
       {toc && siteConfig.toc.enable && (
-        <div className="card-base fixed inset-x-4 bottom-20 z-50 max-h-[55vh] overflow-y-auto p-4 shadow-2xl md:left-auto md:w-96">
-          <h2 className="mb-3 font-bold">Table of Contents</h2>
+        <div
+          id="mobile-toc-panel"
+          className="card-base fixed inset-x-3 bottom-[4.5rem] z-50 max-h-[55vh] overflow-y-auto p-4 shadow-2xl md:right-4 md:bottom-[4.75rem] md:left-auto md:w-[min(22rem,calc(100vw-2rem))] lg:right-5"
+        >
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="font-bold">Table of Contents</h2>
+            <button
+              type="button"
+              className="btn-plain h-8 w-8 rounded-lg"
+              aria-label="Close table of contents"
+              onClick={() => setToc(false)}
+            >
+              <X size={15} />
+            </button>
+          </div>
           {filterTocHeadings(activeHeadings, siteConfig.toc.depth).map((heading, index) => (
             <a
               key={heading.slug}

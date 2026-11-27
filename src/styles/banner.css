@@ -315,6 +315,10 @@ body.wallpaper-transparent #toc-inner-wrapper:has(table-of-contents[data-loaded=
   user-drag: none;
 }
 
+#banner-wrapper {
+  overflow-x: clip;
+}
+
 #banner-carousel {
   overflow: hidden !important;
 }
@@ -560,97 +564,68 @@ html.is-page-transitioning #header-waves {
 }
 
 /* ==========================================================================
-   平板设备 Grid 模式
+   平板设备 Grid 模式与宽屏工具页
    ========================================================================== */
 @media (768px <= width < 1280px) {
   #main-grid[data-layout-mode="grid"] {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: auto auto auto !important;
   }
 
   #main-grid[data-layout-mode="grid"] #swup-container {
-    grid-column: 1 / 2;
+    grid-column: 1 / -1;
     grid-row: 1 / 2;
   }
 
   #main-grid[data-layout-mode="grid"] #sidebar {
-    grid-column: 1 / 2 !important;
+    grid-column: 1 / -1 !important;
     grid-row: 2 / 3 !important;
     width: 100% !important;
     max-width: none !important;
-    margin-top: 1.5rem !important;
-    margin-bottom: 1.5rem !important;
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
+    margin-top: 0.5rem !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
     gap: 1rem !important;
   }
+}
 
-  #main-grid[data-layout-mode="grid"] #sidebar > div,
-  #main-grid[data-layout-mode="grid"] #sidebar #sidebar-sticky,
-  /* only flatten tablet-specific .sidebar-content (those with lg:hidden), prevent desktop containers from being forced visible on tablet */
-  #main-grid[data-layout-mode="grid"] #sidebar .sidebar-content.lg\:hidden {
-    display: contents !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: auto !important;
+@media (1024px <= width < 1280px) {
+  #main-grid.main-wide {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* 侧边栏组件宽度调整 - 四列显示 */
-  #main-grid[data-layout-mode="grid"] #sidebar .sidebar-content > * {
-    width: calc(25% - 0.75rem) !important;
-    flex: 0 0 calc(25% - 0.75rem) !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+  #main-grid.main-wide #swup-container {
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
 
-  /* 公告栏特殊样式调整 */
-  #main-grid[data-layout-mode="grid"]
-    #sidebar
-    widget-layout[data-id="announcement"]
-    .flex.items-center.justify-between
-    > div:first-child {
-    width: 100% !important;
-    flex: 1 !important;
-  }
-
-  /* 公告栏拉伸链接按钮 */
-  #main-grid[data-layout-mode="grid"] #sidebar widget-layout[data-id="announcement"] a {
-    display: block !important;
-    width: 100% !important;
-    text-align: center !important;
-  }
-
-  /* 公告栏隐藏关闭按钮 */
-  #main-grid[data-layout-mode="grid"]
-    #sidebar
-    widget-layout[data-id="announcement"]
-    button[onclick="closeAnnouncement()"] {
-    display: none !important;
+  #main-grid.main-wide #sidebar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
   }
 }
 
 /* ==========================================================================
-   桌面设备 Grid 模式
+   桌面设备 Grid 模式与宽屏工具页
    ========================================================================== */
 @media (width >= 1280px) {
-  #main-grid[data-layout-mode="grid"] {
-    grid-template-columns: 17.5rem 1fr !important;
+  #main-grid[data-layout-mode="grid"],
+  #main-grid.main-wide {
+    grid-template-columns: 17.5rem minmax(0, 1fr) !important;
   }
 
-  #main-grid[data-layout-mode="grid"] #swup-container {
+  #main-grid[data-layout-mode="grid"] #swup-container,
+  #main-grid.main-wide #swup-container {
     grid-column: 2 / 3;
   }
-}
 
-/* 确保大屏桌面设备 Grid 模式配置 */
-@media (width >= 1280px) {
-  #main-grid[data-layout-mode="grid"] {
-    grid-template-columns: 17.5rem 1fr !important;
-  }
-
-  #main-grid[data-layout-mode="grid"] #swup-container {
-    grid-column: 2 / 3;
+  #main-grid.main-wide #right-sidebar {
+    display: none;
   }
 }
 
@@ -684,9 +659,9 @@ html.is-page-transitioning #header-waves {
 }
 
 /* ==========================================================================
-   移动端横屏优化
+   移动端横屏优化（低高度横屏，排除 iPad 等高屏平板横屏）
    ========================================================================== */
-@media (width < 1280px) and (orientation: landscape) {
+@media (width < 1280px) and (orientation: landscape) and (max-height: 600px) {
   #banner-wrapper:not(.mobile-hide-banner) {
     top: 0 !important;
     height: 60vh !important;
@@ -721,6 +696,29 @@ html.is-page-transitioning #header-waves {
   }
 }
 
+/* 平板横屏优化 (768px - 1279px 且高度 > 600px) */
+@media (768px <= width < 1280px) and (orientation: landscape) and (min-height: 601px) {
+  body.enable-banner #banner-wrapper:not(.mobile-hide-banner) {
+    top: 0 !important;
+    height: 58vh !important;
+    min-height: 380px !important;
+  }
+
+  body.enable-banner .absolute.w-full.z-30:not(.mobile-main-no-banner) {
+    top: 58vh !important;
+    min-height: calc(100vh - 58vh) !important;
+  }
+
+  .banner-title {
+    font-size: 3.5rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .banner-subtitle {
+    font-size: 1.25rem !important;
+  }
+}
+
 /* ==========================================================================
    移动端暗色模式优化
    ========================================================================== */
@@ -747,7 +745,7 @@ html.is-page-transitioning #header-waves {
    水波纹显示优化
    ========================================================================== */
 .waves {
-  overflow: visible;
+  overflow: hidden;
   z-index: 5;
   transform: translateZ(0);
   will-change: transform;
@@ -764,6 +762,7 @@ html.is-page-transitioning #header-waves {
 
 /* 波浪与背景同步切换优化 */
 #header-waves {
+  overflow: hidden;
   isolation: isolate;
   contain: none;
   margin-bottom: -1px;
@@ -818,7 +817,7 @@ html.is-page-transitioning #header-waves {
    ========================================================================== */
 @media (width < 1280px) {
   #header-waves {
-    overflow: visible;
+    overflow: hidden;
     z-index: 5;
   }
 
