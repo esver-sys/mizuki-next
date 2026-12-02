@@ -16,17 +16,24 @@ export default function DevicesPage() {
   if (!siteConfig.featurePages.devices) notFound();
   const brands = Object.keys(devicesData);
   const items = brands.flatMap((brand) => devicesData[brand].map((device) => ({ brand, device })));
-  const tabs = brands.map((brand) => ({
-    value: brand,
-    label: brand,
-    count: devicesData[brand].length,
-  }));
+  const tabs = [
+    {
+      value: "all",
+      label: i18n(I18nKey.friendsFilterAll),
+      icon: "material-symbols:apps",
+      count: items.length,
+    },
+    ...brands.map((brand) => ({
+      value: brand,
+      label: brand,
+      count: devicesData[brand].length,
+    })),
+  ];
   return (
     <MainGrid>
       <FeaturePageShell title={title} subtitle={description}>
         <FilteredCollection
           tabs={tabs}
-          defaultFilter={brands[0]}
           itemFilters={items.map((item) => [item.brand])}
           className="feature-grid devices"
           emptyText="No devices"

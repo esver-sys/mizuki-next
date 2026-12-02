@@ -392,8 +392,25 @@ export function AIToolCard({ tool }: { tool: AITool }) {
   return (
     <article className="feature-card ai-tool-card group p-5">
       <div className="mb-3 flex items-start gap-4">
-        <span className="feature-icon" style={{ color, backgroundColor: `${color}20` }}>
-          <Icon icon={tool.icon} />
+        <span
+          className="feature-icon"
+          style={{
+            color,
+            backgroundColor: `color-mix(in srgb, ${color} 12%, transparent)`,
+          }}
+        >
+          {tool.iconImage ? (
+            <img
+              src={tool.iconImage}
+              alt=""
+              aria-hidden="true"
+              className={
+                tool.iconMonochrome ? "size-7 object-contain dark:invert" : "size-7 object-contain"
+              }
+            />
+          ) : (
+            <Icon icon={tool.icon} />
+          )}
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">

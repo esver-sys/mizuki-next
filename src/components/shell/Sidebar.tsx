@@ -53,6 +53,13 @@ export async function RightSidebar() {
   const [posts, categories, tags] = await Promise.all([getAllPosts(), categoryList(), tagList()]);
   const totalWords = posts.reduce((sum, post) => sum + post.words, 0);
   const latest = posts.reduce((date, post) => Math.max(date, post.data.published.getTime()), 0);
+  const calendarPosts = posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({
+      title: post.data.title,
+      date: post.data.published.toISOString().slice(0, 10),
+      url: post.url,
+    }));
   return (
     <aside
       id="right-sidebar"
@@ -66,7 +73,7 @@ export async function RightSidebar() {
         siteStart={siteConfig.siteStartDate ?? "2025-01-01"}
         latestPublished={latest}
       />
-      <CalendarWidget />
+      <CalendarWidget posts={calendarPosts} />
       <Widget
         title={i18n(I18nKey.categories)}
         icon="material-symbols:folder-outline"
